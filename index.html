@@ -63,7 +63,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Estedad:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Estedad:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="./tailwind.css">
-  <link rel="stylesheet" href="./styles.css?v=49">
+  <link rel="stylesheet" href="./styles.css?v=50">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" defer onerror="this.onerror=null;this.src='https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 </head>
@@ -106,7 +106,7 @@
     function start(){stop();if(slides.length>1&&!paused&&!document.hidden)timer=setInterval(()=>move(1),5000);}
     window.initHoranetSlider=async client=>{
       if(!client)return;
-      const {data,error}=await client.from("hero_slides").select("id,title,image_url,button_url,sort_order").eq("is_active",true).like("image_url","%/storage/v1/object/public/catalog-images/%").order("sort_order",{ascending:true});
+      const {data,error}=await client.from("hero_slides").select("id,title,image_url,button_url,sort_order").eq("is_active",true).or("image_url.like.%/storage/v1/object/public/catalog-images/%,image_url.eq.https://horanet24.ir/assets/demo-banner.svg").order("sort_order",{ascending:true});
       if(error||!data?.length){slider.hidden=true;return;}
       root.innerHTML="";dotRoot.innerHTML="";
       data.forEach((item,i)=>{
