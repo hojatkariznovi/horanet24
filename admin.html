@@ -67,13 +67,15 @@
 <div id="timeLimitFields" class="time-limit-fields" hidden><label>آخرین مهلت ثبت‌نام (تاریخ و ساعت محلی)</label><input name="registration_deadline" id="registrationDeadline" type="datetime-local"><p class="micro-note">زمان پایان بر اساس ساعت سرور محاسبه می‌شود. پس از پایان مهلت، خدمت به‌صورت خودکار «موقتاً غیرفعال» نمایش داده می‌شود.</p></div>
 </div>
 <div id="slideFields" hidden>
-<label>برچسب بالای اسلاید</label><input name="eyebrow" placeholder="اطلاعیه مهم">
-<label>عنوان اسلاید</label><input name="slide_title" maxlength="140" placeholder="عنوان بنر">
-<label>توضیح اسلاید</label><textarea name="slide_description" rows="3" placeholder="توضیح کوتاه و روشن"></textarea>
-<label>نشان کوچک</label><input name="badge_label" placeholder="ثبت‌نام فعال شد">
-<label>متن دکمه</label><input name="button_text" placeholder="مشاهده جزئیات">
-<label>لینک دکمه</label><input name="button_url" dir="ltr" placeholder="https://...">
-<label>تصویر پس‌زمینه (اختیاری)</label><input name="slide_image_url" dir="ltr" placeholder="https://...">
+<label>تصویر بنر (JPG، PNG یا WEBP؛ حداکثر ۵ مگابایت)</label><input name="slide_image_upload" type="file" accept="image/jpeg,image/png,image/webp,image/avif">
+<input type="hidden" name="slide_image_url">
+<input type="hidden" name="slide_title" value="بنر تصویری">
+<input type="hidden" name="slide_description" value="">
+<input type="hidden" name="eyebrow" value="">
+<input type="hidden" name="badge_label" value="">
+<input type="hidden" name="button_text" value="">
+<label>لینک مقصد با کلیک روی بنر (اختیاری)</label><input name="slide_link_url" dir="ltr" placeholder="https://...">
+<p class="micro-note">تمام محتوای بنر داخل خود تصویر قرار می‌گیرد. برای نمایش در سایت، بارگذاری تصویر الزامی است.</p>
 </div>
 <div id="productFields" hidden>
 <label>دسته‌بندی فروشگاه</label><select name="category_id" id="productCategorySelect"><option value="">بدون دسته‌بندی</option></select>
