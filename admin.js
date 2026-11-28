@@ -29,8 +29,8 @@ function setTab(tab){
  ["summary","description"].forEach(n=>{f.elements[n].disabled=slide||category||leads||special;});
  ["is_time_limited","registration_deadline"].forEach(n=>{if(f.elements[n])f.elements[n].disabled=!service;});
  $("categorySelect").disabled=!service;$("productCategorySelect").disabled=!product;
- if(f.elements.slide_title){f.elements.slide_title.required=slide;f.elements.slide_title.disabled=!slide;}
- ["slide_description","eyebrow","badge_label","button_text","button_url","slide_image_url"].forEach(n=>{if(f.elements[n])f.elements[n].disabled=!slide;});
+ if(f.elements.slide_title){f.elements.slide_title.required=false;f.elements.slide_title.disabled=!slide;}
+ ["slide_description","eyebrow","badge_label","button_text","button_url","slide_image_url","slide_image_upload","slide_link_url"].forEach(n=>{if(f.elements[n])f.elements[n].disabled=!slide;});
  ["price","compare_at_price","price_label","image_url","image_upload","file_upload","product_type","productCategorySelect","sku","stock_quantity","stock_status","badge","specifications_text","file_path","file_name","file_size","product_is_featured","product_is_new"].forEach(n=>{if(f.elements[n])f.elements[n].disabled=!product;});
  if(f.elements.category_icon)f.elements.category_icon.disabled=!category;
  if(f.elements.category_description)f.elements.category_description.disabled=!category;
@@ -164,7 +164,7 @@ function editItem(id){
  if($("categorySelect"))$("categorySelect").value=x.category_id||"";if($("productCategorySelect"))$("productCategorySelect").value=x.category_id||"";
  if(f.elements.category_icon)f.elements.category_icon.value=x.icon||"";
  if(f.elements.slide_title)f.elements.slide_title.value=x.title||"";
- if(f.elements.slide_image_url)f.elements.slide_image_url.value=x.image_url||"";
+ if(f.elements.slide_image_url)f.elements.slide_image_url.value=x.image_url||"";if(f.elements.slide_link_url)f.elements.slide_link_url.value=x.button_url&&x.button_url!=="#" ? x.button_url : "";
  if(f.elements.slide_description)f.elements.slide_description.value=x.description||"";
  if(f.elements.specifications_text)f.elements.specifications_text.value=Object.entries(x.specifications||{}).map(([k,v])=>k+": "+v).join("\n");
  if(f.elements.required_documents)f.elements.required_documents.value=(x.required_documents||[]).join("\n");
@@ -228,9 +228,11 @@ $("contentForm").onsubmit=async e=>{
   payload.title=(v.challenge_title||"").trim();payload.description=(v.challenge_description||"").trim();payload.points_reward=Math.max(0,Number(v.points_reward||0));payload.starts_at=v.challenge_starts_at?new Date(v.challenge_starts_at).toISOString():null;payload.ends_at=v.challenge_ends_at?new Date(v.challenge_ends_at).toISOString():null;payload.is_active=f.elements.challenge_active.checked;
   if(!payload.title){$("saveMessage").textContent="عنوان چالش را وارد کنید.";return;}if(payload.starts_at&&payload.ends_at&&new Date(payload.ends_at)<=new Date(payload.starts_at)){$("saveMessage").textContent="زمان پایان باید بعد از زمان شروع باشد.";return;}
  }else if(state.tab==="hero_slides"){
-  payload.eyebrow=(v.eyebrow||"").trim();payload.title=(v.slide_title||"").trim();payload.description=(v.slide_description||"").trim();
-  if(!payload.title){$("saveMessage").textContent="عنوان اسلاید را وارد کنید.";return;}
-  payload.badge_label=(v.badge_label||"").trim();payload.button_text=(v.button_text||"").trim();payload.button_url=(v.button_url||"").trim()||"https://eitaa.com/huranet24_app";payload.image_url=(v.slide_image_url||"").trim()||null;
+  payload.eyebrow="";payload.title="بنر تصویری";payload.description="";payload.badge_label="";payload.button_text="";
+  payload.button_url=(v.slide_link_url||"").trim()||"#";payload.image_url=(v.slide_image_url||"").trim()||null;
+  const bannerFile=f.elements.slide_image_upload.files?.[0];
+  try{if(bannerFile){if(!["image/jpeg","image/png","image/webp","image/avif"].includes(bannerFile.type))throw new Error("فرمت تصویر باید JPG، PNG یا WEBP باشد.");if(bannerFile.size>5*1024*1024)throw new Error("حجم تصویر بیشتر از ۵ مگابایت است.");const path=await uploadFile("catalog-images",bannerFile,"banners");payload.image_url=db.storage.from("catalog-images").getPublicUrl(path).data.publicUrl;}}catch(err){$("saveMessage").textContent="بارگذاری بنر ناموفق: "+err.message;return;}
+  if(!payload.image_url){$("saveMessage").textContent="برای اسلاید، تصویر بنر را بارگذاری کنید.";return;}
  }else{
   payload.title=(v.title||"").trim();payload.slug=(v.slug||"").trim();
   if(!payload.title||!payload.slug){$("saveMessage").textContent="عنوان و شناسه انگلیسی را کامل کنید.";return;}
