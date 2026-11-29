@@ -1,4 +1,4 @@
-/* Horanet24 AI assistant widget */
+/* 50535143 AI assistant widget */
 (() => {
   const ENDPOINT = "https://iqrgqkluuhbyphtihsls.supabase.co/functions/v1/horanet-assistant";
   const PUBLIC_KEY = "sb_publishable_jJeR9OBKSiQU4dBnQrGILA_I56-Npbf";
@@ -9,9 +9,9 @@
   const root = document.createElement("div");
   root.id = "h24Assistant";
   root.innerHTML = `
-    <button class="h24-launch" type="button" aria-label="گفت‌وگو با دستیار هوشمند"><span class="h24-launch-icon">✦</span><span>دستیار حورانت</span></button>
-    <section class="h24-panel" role="dialog" aria-label="دستیار هوشمند حورانت۲۴" aria-modal="false" hidden>
-      <header class="h24-head"><div class="h24-avatar">H<span>24</span></div><div class="h24-headcopy"><b>دستیار هوشمند حورانت۲۴</b><small><i></i> راهنمای خدمات و مدارک</small></div><button class="h24-close" type="button" aria-label="بستن">×</button></header>
+    <button class="h24-launch" type="button" aria-label="گفت‌وگو با دستیار هوشمند"><span class="h24-launch-icon">✦</span><span>دستیار 50535143</span></button>
+    <section class="h24-panel" role="dialog" aria-label="دستیار هوشمند 50535143" aria-modal="false" hidden>
+      <header class="h24-head"><div class="h24-avatar">H<span>24</span></div><div class="h24-headcopy"><b>دستیار هوشمند 50535143</b><small><i></i> راهنمای خدمات و مدارک</small></div><button class="h24-close" type="button" aria-label="بستن">×</button></header>
       <div class="h24-intro">سلام. درباره مدارک، شرایط و انتخاب خدمت موردنظرت سؤال کن. اگر پاسخ نیاز به بررسی انسانی داشته باشد، راه ارتباط با پشتیبانی را نشانت می‌دهم.</div>
       <div class="h24-messages" aria-live="polite"><div class="h24-msg bot">برای شروع، نام خدمت یا سؤالت را بنویس.</div></div>
       <div class="h24-handoff" hidden>
