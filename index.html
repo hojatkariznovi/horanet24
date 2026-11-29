@@ -63,7 +63,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Estedad:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Estedad:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="./tailwind.css">
-  <link rel="stylesheet" href="./styles.css?v=50">
+  <link rel="stylesheet" href="./styles.css?v=51">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" defer onerror="this.onerror=null;this.src='https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 </head>
@@ -145,12 +145,15 @@
     <div class="welcome-glow"></div>
     <div class="hero-side-note"><span class="hero-side-icon" data-icon="sparkles"></span><span><b>یک مسیر روشن</b><small>از انتخاب خدمت تا راهنمایی</small></span></div>
   </section>
-  <section class="home-category-stories app-view" data-app-view="home" aria-label="دسته‌بندی خدمات">
-    <button type="button" class="home-category-story" data-home-category="vehicle"><span class="home-story-ring"><i data-lucide="car-front"></i></span><span>خدمات خودرو</span></button>
-    <button type="button" class="home-category-story" data-home-category="insurance"><span class="home-story-ring"><i data-lucide="shield-check"></i></span><span>بیمه</span></button>
-    <button type="button" class="home-category-story" data-home-category="administrative"><span class="home-story-ring"><i data-lucide="folder-open"></i></span><span>امور اداری</span></button>
-    <button type="button" class="home-category-story" data-home-category="business"><span class="home-story-ring"><i data-lucide="briefcase-business"></i></span><span>کسب‌وکار</span></button>
-    <button type="button" class="home-category-story" data-home-category="pos"><span class="home-story-ring"><i data-lucide="credit-card"></i></span><span>کارت‌خوان</span></button>
+  <section class="home-category-section app-view" data-app-view="home" aria-label="دسته‌بندی خدمات">
+    <div class="home-category-heading"><div><span class="eyebrow">دسترسی بر اساس نیاز</span><h2>از کدام بخش شروع کنیم؟</h2><p>دسته موردنظرت را انتخاب کن و خدمات مرتبط را یک‌جا ببین.</p></div><button type="button" class="text-btn" id="homeAllServices">همه خدمات <span data-icon="arrow-left"></span></button></div>
+    <div class="home-category-stories">
+      <button type="button" class="home-category-story" data-home-category="vehicle"><span class="home-story-ring"><i data-lucide="car-front"></i></span><span class="home-story-content"><b>خدمات خودرو</b><small>تعویض پلاک، خلافی و کارت سوخت</small></span><i class="home-category-arrow" data-lucide="arrow-up-left"></i></button>
+      <button type="button" class="home-category-story" data-home-category="insurance"><span class="home-story-ring"><i data-lucide="shield-check"></i></span><span class="home-story-content"><b>بیمه</b><small>شخص ثالث، بدنه و سایر بیمه‌ها</small></span><i class="home-category-arrow" data-lucide="arrow-up-left"></i></button>
+      <button type="button" class="home-category-story" data-home-category="administrative"><span class="home-story-ring"><i data-lucide="folder-open"></i></span><span class="home-story-content"><b>امور اداری و دولتی</b><small>ثبت‌نام‌ها، مدارک و سامانه‌ها</small></span><i class="home-category-arrow" data-lucide="arrow-up-left"></i></button>
+      <button type="button" class="home-category-story" data-home-category="business"><span class="home-story-ring"><i data-lucide="briefcase-business"></i></span><span class="home-story-content"><b>کسب‌وکار و مالیات</b><small>مجوزها، پرونده مالیاتی و اصناف</small></span><i class="home-category-arrow" data-lucide="arrow-up-left"></i></button>
+      <button type="button" class="home-category-story" data-home-category="pos"><span class="home-story-ring"><i data-lucide="credit-card"></i></span><span class="home-story-content"><b>کارت‌خوان و تجهیزات</b><small>دستگاه کارت‌خوان و خدمات مرتبط</small></span><i class="home-category-arrow" data-lucide="arrow-up-left"></i></button>
+    </div>
   </section>
   <section class="home-destinations app-view" data-app-view="home" aria-label="انتخاب مسیر در حورانت۲۴">
     <button type="button" class="home-destination-card home-destination-services" id="homeServicesCta">
