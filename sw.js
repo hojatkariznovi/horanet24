@@ -1,4 +1,4 @@
-const CACHE="horanet24-shell-v90";
+const CACHE="horanet24-shell-v91";
 const ASSETS=["./","./index.html","./tailwind.css","./styles.css?v=50","./app.js?v=52","./assistant-chat.js","./manifest.webmanifest","./assets/icon.svg","./favicon.png","./founder.html","./founder.css?v=8"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS))));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key))))));
