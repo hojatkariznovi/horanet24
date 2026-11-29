@@ -1,4 +1,4 @@
-/* 50535143 web app — public showcase + Supabase content */
+/* ۵۰۵۳۵۱۴۳ web app — public showcase + Supabase content */
 const SUPABASE_URL = "https://iqrgqkluuhbyphtihsls.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_jJeR9OBKSiQU4dBnQrGILA_I56-Npbf";
 const $ = (id) => document.getElementById(id);
@@ -87,20 +87,20 @@ function showContactOptions(mode="contact",serviceTitle=""){
  const intro=serviceTitle?'<p class="request-context">موضوع انتخاب‌شده: <b>'+esc(serviceTitle)+'</b></p>':"";
  const eitaaSub=mode==="request"?"ادامه ثبت درخواست در ایتا":mode==="membership"?"ارسال درخواست عضویت در ایتا":mode==="alerts"?"عضویت در اطلاع‌رسانی ایتا":mode==="product"?"پیگیری دریافت محصول در ایتا":"ادامه در ایتا";
  const telegramSub=mode==="request"?"ادامه ثبت درخواست در تلگرام":mode==="membership"?"ارسال درخواست عضویت در تلگرام":mode==="alerts"?"دریافت اطلاع‌رسانی در تلگرام":mode==="product"?"پیگیری دریافت محصول در تلگرام":"ادامه در تلگرام";
- openModal('<span class="eyebrow">50535143 · همراه دیجیتال شما</span><h2 id="modalTitle">'+heading+'</h2>'+intro+'<div class="contact-options"><a class="contact-choice contact-eitaa" href="https://eitaa.com/huranet24_app" target="_blank" rel="noopener"><span class="contact-choice-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 12.5A7.5 7.5 0 0 1 15.5 5h17A7.5 7.5 0 0 1 40 12.5v14a7.5 7.5 0 0 1-7.5 7.5H20l-9 8v-8.5A7.5 7.5 0 0 1 8 27Z" fill="currentColor" opacity=".18"/><path d="M15 17h18M15 24h12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span><span><b>ایتا</b><small>'+eitaaSub+'</small></span><i data-lucide="arrow-up-left"></i></a><a class="contact-choice contact-telegram" href="https://t.me/hojat_k82" target="_blank" rel="noopener"><span class="contact-choice-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m5 22 36-14-8 33-11-9-7 6-1-12Z" fill="currentColor"/><path d="m14 26 20-13-13 18" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>تلگرام</b><small>'+telegramSub+'</small></span><i data-lucide="arrow-up-left"></i></a></div>');
+ openModal('<span class="eyebrow">۵۰۵۳۵۱۴۳ · همراه دیجیتال شما</span><h2 id="modalTitle">'+heading+'</h2>'+intro+'<div class="contact-options"><a class="contact-choice contact-eitaa" href="https://eitaa.com/huranet24_app" target="_blank" rel="noopener"><span class="contact-choice-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 12.5A7.5 7.5 0 0 1 15.5 5h17A7.5 7.5 0 0 1 40 12.5v14a7.5 7.5 0 0 1-7.5 7.5H20l-9 8v-8.5A7.5 7.5 0 0 1 8 27Z" fill="currentColor" opacity=".18"/><path d="M15 17h18M15 24h12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span><span><b>ایتا</b><small>'+eitaaSub+'</small></span><i data-lucide="arrow-up-left"></i></a><a class="contact-choice contact-telegram" href="https://t.me/hojat_k82" target="_blank" rel="noopener"><span class="contact-choice-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m5 22 36-14-8 33-11-9-7 6-1-12Z" fill="currentColor"/><path d="m14 26 20-13-13 18" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>تلگرام</b><small>'+telegramSub+'</small></span><i data-lucide="arrow-up-left"></i></a></div>');
 }
 function openModal(html){ $("modalContent").innerHTML=html; refreshIcons(); $("modalBackdrop").hidden=false; document.body.classList.add("modal-open"); }
 function closeModal(){ $("modalBackdrop").hidden=true; $("modalContent").innerHTML=""; document.body.classList.remove("modal-open"); }
-function openTelegram(text){ showContactOptions("contact",text||"پشتیبانی 50535143"); }
+function openTelegram(text){ showContactOptions("contact",text||"پشتیبانی ۵۰۵۳۵۱۴۳"); }
 function showMembershipInfo(kind="premium"){
  if(kind==="alerts"){
-  openModal('<span class="eyebrow">اطلاع‌رسانی 50535143</span><h2 id="modalTitle">عضویت در اطلاع‌رسانی رایگان</h2><p>با عضویت در کانال یا ربات اطلاع‌رسانی، خبر فعال‌شدن ثبت‌نام‌ها، طرح‌های مهم و اطلاعیه‌های خدماتی را دریافت می‌کنی.</p><div class="detail-block"><b>پیش از عضویت بدانید</b><ul><li>عضویت برای دریافت خبرها و اطلاعیه‌ها رایگان است.</li><li>برای ادامه، پیام‌رسان دلخواهت را انتخاب می‌کنی.</li><li>هر زمان بخواهی می‌توانی عضویت را لغو کنی.</li></ul></div><button class="primary-btn full" id="alertsJoin">عضویت در اطلاع‌رسانی</button>');
-  $("alertsJoin").onclick=()=>showContactOptions("alerts","اطلاع‌رسانی 50535143");return;
+  openModal('<span class="eyebrow">اطلاع‌رسانی ۵۰۵۳۵۱۴۳</span><h2 id="modalTitle">عضویت در اطلاع‌رسانی رایگان</h2><p>با عضویت در کانال یا ربات اطلاع‌رسانی، خبر فعال‌شدن ثبت‌نام‌ها، طرح‌های مهم و اطلاعیه‌های خدماتی را دریافت می‌کنی.</p><div class="detail-block"><b>پیش از عضویت بدانید</b><ul><li>عضویت برای دریافت خبرها و اطلاعیه‌ها رایگان است.</li><li>برای ادامه، پیام‌رسان دلخواهت را انتخاب می‌کنی.</li><li>هر زمان بخواهی می‌توانی عضویت را لغو کنی.</li></ul></div><button class="primary-btn full" id="alertsJoin">عضویت در اطلاع‌رسانی</button>');
+  $("alertsJoin").onclick=()=>showContactOptions("alerts","اطلاع‌رسانی ۵۰۵۳۵۱۴۳");return;
  }
- openModal('<span class="eyebrow">باشگاه ویژه 50535143</span><h2 id="modalTitle">شرایط عضویت در کانال ویژه</h2><p>کانال ویژه برای دسترسی به آموزش‌های کاربردی، تحلیل خدمات روز، نکته‌های اجرایی و اطلاعیه‌های منتخب در نظر گرفته شده است.</p><div class="detail-block membership-terms"><b>شرایط و روند عضویت</b><ul><li>ابتدا درخواست عضویت خود را ثبت می‌کنی.</li><li>هزینه عضویت، مدت دسترسی و روش پرداخت پیش از پرداخت به‌صورت شفاف اعلام می‌شود.</li><li>عضویت پس از تأیید شرایط و تکمیل فرایند اعلام‌شده فعال خواهد شد.</li><li>قبل از آگاهی از شرایط و هزینه، هیچ پرداختی انجام نده.</li></ul></div><p class="micro-note">با انتخاب پیام‌رسان، فقط وارد گفت‌وگوی پشتیبانی می‌شوی؛ عضویت یا پرداخت به‌صورت خودکار انجام نمی‌شود.</p><button class="primary-btn full" id="premiumJoin">درخواست عضویت</button>');
- $("premiumJoin").onclick=()=>showContactOptions("membership","عضویت در کانال ویژه 50535143");
+ openModal('<span class="eyebrow">باشگاه ویژه ۵۰۵۳۵۱۴۳</span><h2 id="modalTitle">شرایط عضویت در کانال ویژه</h2><p>کانال ویژه برای دسترسی به آموزش‌های کاربردی، تحلیل خدمات روز، نکته‌های اجرایی و اطلاعیه‌های منتخب در نظر گرفته شده است.</p><div class="detail-block membership-terms"><b>شرایط و روند عضویت</b><ul><li>ابتدا درخواست عضویت خود را ثبت می‌کنی.</li><li>هزینه عضویت، مدت دسترسی و روش پرداخت پیش از پرداخت به‌صورت شفاف اعلام می‌شود.</li><li>عضویت پس از تأیید شرایط و تکمیل فرایند اعلام‌شده فعال خواهد شد.</li><li>قبل از آگاهی از شرایط و هزینه، هیچ پرداختی انجام نده.</li></ul></div><p class="micro-note">با انتخاب پیام‌رسان، فقط وارد گفت‌وگوی پشتیبانی می‌شوی؛ عضویت یا پرداخت به‌صورت خودکار انجام نمی‌شود.</p><button class="primary-btn full" id="premiumJoin">درخواست عضویت</button>');
+ $("premiumJoin").onclick=()=>showContactOptions("membership","عضویت در کانال ویژه ۵۰۵۳۵۱۴۳");
 }
-async function ensureProfile(user){ if(!user)return; try{ const {error}=await state.client.from("profiles").upsert({id:user.id,full_name:user.user_metadata?.full_name||user.email?.split("@")[0]||"کاربر 50535143"},{onConflict:"id",ignoreDuplicates:true}); if(error)console.warn("Profile bootstrap:",error.message); }catch(e){console.warn(e);} }
+async function ensureProfile(user){ if(!user)return; try{ const {error}=await state.client.from("profiles").upsert({id:user.id,full_name:user.user_metadata?.full_name||user.email?.split("@")[0]||"کاربر ۵۰۵۳۵۱۴۳"},{onConflict:"id",ignoreDuplicates:true}); if(error)console.warn("Profile bootstrap:",error.message); }catch(e){console.warn(e);} }
 function renderCategories(){
  const row=$("categoryRow");if(!row)return;
  const icons={vehicle:"car-front",insurance:"shield-check",business:"briefcase-business",administrative:"folder-open",pos:"credit-card"};
@@ -162,8 +162,8 @@ function renderProducts(){
  if(!items.length){grid.innerHTML='<div class="empty-state">محصولی با این جست‌وجو پیدا نشد. عبارت دیگری امتحان کن.</div>';return;}
  const glyph=p=>/pos|pax|centerm|anfu|morefun/i.test(p.slug||"")?iconSvg("credit-card"):/modem|router|neterbit|dlink|tp-link/i.test(p.slug||"")?iconSvg("router"):p.product_type==="digital"?iconSvg("file-spreadsheet"):iconSvg("package");
  grid.innerHTML=items.map(p=>{
-  const badge=p.badge|| (p.is_new?"جدید":p.is_featured?"پیشنهاد 50535143":"");
-  const visual=p.image_url?'<img src="'+esc(p.image_url)+'" alt="'+esc(p.title)+'" loading="lazy">':'<div class="product-art"><span>'+glyph(p)+'</span><small>50535143</small></div>';
+  const badge=p.badge|| (p.is_new?"جدید":p.is_featured?"پیشنهاد ۵۰۵۳۵۱۴۳":"");
+  const visual=p.image_url?'<img src="'+esc(p.image_url)+'" alt="'+esc(p.title)+'" loading="lazy">':'<div class="product-art"><span>'+glyph(p)+'</span><small>۵۰۵۳۵۱۴۳</small></div>';
   const oldPrice=p.compare_at_price?'<del>'+Number(p.compare_at_price).toLocaleString("fa-IR")+' تومان</del>':"";
   return '<article class="product-card'+(p.is_featured?" product-card-featured":"")+'"><div class="product-visual">'+visual+(badge?'<span class="product-badge">'+esc(badge)+'</span>':"")+'</div><div class="product-copy"><div class="product-card-kicker"><span>'+esc(p.category?.title||productTypeLabel(p.product_type))+'</span><span class="product-stock '+esc(p.stock_status||"inquiry")+'">'+productStockLabel(p.stock_status)+'</span></div><b>'+esc(p.title)+'</b><p>'+esc(p.summary||"برای مشاهده مشخصات و شرایط تهیه، جزئیات محصول را بررسی کن.")+'</p><div class="product-price-line"><strong>'+esc(productPriceLabel(p))+'</strong>'+oldPrice+'</div><button class="secondary-btn product-cta" data-id="'+p.id+'">مشاهده مشخصات و شرایط <span data-icon="arrow-left"></span></button></div></article>';
  }).join("");
@@ -175,7 +175,7 @@ function showProduct(id){
  const specHtml=specs.length?'<div class="product-spec-grid">'+specs.map(([k,v])=>'<div><small>'+esc(k)+'</small><b>'+esc(v)+'</b></div>').join("")+'</div>':"";
  const image=p.image_url?'<div class="product-detail-visual"><img src="'+esc(p.image_url)+'" alt="'+esc(p.title)+'"></div>':'';
  const oldPrice=p.compare_at_price?'<del>'+Number(p.compare_at_price).toLocaleString("fa-IR")+' تومان</del>':"";
- openModal('<span class="eyebrow">فروشگاه 50535143 · '+esc(p.category?.title||productTypeLabel(p.product_type))+'</span><h2 id="modalTitle">'+esc(p.title)+'</h2>'+image+'<p>'+esc(p.description||p.summary||"برای دریافت اطلاعات بیشتر پیام دهید.")+'</p><div class="product-detail-price"><b>'+esc(productPriceLabel(p))+'</b>'+oldPrice+'<span class="product-stock '+esc(p.stock_status||"inquiry")+'">'+productStockLabel(p.stock_status)+'</span></div>'+specHtml+'<div class="notice-box">قیمت و موجودی کالا پیش از سفارش تأیید می‌شود. برای محصولات فیزیکی، شرایط ارسال و گارانتی نیز استعلام خواهد شد. فایل‌های دیجیتال پس از هماهنگی از پشتیبانی دریافت می‌شوند؛ پرداخت و ثبت سفارش در این سایت انجام نمی‌شود.</div><button class="primary-btn full" id="productRequest">استعلام و درخواست دریافت</button>');
+ openModal('<span class="eyebrow">فروشگاه ۵۰۵۳۵۱۴۳ · '+esc(p.category?.title||productTypeLabel(p.product_type))+'</span><h2 id="modalTitle">'+esc(p.title)+'</h2>'+image+'<p>'+esc(p.description||p.summary||"برای دریافت اطلاعات بیشتر پیام دهید.")+'</p><div class="product-detail-price"><b>'+esc(productPriceLabel(p))+'</b>'+oldPrice+'<span class="product-stock '+esc(p.stock_status||"inquiry")+'">'+productStockLabel(p.stock_status)+'</span></div>'+specHtml+'<div class="notice-box">قیمت و موجودی کالا پیش از سفارش تأیید می‌شود. برای محصولات فیزیکی، شرایط ارسال و گارانتی نیز استعلام خواهد شد. فایل‌های دیجیتال پس از هماهنگی از پشتیبانی دریافت می‌شوند؛ پرداخت و ثبت سفارش در این سایت انجام نمی‌شود.</div><button class="primary-btn full" id="productRequest">استعلام و درخواست دریافت</button>');
  $("productRequest").onclick=()=>showContactOptions("product",p.title);
 }
 async function loadContent(){
@@ -222,7 +222,7 @@ async function loadAccount(){
  const card=$("accountCard");
  if(!state.session){
   state.profileCache=null;
-  card.innerHTML='<div class="account-welcome"><span class="account-welcome-icon"><i data-lucide="user-round"></i></span><div><b>فضای شخصی 50535143</b><p>برای ساخت پروفایل، ذخیره علاقه‌مندی‌ها و دریافت کد مشتری وارد حساب خود شوید.</p></div><button class="primary-btn" id="loginBtn">ورود / عضویت</button></div>';
+  card.innerHTML='<div class="account-welcome"><span class="account-welcome-icon"><i data-lucide="user-round"></i></span><div><b>فضای شخصی ۵۰۵۳۵۱۴۳</b><p>برای ساخت پروفایل، ذخیره علاقه‌مندی‌ها و دریافت کد مشتری وارد حساب خود شوید.</p></div><button class="primary-btn" id="loginBtn">ورود / عضویت</button></div>';
   $("loginBtn").onclick=showLogin;refreshIcons();return;
  }
  const user=state.session.user;let profile=state.profileCache;
@@ -233,7 +233,7 @@ async function loadAccount(){
   if(!profile){await ensureProfile(user);const retry=await state.client.from("profiles").select("full_name,phone,birth_date,customer_code,points_balance,referral_code,created_at").eq("id",user.id).maybeSingle();profile=retry.data||null;}
   state.profileCache=profile;
  }
- const name=profile?.full_name||user.user_metadata?.full_name||user.email?.split("@")[0]||"کاربر 50535143";
+ const name=profile?.full_name||user.user_metadata?.full_name||user.email?.split("@")[0]||"کاربر ۵۰۵۳۵۱۴۳";
  const joined=new Date(profile?.created_at||user.created_at).toLocaleDateString("fa-IR",{year:"numeric",month:"long",day:"numeric"});
  const points=Number(profile?.points_balance||0).toLocaleString("fa-IR");
  const customerCode=profile?.customer_code||"در حال تخصیص";
@@ -257,7 +257,7 @@ async function loadAccount(){
   '<section class="profile-panel profile-customer"><div class="profile-panel-head"><div><span class="eyebrow">شناسه اختصاصی</span><h3>کد مشتری شما</h3></div><span class="profile-code-icon"><i data-lucide="fingerprint"></i></span></div><p>برای پیگیری سریع‌تر در ارتباط با پشتیبانی، این کد را همراه داشته باشید.</p><div class="profile-customer-code" dir="ltr">'+esc(customerCode)+'</div><button class="profile-copy-btn" id="copyCustomerBtn"><i data-lucide="copy"></i> کپی کد مشتری</button><div class="profile-referral"><div><b>کد دعوت دوستان</b><small>دعوت دوستان در حساب شما</small></div>'+referral+'</div></section></div>'+
   '<section class="profile-panel profile-favorites"><div class="profile-panel-head"><div><span class="eyebrow">انتخاب‌های شما</span><h3>علاقه‌مندی‌ها</h3></div><span class="profile-count">'+favorites.length.toLocaleString("fa-IR")+' مورد</span></div><div class="profile-favorite-list">'+favoriteMarkup+'</div></section>'+
   '<div class="profile-support-grid"><button class="profile-support-card" id="profileSupportBtn"><span><i data-lucide="headset"></i></span><div><b>پشتیبانی و راهنمایی</b><small>ارتباط از طریق ایتا یا تلگرام</small></div><i data-lucide="arrow-up-left"></i></button><div class="profile-support-card profile-request-note"><span><i data-lucide="clipboard-list"></i></span><div><b>پیگیری درخواست خدمات</b><small>ثبت و پیگیری درخواست از طریق پیام‌رسان انجام می‌شود؛ سابقه‌ای در سایت ثبت نمی‌شود.</small></div></div></div>'+
-  '<div class="profile-footer-actions"><span><i data-lucide="lock-keyhole"></i> اطلاعات حساب شما فقط برای ارائه خدمات 50535143 استفاده می‌شود.</span><button id="logoutBtn"><i data-lucide="log-out"></i> خروج از حساب</button></div>'+
+  '<div class="profile-footer-actions"><span><i data-lucide="lock-keyhole"></i> اطلاعات حساب شما فقط برای ارائه خدمات ۵۰۵۳۵۱۴۳ استفاده می‌شود.</span><button id="logoutBtn"><i data-lucide="log-out"></i> خروج از حساب</button></div>'+
  '</div>';
  refreshIcons();
  $("editProfileBtn").onclick=()=>editAccountProfile(profile,user);
@@ -265,7 +265,7 @@ async function loadAccount(){
  $("copyCustomerBtn").onclick=()=>{if(customerCode==="در حال تخصیص"){toast("کد مشتری هنوز تخصیص داده نشده است.");return;}navigator.clipboard?.writeText(customerCode).then(()=>toast("کد مشتری کپی شد.")).catch(()=>toast("کپی خودکار در این مرورگر در دسترس نیست."));};
  const referralUrl=AUTH_SITE_URL+"?ref="+encodeURIComponent(profile?.referral_code||"");
  const referralBtn=$("copyReferralBtn");if(referralBtn)referralBtn.onclick=()=>navigator.clipboard?.writeText(profile.referral_code).then(()=>toast("کد دعوت کپی شد.")).catch(()=>toast("کپی خودکار در دسترس نیست."));
- const shareReferralBtn=$("shareReferralBtn");if(shareReferralBtn)shareReferralBtn.onclick=async()=>{const shareData={title:"دعوت به 50535143",text:"با لینک دعوت من وارد 50535143 شو و خدمات دیجیتال را راحت‌تر پیدا کن.",url:referralUrl};try{if(navigator.share)await navigator.share(shareData);else{await navigator.clipboard.writeText(shareData.text+" "+referralUrl);toast("لینک دعوت کپی شد.");}}catch(e){if(e?.name!=="AbortError")toast("اشتراک‌گذاری در این مرورگر در دسترس نیست.");}};
+ const shareReferralBtn=$("shareReferralBtn");if(shareReferralBtn)shareReferralBtn.onclick=async()=>{const shareData={title:"دعوت به ۵۰۵۳۵۱۴۳",text:"با لینک دعوت من وارد ۵۰۵۳۵۱۴۳ شو و خدمات دیجیتال را راحت‌تر پیدا کن.",url:referralUrl};try{if(navigator.share)await navigator.share(shareData);else{await navigator.clipboard.writeText(shareData.text+" "+referralUrl);toast("لینک دعوت کپی شد.");}}catch(e){if(e?.name!=="AbortError")toast("اشتراک‌گذاری در این مرورگر در دسترس نیست.");}};
  const referralStats=$("referralLiveStats");if(referralStats){const {data:refRows,error:refErr}=await state.client.from("referrals").select("status").eq("inviter_id",user.id);if(refErr){referralStats.textContent="آمار دعوت‌ها فعلاً در دسترس نیست.";}else{const rows=refRows||[],pending=rows.filter(x=>x.status==="pending").length,qualified=rows.filter(x=>x.status==="qualified").length,rewarded=rows.filter(x=>x.status==="rewarded").length;referralStats.innerHTML='<span><b>'+rows.length.toLocaleString("fa-IR")+'</b> دعوت ثبت‌شده</span><span><b>'+pending.toLocaleString("fa-IR")+'</b> در انتظار بررسی</span><span><b>'+qualified.toLocaleString("fa-IR")+'</b> تأییدشده</span><span><b>'+rewarded.toLocaleString("fa-IR")+'</b> پاداش‌گرفته</span>';}}
  $("profileSupportBtn").onclick=()=>showContactOptions("contact","پشتیبانی حساب کاربری");
  const browse=$("browseServicesBtn");if(browse)browse.onclick=()=>showView("services");
@@ -286,12 +286,12 @@ function initContactChat(){
  if(!messages||!suggestions||messages.dataset.ready)return;
  messages.dataset.ready="1";
  const answers={
-  services:{q:"چه خدماتی ارائه می‌کنید؟",a:"50535143 راهنمای خدمات خودرو، بیمه، امور اداری، کسب‌وکار و کارت‌خوان است. فهرست خدمات و جزئیات هرکدام را از بخش «خدمات» ببین؛ خدمات قابل ارائه ممکن است با توجه به شرایط هر پرونده متفاوت باشد.",next:"مشاهده خدمات"},
+  services:{q:"چه خدماتی ارائه می‌کنید؟",a:"۵۰۵۳۵۱۴۳ راهنمای خدمات خودرو، بیمه، امور اداری، کسب‌وکار و کارت‌خوان است. فهرست خدمات و جزئیات هرکدام را از بخش «خدمات» ببین؛ خدمات قابل ارائه ممکن است با توجه به شرایط هر پرونده متفاوت باشد.",next:"مشاهده خدمات"},
   documents:{q:"مدارک لازم را از کجا ببینم؟",a:"وارد بخش «خدمات» شو و خدمت موردنظرت را انتخاب کن. در صفحه جزئیات هر خدمت، مدارک موردنیاز و مراحل انجام آن درج شده است. اگر شرایط پرونده‌ات خاص است، از پشتیبانی سؤال کن.",next:"پشتیبانی درباره مدارک"},
   request:{q:"چطور درخواست ثبت کنم؟",a:"پس از انتخاب خدمت و مطالعه مدارک و مراحل، دکمه «ثبت درخواست» را بزن و ایتا یا تلگرام را انتخاب کن. ادامه هماهنگی و ثبت درخواست در گفت‌وگوی پیام‌رسان انجام می‌شود؛ سایت فرم ثبت سفارش ندارد.",next:"شروع ثبت درخواست"},
   payment:{q:"هزینه و پرداخت چگونه است؟",a:"هزینه به نوع خدمت و شرایط پرونده بستگی دارد. مبلغ و روش پرداخت باید پیش از شروع کار و از طریق پشتیبانی اعلام و تأیید شود. تا پیش از دریافت اطلاعات روشن، پرداختی انجام نده.",next:"استعلام هزینه"},
   tracking:{q:"چطور پیگیری کنم؟",a:"برای پیگیری، از همان پیام‌رسانی که درخواستت را در آن مطرح کرده‌ای ادامه بده و در صورت امکان کد مشتری یا اطلاعات اولیه درخواست را برای پشتیبانی بفرست. سابقه درخواست‌ها در سایت ذخیره نمی‌شود.",next:"پیگیری با پشتیبانی"},
-  online:{q:"خدمات در سراسر ایران ارائه می‌شود؟",a:"50535143 راهنمای خدمات آنلاین را برای کاربران سراسر ایران فراهم می‌کند. امکان انجام هر خدمت به مقررات، شهر محل انجام و شرایط پرونده بستگی دارد؛ پیش از اقدام از پشتیبانی تأیید بگیر.",next:"بررسی امکان انجام خدمت"},
+  online:{q:"خدمات در سراسر ایران ارائه می‌شود؟",a:"۵۰۵۳۵۱۴۳ راهنمای خدمات آنلاین را برای کاربران سراسر ایران فراهم می‌کند. امکان انجام هر خدمت به مقررات، شهر محل انجام و شرایط پرونده بستگی دارد؛ پیش از اقدام از پشتیبانی تأیید بگیر.",next:"بررسی امکان انجام خدمت"},
   account:{q:"کد مشتری و حساب کاربری چیست؟",a:"با ورود به حساب کاربری می‌توانی اطلاعات پروفایل، کد مشتری و علاقه‌مندی‌ها را ببینی. کد مشتری را هنگام ارتباط با پشتیبانی اعلام کن تا شناسایی و راهنمایی آسان‌تر شود.",next:"ورود به حساب کاربری"},
   human:{q:"می‌خواهم با پشتیبان صحبت کنم.",a:"حتماً. برای ارتباط مستقیم، یکی از دو راه ارتباطی ایتا یا تلگرام را از بخش کنار گفت‌وگو انتخاب کن. پیام تو مستقیماً در پیام‌رسان ارسال می‌شود.",next:"ارتباط با پشتیبانی"}
  };
@@ -303,7 +303,7 @@ function initContactChat(){
  function showFaq(key){
   const item=answers[key];if(!item)return;
   addMessage("user","<p>"+esc(item.q)+"</p>");
-  addMessage("assistant","<p>"+esc(item.a)+"</p><small>راهنمای 50535143</small>");
+  addMessage("assistant","<p>"+esc(item.a)+"</p><small>راهنمای ۵۰۵۳۵۱۴۳</small>");
   if(key==="human")return;
   const action=document.createElement("button");action.type="button";action.className="faq-answer-action";action.textContent=item.next;
   action.addEventListener("click",()=>{
@@ -315,8 +315,8 @@ function initContactChat(){
   const row=document.createElement("div");row.className="faq-chat-message assistant faq-action-row";const spacer=document.createElement("span");spacer.className="faq-message-avatar";row.append(spacer,action);messages.append(row);messages.scrollTop=messages.scrollHeight;
  }
  suggestions.addEventListener("click",event=>{const button=event.target.closest("[data-faq]");if(!button)return;showFaq(button.dataset.faq);});
- $("contactEitaaBtn")?.addEventListener("click",()=>showContactOptions("contact","پشتیبانی 50535143 در ایتا"));
- $("contactTelegramBtn")?.addEventListener("click",()=>showContactOptions("contact","پشتیبانی 50535143 در تلگرام"));
+ $("contactEitaaBtn")?.addEventListener("click",()=>showContactOptions("contact","پشتیبانی ۵۰۵۳۵۱۴۳ در ایتا"));
+ $("contactTelegramBtn")?.addEventListener("click",()=>showContactOptions("contact","پشتیبانی ۵۰۵۳۵۱۴۳ در تلگرام"));
 }
 
 // ثبت کلیک واقعی روی گزینه پیام‌رسان؛ بدون ذخیره اطلاعات شخصی کاربر
@@ -386,7 +386,7 @@ function wire(){
  $("homeStoreCta")?.addEventListener("click",()=>showView("products"));
  $("allServices").onclick=()=>{state.activeCategory="all";document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x.dataset.category==="all"));showView("services");};
  $("searchToggle").onclick=()=>{showView("services");$("serviceSearch").focus();};
- $("assistantBtn").onclick=()=>window.openHoranetAssistant?window.openHoranetAssistant():showContactOptions("contact","پشتیبانی 50535143");
+ $("assistantBtn").onclick=()=>window.openHoranetAssistant?window.openHoranetAssistant():showContactOptions("contact","پشتیبانی ۵۰۵۳۵۱۴۳");
  $("profileBtn").onclick=()=>showView("account");
  document.querySelectorAll("[data-view]").forEach(btn=>btn.addEventListener("click",e=>{e.preventDefault();showView(btn.dataset.view);}));
  $("loginBtn").onclick=showLogin;
