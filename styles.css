@@ -349,3 +349,50 @@ html[data-theme="dark"] .contact-page .contact-support-action svg{color:#187d83!
  #servicesSection .service-card{min-height:160px!important;padding:11px!important;gap:8px!important}
  #servicesSection .service-card-action,#servicesSection .service-newsletter-action{min-height:38px!important;font-size:9px!important;padding:7px 5px!important}
 }
+
+
+/* Horanet24 support readability: fixed, high-contrast palette in both themes */
+.feature-banner,
+html[data-theme="dark"] .feature-banner,
+body[data-theme="dark"] .feature-banner{
+  background:linear-gradient(120deg,#123b49 0%,#185565 58%,#206b72 100%)!important;
+  color:#fff!important;border:1px solid #34717a!important;
+}
+.feature-banner .eyebrow{color:#a9eee4!important}
+.feature-banner h2,.feature-banner h2 *{color:#fff!important;opacity:1!important;text-shadow:none!important}
+.feature-banner p{color:#e4f2f3!important;opacity:1!important}
+.feature-banner .light-btn{background:#fff!important;color:#164b58!important;border:1px solid #fff!important;opacity:1!important;font-weight:800!important}
+.feature-banner .assistant-art{opacity:.5!important}
+.feature-banner .assistant-ring{color:#bff7ed!important;border-color:#a9eee7!important}
+.feature-banner .bubble{background:#fff!important;color:#1b5661!important;border:1px solid #d5efeb!important;backdrop-filter:none!important;opacity:1!important}
+.contact-page .contact-page-heading h2{color:#203e4c!important;opacity:1!important}
+.contact-page .contact-page-heading p{color:#536b77!important;opacity:1!important}
+.contact-page .contact-support-panel,
+.contact-page .faq-chat-panel{background:#fff!important;color:#203e4c!important;border:1px solid #d7e5e9!important;box-shadow:0 8px 26px rgba(24,60,74,.08)!important;opacity:1!important}
+.contact-page .contact-direct-label{color:#21616a!important;opacity:1!important}
+.contact-page .contact-support-action{background:#f5fafb!important;color:#203e4c!important;border:1px solid #d5e4e8!important;opacity:1!important}
+.contact-page .contact-support-action b{color:#203e4c!important;opacity:1!important}
+.contact-page .contact-support-action small{color:#536c77!important;opacity:1!important}
+.contact-page .contact-support-action svg{color:#16858a!important}
+.contact-page .faq-chat-head{background:#e8f4f2!important;color:#203e4c!important;border-bottom:1px solid #d3e6e2!important}
+.contact-page .faq-chat-head b{color:#203e4c!important;opacity:1!important}
+.contact-page .faq-chat-head small{color:#47636d!important;opacity:1!important}
+.contact-page .faq-chat-tag{background:#fff!important;color:#236b70!important;border:1px solid #d4e7e4!important}
+.contact-page .faq-chat-messages{background:#fff!important}
+.contact-page .faq-chat-message.assistant .faq-bubble{background:#edf5f6!important;color:#294653!important;border:1px solid #dce9ec!important}
+.contact-page .faq-bubble b{color:#203e4c!important;opacity:1!important}
+.contact-page .faq-bubble p{color:#405e6a!important;opacity:1!important}
+.contact-page .faq-bubble small{color:#637b85!important;opacity:1!important}
+.contact-page .faq-chat-suggestions{background:#f7fafb!important;border-top:1px solid #e0eaed!important}
+.contact-page .faq-chat-suggestions>span{color:#496773!important;opacity:1!important}
+.contact-page .faq-chat-suggestions button{background:#fff!important;color:#244d5b!important;border:1px solid #cbdde1!important;opacity:1!important}
+.contact-page .faq-chat-compose{background:#f2f7f8!important;color:#405d68!important;border-top:1px solid #dfeaec!important}
+.contact-page .faq-chat-compose p{color:#526b77!important;opacity:1!important}
+html[data-theme="dark"] .contact-page .contact-support-panel,
+html[data-theme="dark"] .contact-page .faq-chat-panel,
+body[data-theme="dark"] .contact-page .contact-support-panel,
+body[data-theme="dark"] .contact-page .faq-chat-panel{background:#fff!important;color:#203e4c!important}
+html[data-theme="dark"] .contact-page .faq-chat-head,
+body[data-theme="dark"] .contact-page .faq-chat-head{background:#e8f4f2!important}
+html[data-theme="dark"] .contact-page .faq-chat-messages,
+body[data-theme="dark"] .contact-page .faq-chat-messages{background:#fff!important}
