@@ -9,7 +9,7 @@
   const root = document.createElement("div");
   root.id = "h24Assistant";
   root.innerHTML = `
-    <button class="h24-launch" type="button" aria-label="گفت‌وگو با دستیار هوشمند"><span class="h24-launch-icon">✦</span><span>دستیار 50535143</span></button>
+    <button class="h24-launch" type="button" aria-label="گفت‌وگو با راهنمای هوشمند"><span class="h24-launch-icon">✦</span><span>راهنمای هوشمند حورانت۲۴</span></button>
     <section class="h24-panel" role="dialog" aria-label="دستیار هوشمند 50535143" aria-modal="false" hidden>
       <header class="h24-head"><div class="h24-avatar">H<span>24</span></div><div class="h24-headcopy"><b>دستیار هوشمند 50535143</b><small><i></i> راهنمای خدمات و مدارک</small></div><button class="h24-close" type="button" aria-label="بستن">×</button></header>
       <div class="h24-intro">سلام. درباره مدارک، شرایط و انتخاب خدمت موردنظرت سؤال کن. اگر پاسخ نیاز به بررسی انسانی داشته باشد، راه ارتباط با پشتیبانی را نشانت می‌دهم.</div>
