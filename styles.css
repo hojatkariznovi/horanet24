@@ -284,3 +284,68 @@ footer{margin-top:30px!important}
 .contact-page .contact-support-action b{color:#203e4c!important}.contact-page .contact-support-action small{color:#536b78!important}
 @media(max-width:900px){.membership-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:600px){.membership-grid{grid-template-columns:1fr!important;gap:10px!important}.membership-card{min-height:0!important;padding:17px!important}.feature-banner{padding:22px 18px!important;min-height:0!important}.feature-banner h2{font-size:21px!important}.feature-banner p{font-size:11px!important;max-width:100%!important}.feature-banner .assistant-art{opacity:.2!important}}
+
+
+/* Final contrast and card-action pass — keep support readable in both themes */
+html[data-theme="dark"] .contact-page .contact-page-heading h2,
+html[data-theme="dark"] .contact-page .contact-page-heading p,
+html[data-theme="dark"] .contact-page .contact-direct-label,
+html[data-theme="dark"] .contact-page .contact-support-action b,
+html[data-theme="dark"] .contact-page .contact-support-action small,
+html[data-theme="dark"] .contact-page .faq-chat-head b,
+html[data-theme="dark"] .contact-page .faq-chat-head small,
+html[data-theme="dark"] .contact-page .faq-bubble,
+html[data-theme="dark"] .contact-page .faq-bubble b,
+html[data-theme="dark"] .contact-page .faq-bubble p,
+html[data-theme="dark"] .contact-page .faq-bubble small,
+html[data-theme="dark"] .contact-page .faq-chat-suggestions>span,
+html[data-theme="dark"] .contact-page .faq-chat-suggestions button,
+html[data-theme="dark"] .contact-page .faq-chat-compose,
+html[data-theme="dark"] .contact-page .faq-chat-compose p{color:#203e4c!important}
+html[data-theme="dark"] .contact-page .contact-support-panel,
+html[data-theme="dark"] .contact-page .faq-chat-panel,
+html[data-theme="dark"] .contact-page .faq-chat-messages{background:#fff!important;border-color:#dce8ec!important}
+html[data-theme="dark"] .contact-page .faq-chat-head,
+html[data-theme="dark"] .contact-page .faq-chat-suggestions,
+html[data-theme="dark"] .contact-page .faq-chat-compose{background:#f2f8f8!important;border-color:#dce8ec!important}
+html[data-theme="dark"] .contact-page .faq-bubble{background:#edf5f6!important;border-color:#dce8ec!important}
+html[data-theme="dark"] .contact-page .faq-chat-suggestions button,
+html[data-theme="dark"] .contact-page .contact-support-action{background:#fff!important;border-color:#d5e4e8!important}
+html[data-theme="dark"] .contact-page .contact-support-action{color:#203e4c!important}
+html[data-theme="dark"] .contact-page .contact-support-action svg{color:#187d83!important}
+.contact-page .contact-page-heading h2{color:#203e4c!important}
+.contact-page .contact-page-heading p{color:#526b77!important}
+.contact-page .contact-layout{gap:16px!important;align-items:stretch!important}
+.contact-page .contact-support-panel,.contact-page .faq-chat-panel{background:#fff!important;color:#203e4c!important;border:1px solid #dce8ec!important;box-shadow:0 8px 24px rgba(30,75,90,.06)!important}
+.contact-page .contact-support-panel{padding:20px!important}
+.contact-page .contact-direct-label{color:#24616b!important;font-weight:800!important}
+.contact-page .contact-support-action{background:#f7fbfc!important;color:#203e4c!important;border:1px solid #d6e5e9!important;min-height:62px!important}
+.contact-page .contact-support-action b{color:#203e4c!important}
+.contact-page .contact-support-action small{color:#58717c!important}
+.contact-page .faq-chat-head{background:#eaf5f3!important;color:#203e4c!important;border-bottom:1px solid #d7e8e5!important}
+.contact-page .faq-chat-head b{color:#203e4c!important}
+.contact-page .faq-chat-head small{color:#42636d!important}
+.contact-page .faq-chat-tag{background:#fff!important;color:#286f75!important;border:1px solid #d6e8e5!important}
+.contact-page .faq-chat-messages{background:#fff!important}
+.contact-page .faq-bubble{background:#edf5f6!important;color:#294653!important;border:1px solid #dfeaec!important}
+.contact-page .faq-bubble b{color:#203e4c!important}
+.contact-page .faq-bubble p{color:#405e6a!important}
+.contact-page .faq-bubble small{color:#647d87!important}
+.contact-page .faq-chat-suggestions{background:#f8fbfc!important;border-top:1px solid #dfeaec!important}
+.contact-page .faq-chat-suggestions>span{color:#496773!important}
+.contact-page .faq-chat-suggestions button{background:#fff!important;border:1px solid #cbdde1!important;color:#244d5b!important}
+.contact-page .faq-chat-compose{background:#f4f8f9!important;color:#405d68!important;border-top:1px solid #dfeaec!important}
+.contact-page .faq-chat-compose p{color:#526b77!important}
+#servicesSection .service-grid{align-items:stretch!important}
+#servicesSection .service-card{min-height:170px!important;height:auto!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;gap:10px!important;overflow:visible!important}
+#servicesSection .service-card-main{flex:1 1 auto!important;min-width:0!important}
+#servicesSection .service-card-action,#servicesSection .service-newsletter-action{display:flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;width:100%!important;min-width:0!important;min-height:39px!important;height:auto!important;flex:0 0 auto!important;box-sizing:border-box!important;margin:0!important;padding:8px 9px!important;white-space:normal!important;line-height:1.6!important;font-size:10px!important;text-align:center!important;overflow:visible!important}
+#servicesSection .service-newsletter-action{background:#edf2fb!important;border:1px solid #cfdaf0!important;color:#415f98!important;border-radius:10px!important;font-weight:800!important}
+#servicesSection .service-newsletter-action svg{width:16px!important;height:16px!important;flex:0 0 16px!important}
+#servicesSection .service-card-action svg{width:15px!important;height:15px!important;flex:0 0 15px!important}
+@media(max-width:560px){
+ .contact-page .contact-layout{grid-template-columns:1fr!important}
+ .contact-page .contact-support-panel,.contact-page .faq-chat-panel{border-radius:18px!important}
+ #servicesSection .service-card{min-height:160px!important;padding:11px!important;gap:8px!important}
+ #servicesSection .service-card-action,#servicesSection .service-newsletter-action{min-height:38px!important;font-size:9px!important;padding:7px 5px!important}
+}
