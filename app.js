@@ -330,7 +330,8 @@ function wire(){
   if(socialLink&&!socialLink.closest(".contact-options")){event.preventDefault();showContactOptions("contact",socialLink.dataset.h24Title||socialLink.textContent.trim()||"ادامه در پیام‌رسان");}
  });
  $("navCoreBtn").onclick=()=>showView("contact");
- initContactChat();
+ $("contactEitaaBtn")?.addEventListener("click",()=>showContactOptions("contact","پشتیبانی حورانت۲۴ در ایتا"));
+ $("contactTelegramBtn")?.addEventListener("click",()=>showContactOptions("contact","پشتیبانی حورانت۲۴ در تلگرام"));
  $("modalBackdrop").addEventListener("click",e=>{if(e.target===$("modalBackdrop"))closeModal();});
  $("serviceSearch").addEventListener("input",renderServices);
  $("productSearch")?.addEventListener("input",e=>{state.productSearch=e.target.value;renderProducts();});
