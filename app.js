@@ -387,7 +387,7 @@ function wire(){
  $("homeStoreCta")?.addEventListener("click",()=>showView("products"));
  $("allServices").onclick=()=>{state.activeCategory="all";document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x.dataset.category==="all"));showView("services");};
  $("searchToggle").onclick=()=>{showView("services");$("serviceSearch").focus();};
- $("assistantBtn").onclick=()=>window.openHoranetAssistant?window.openHoranetAssistant():showContactOptions("contact","پشتیبانی حورانت۲۴");
+
  $("profileBtn").onclick=()=>showView("account");
  document.querySelectorAll("[data-view]").forEach(btn=>btn.addEventListener("click",e=>{e.preventDefault();showView(btn.dataset.view);}));
  $("loginBtn").onclick=showLogin;
