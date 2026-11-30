@@ -247,3 +247,40 @@ footer{margin-top:30px!important}
  .detail-block ul,.detail-block ol{padding-right:20px!important;padding-left:0!important}
  .modal-actions>#serviceRequest,.modal-actions>#favoriteBtn{min-height:48px!important;font-size:12px!important}
 }
+
+/* Support and membership: accessible contrast and clear actions */
+.feature-banner{background:linear-gradient(112deg,#173b4a 0%,#1d5260 58%,#245f69 100%)!important;color:#fff!important;border:1px solid #2d6670!important}
+.feature-banner .eyebrow{color:#b9eee7!important}.feature-banner h2{color:#fff!important;text-shadow:none!important}
+.feature-banner p{color:#e5f0f2!important;opacity:1!important}
+.feature-banner .light-btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;min-height:44px!important;padding:10px 17px!important;border:1px solid #fff!important;border-radius:12px!important;background:#fff!important;color:#174b59!important;font-size:12px!important;font-weight:800!important;box-shadow:0 4px 12px rgba(0,0,0,.12)!important}
+.feature-banner .light-btn svg{width:17px!important;height:17px!important;flex:0 0 auto!important}
+.feature-banner .assistant-ring{background:#ffffff18!important;border:1px solid #b9eee766!important;color:#d4faf3!important;box-shadow:none!important}
+.feature-banner .bubble{background:#fff!important;border:1px solid #fff!important;color:#245b67!important;backdrop-filter:none!important;box-shadow:none!important}
+.membership-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:stretch!important}
+.membership-card{min-width:0!important;background:#fff!important;border:1px solid #dce8ec!important;color:#203e4c!important}
+.membership-card h2{color:#203e4c!important}.membership-card p{color:#536b78!important;line-height:2!important}
+.membership-card .eyebrow{color:#287f83!important}.membership-link{color:#176f78!important;position:relative;z-index:1!important}
+.newsletter-card{background:linear-gradient(145deg,#f3fbfa,#fff)!important;border-color:#b9ddda!important}
+.newsletter-card .membership-icon{background:#dff3ef!important;color:#187f7c!important}
+.newsletter-join-btn{border:0!important;background:#176f78!important;color:#fff!important;border-radius:11px!important;padding:11px 15px!important;min-height:43px!important;font:inherit!important;font-size:11px!important;font-weight:800!important;cursor:pointer!important}
+.newsletter-join-btn svg{width:16px!important;height:16px!important}
+.contact-page .contact-page-heading h2{color:#203e4c!important}.contact-page .contact-page-heading p{color:#536b78!important}
+.contact-page .faq-chat-panel{background:#fff!important;border:1px solid #dce8ec!important;color:#203e4c!important}
+.contact-page .faq-chat-head{background:#eaf5f3!important;border-bottom:1px solid #d7e8e5!important;color:#203e4c!important}
+.contact-page .faq-chat-head b{color:#203e4c!important}.contact-page .faq-chat-head small{color:#47636d!important}
+.contact-page .faq-chat-tag{background:#fff!important;color:#286f75!important;border:1px solid #d6e8e5!important}
+.contact-page .faq-chat-messages{background:#fff!important}
+.contact-page .faq-bubble{background:#f0f6f7!important;color:#294653!important;border:1px solid #dfeaec!important}
+.contact-page .faq-bubble p,.contact-page .faq-bubble small{color:#405e6a!important}
+.contact-page .faq-chat-suggestions{background:#f8fbfc!important;border-top:1px solid #e1eaed!important}
+.contact-page .faq-chat-suggestions>span{color:#496773!important}
+.contact-page .faq-chat-suggestions button{background:#fff!important;border:1px solid #cbdde1!important;color:#244d5b!important}
+.contact-page .faq-chat-suggestions button:focus-visible,.contact-page .faq-chat-suggestions button:hover{background:#e8f5f2!important;border-color:#80c8bd!important;color:#155f66!important}
+.contact-page .faq-answer-action{background:#176f78!important;color:#fff!important;border-color:#176f78!important}
+.contact-page .faq-chat-compose{background:#f4f8f9!important;color:#405d68!important;border-top:1px solid #e1eaed!important}
+.contact-page .contact-support-panel{background:#fff!important;border:1px solid #dce8ec!important}
+.contact-page .contact-direct-label{color:#244d5b!important}
+.contact-page .contact-support-action{background:#f7fbfc!important;color:#244d5b!important;border:1px solid #d8e6e9!important}
+.contact-page .contact-support-action b{color:#203e4c!important}.contact-page .contact-support-action small{color:#536b78!important}
+@media(max-width:900px){.membership-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:600px){.membership-grid{grid-template-columns:1fr!important;gap:10px!important}.membership-card{min-height:0!important;padding:17px!important}.feature-banner{padding:22px 18px!important;min-height:0!important}.feature-banner h2{font-size:21px!important}.feature-banner p{font-size:11px!important;max-width:100%!important}.feature-banner .assistant-art{opacity:.2!important}}
