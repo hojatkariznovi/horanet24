@@ -183,3 +183,43 @@ footer{margin-top:30px!important}
  .home-category-story{min-height:96px!important;padding:10px 8px!important}
  .home-story-content small{font-size:7px!important}
 }
+
+
+/* Horanet24 alignment and service newsletter actions */
+
+.shell{width:min(100% - 28px,1180px)!important;margin-inline:auto!important;padding-inline:0!important}
+#servicesSection{width:100%;margin-inline:auto!important}
+#servicesSection>.section-head{display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important}
+#servicesSection>.section-head>div{width:100%;text-align:center!important}
+#servicesSection .category-row{justify-content:center!important;flex-wrap:wrap!important;overflow:visible!important}
+#servicesSection .subcategory-row{justify-content:center!important}
+#servicesSection .search-wrap{width:min(100%,720px)!important;margin:0 auto 18px!important}
+#servicesSection .service-grid{width:100%!important;max-width:1120px!important;margin-inline:auto!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:stretch!important;gap:14px!important}
+#servicesSection .service-card{min-width:0!important;min-height:0!important;height:100%!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:12px!important;padding:17px!important;text-align:right!important}
+#servicesSection .service-card-main{width:100%!important;min-height:76px!important;align-items:center!important;flex-direction:row!important;gap:12px!important}
+#servicesSection .service-copy{flex:1!important;min-width:0!important}
+#servicesSection .service-card-action,#servicesSection .service-newsletter-action{width:100%!important;min-height:40px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;border-radius:11px!important;font-family:inherit!important;font-size:11px!important;font-weight:700!important;white-space:normal!important;line-height:1.6!important}
+#servicesSection .service-card-action{margin-top:auto!important}
+#servicesSection .service-newsletter-action{border:1px solid #dce5f5!important;background:#f4f6fc!important;color:#5b6d9d!important}
+#servicesSection .service-newsletter-action:hover{background:#eaf0fb!important;border-color:#cbd6ef!important}
+#servicesSection .service-newsletter-action svg{width:16px!important;height:16px!important;flex:0 0 auto!important}
+#servicesSection .service-card-action svg{flex:0 0 auto!important}
+.app-modal{margin-inline:auto!important;text-align:right!important}
+.app-modal #modalTitle{line-height:1.8!important;text-align:right!important}
+.app-modal .detail-block{width:100%!important;text-align:right!important}
+.app-modal .detail-block ul,.app-modal .detail-block ol{padding-inline-start:0!important;padding-inline-end:22px!important}
+.app-modal .modal-actions{justify-content:center!important}
+@media(max-width:900px){#servicesSection .service-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:560px){
+ .shell{width:calc(100% - 24px)!important}
+ #servicesSection>.section-head{justify-content:center!important}
+ #servicesSection .category-row{justify-content:flex-start!important;flex-wrap:nowrap!important;overflow-x:auto!important}
+ #servicesSection .service-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ #servicesSection .service-card{padding:12px!important;gap:9px!important;border-radius:14px!important}
+ #servicesSection .service-card-main{min-height:98px!important;align-items:flex-start!important;flex-direction:column!important;gap:7px!important}
+ #servicesSection .service-copy b{font-size:10px!important;line-height:1.7!important}
+ #servicesSection .service-copy small{font-size:8px!important;line-height:1.7!important}
+ #servicesSection .service-card-action,#servicesSection .service-newsletter-action{min-height:36px!important;padding:6px 5px!important;font-size:8px!important;gap:4px!important;border-radius:9px!important}
+ #servicesSection .service-card-action svg,#servicesSection .service-newsletter-action svg{width:13px!important;height:13px!important}
+}
+@media(max-width:360px){#servicesSection .service-grid{grid-template-columns:1fr!important}}
