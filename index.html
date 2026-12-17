@@ -99,21 +99,20 @@ footer{padding:27px 0 18px;text-align:center;color:#929d95;font-size:10px;line-h
 (()=>{"use strict";
 const $=id=>document.getElementById(id),toast=msg=>{const el=$("toast");el.textContent=msg;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2400)};
 const supabaseUrl="https://iqrgqkluuhbyphtihsls.supabase.co",publishableKey="sb_publishable_jJeR9OBKSiQU4dBnQrGILA_I56-Npbf";
-let client=null,services=[],categories=[];
+let client=null,services=[],categories=[],selectedCategoryId=null;
 if(window.supabase?.createClient)client=window.supabase.createClient(supabaseUrl,publishableKey);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function renderServices(list){const root=$("serviceList");if(!list.length){root.innerHTML='<div class="empty">فهرست خدمات در حال آماده‌سازی است.<br>به‌زودی خدمات و مراکز قابل جست‌وجو در این بخش قرار می‌گیرند.</div>';return}
 root.innerHTML=list.map(s=>'<article class="service-item"><span class="cat-icon">✳</span><span><b>'+esc(s.title)+'</b><small>'+esc(s.summary||s.price_label||"اطلاعات بیشتر به‌زودی")+'</small></span></article>').join("")}
 async function load(){if(!client){renderServices([]);return}
-try{const [c,s]=await Promise.all([client.from("service_categories").select("id,title,slug,icon,sort_order").eq("is_active",true).order("sort_order"),client.from("services").select("id,title,summary,slug,category_id,sort_order").eq("is_active",true).order("sort_order")]);
+try{const [c,s]=await Promise.all([client.from("service_categories").select("id,title,slug,icon,sort_order,parent_id").eq("is_active",true).order("sort_order"),client.from("services").select("id,title,summary,slug,category_id,sort_order").eq("is_active",true).order("sort_order")]);
 if(!c.error)categories=c.data||[];if(!s.error)services=s.data||[];
 if(services.length)renderServices(services);else renderServices([]);
-if(categories.length){const root=$("categoryGrid");root.innerHTML=categories.map(x=>'<button class="category" data-category="'+esc(x.title)+'"><span class="cat-icon">'+esc(x.icon||"✳")+'</span><b>'+esc(x.title)+'</b></button>').join("")}
+if(categories.length){const root=$("categoryGrid");root.innerHTML=categories.filter(x=>!x.parent_id).map(x=>'<button class="category" data-category-id="'+esc(x.id)+'"><span class="cat-icon">'+esc(x.icon||"✳")+'</span><b>'+esc(x.title)+'</b></button>').join("")}
 }catch(e){renderServices([])}}
-function search(){const q=$("serviceSearch").value.trim().toLocaleLowerCase("fa");if(!q){document.querySelector("#services").scrollIntoView({behavior:"smooth"});return}
-const found=services.filter(s=>(s.title+" "+(s.summary||"")).toLocaleLowerCase("fa").includes(q));renderServices(found);document.querySelector("#services").scrollIntoView({behavior:"smooth"});if(!found.length)toast("موردی پیدا نشد؛ فهرست خدمات در حال تکمیل است.") }
+function search(){const q=$("serviceSearch").value.trim().toLocaleLowerCase("fa");let found=services;if(selectedCategoryId){const ids=new Set([selectedCategoryId,...categories.filter(x=>x.parent_id===selectedCategoryId).map(x=>x.id)]);found=found.filter(s=>ids.has(s.category_id))}if(q)found=found.filter(s=>(s.title+" "+(s.summary||"")).toLocaleLowerCase("fa").includes(q));renderServices(found);document.querySelector("#services").scrollIntoView({behavior:"smooth"});if(!found.length)toast("برای این دسته هنوز خدمتی ثبت نشده است.") }
 $("searchFocus").addEventListener("click",()=>$("serviceSearch").focus());$("goExplore").addEventListener("click",()=>$("serviceSearch").focus());$("searchButton").addEventListener("click",search);$("serviceSearch").addEventListener("keydown",e=>{if(e.key==="Enter")search()});
-$("categoryGrid").addEventListener("click",e=>{const b=e.target.closest("[data-category]");if(!b)return;$("serviceSearch").value=b.dataset.category;search()});
+$("categoryGrid").addEventListener("click",e=>{const b=e.target.closest("[data-category-id]");if(!b)return;selectedCategoryId=b.dataset.categoryId;$("serviceSearch").value="";search()});
 document.querySelectorAll("[data-scroll]").forEach(b=>b.addEventListener("click",()=>{document.getElementById(b.dataset.scroll)?.scrollIntoView({behavior:"smooth"});document.querySelectorAll(".nav-item").forEach(x=>x.classList.toggle("active",x===b))}));
 load();
 if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
