@@ -160,3 +160,76 @@ create policy provider_wallet_tx_admin_all on public.provider_wallet_transaction
 grant select on public.provider_members,public.provider_services,public.marketplace_leads,public.marketplace_lead_items,public.marketplace_orders,public.marketplace_order_items,public.marketplace_order_events,public.provider_wallets,public.provider_wallet_transactions to authenticated;
 grant insert,update,delete on public.provider_members,public.provider_services to authenticated;
 grant select on public.provider_services to anon;
+
+
+-- Transactional RPCs used only by the trusted Edge Function.
+alter table public.marketplace_leads add column if not exists idempotency_key text;
+create unique index if not exists marketplace_leads_idempotency_key_idx on public.marketplace_leads(idempotency_key) where idempotency_key is not null;
+
+create or replace function public.create_marketplace_order(
+ p_provider_id uuid,p_customer_user_id uuid,p_customer_name text,p_customer_phone text,p_city text,
+ p_description text,p_consent boolean,p_items jsonb,p_idempotency_key text
+) returns jsonb language plpgsql set search_path=public,pg_temp as $$
+declare
+ v_provider public.providers%rowtype; v_lead_id uuid; v_order_id uuid; v_order_number text;
+ v_existing record; v_item record; v_service record; v_count integer:=0;
+begin
+ if p_consent is distinct from true then raise exception 'consent_required'; end if;
+ if length(trim(coalesce(p_customer_name,'')))<2 then raise exception 'customer_name_required'; end if;
+ if length(regexp_replace(coalesce(p_customer_phone,''),'[^0-9]','','g'))<10 then raise exception 'valid_phone_required'; end if;
+ if p_idempotency_key is null or length(p_idempotency_key)<12 then raise exception 'idempotency_key_required'; end if;
+ if jsonb_typeof(p_items)<>'array' or jsonb_array_length(p_items)<1 or jsonb_array_length(p_items)>5 then raise exception 'invalid_order_items'; end if;
+ select * into v_provider from public.providers where id=p_provider_id and verification_status='verified' and is_published=true;
+ if not found then raise exception 'provider_not_available'; end if;
+ select l.id,o.id as order_id,o.order_number into v_existing from public.marketplace_leads l join public.marketplace_orders o on o.lead_id=l.id
+ where l.idempotency_key=p_idempotency_key and l.customer_user_id=p_customer_user_id limit 1;
+ if found then return jsonb_build_object('lead_id',v_existing.id,'order_id',v_existing.order_id,'order_number',v_existing.order_number,'idempotent',true); end if;
+ insert into public.marketplace_leads(provider_id,customer_user_id,customer_name,customer_phone,city,description,consent,idempotency_key)
+ values(p_provider_id,p_customer_user_id,trim(p_customer_name),p_customer_phone,nullif(trim(coalesce(p_city,'')),''),nullif(trim(coalesce(p_description,'')),''),true,p_idempotency_key) returning id into v_lead_id;
+ insert into public.marketplace_orders(lead_id,provider_id,customer_user_id,status,customer_note)
+ values(v_lead_id,p_provider_id,p_customer_user_id,'pending_confirmation',nullif(trim(coalesce(p_description,'')),'')) returning id,order_number into v_order_id,v_order_number;
+ for v_item in select * from jsonb_to_recordset(p_items) as x(provider_service_id uuid,service_id uuid) loop
+  select ps.id,ps.service_id,ps.price_mode,ps.price_riyal,ps.price_note,s.title into v_service
+  from public.provider_services ps join public.services s on s.id=ps.service_id
+  where ps.id=v_item.provider_service_id and ps.provider_id=p_provider_id and ps.service_id=v_item.service_id and ps.is_active=true and s.is_active=true;
+  if not found then raise exception 'service_not_offered_by_provider'; end if;
+  insert into public.marketplace_lead_items(lead_id,service_id,provider_service_id,service_title_snapshot) values(v_lead_id,v_service.service_id,v_service.id,v_service.title);
+  insert into public.marketplace_order_items(order_id,service_id,provider_service_id,service_title_snapshot,agreed_price_riyal,price_note)
+  values(v_order_id,v_service.service_id,v_service.id,v_service.title,case when v_service.price_mode in ('fixed','from') then v_service.price_riyal else null end,
+  coalesce(v_service.price_note,case when v_service.price_mode='quote' then 'نیازمند استعلام' when v_service.price_mode='from' then 'قیمت پایه' else null end));
+  v_count:=v_count+1;
+ end loop;
+ if v_count<>jsonb_array_length(p_items) then raise exception 'invalid_order_items'; end if;
+ insert into public.marketplace_order_events(order_id,actor_user_id,actor_role,from_status,to_status,note)
+ values(v_order_id,p_customer_user_id,'customer',null,'pending_confirmation','ثبت سفارش توسط مشتری');
+ return jsonb_build_object('lead_id',v_lead_id,'order_id',v_order_id,'order_number',v_order_number,'status','pending_confirmation','idempotent',false);
+end; $$;
+
+create or replace function public.update_marketplace_order_status(
+ p_order_id uuid,p_actor_user_id uuid,p_actor_role text,p_to_status text,p_note text default null
+) returns jsonb language plpgsql set search_path=public,pg_temp as $$
+declare v_order public.marketplace_orders%rowtype;
+begin
+ if p_actor_role not in ('provider','customer','admin') then raise exception 'invalid_actor_role'; end if;
+ if p_to_status not in ('accepted','in_progress','completed','cancelled','rejected') then raise exception 'invalid_target_status'; end if;
+ select * into v_order from public.marketplace_orders where id=p_order_id for update;
+ if not found then raise exception 'order_not_found'; end if;
+ if p_actor_role='customer' then
+  if v_order.customer_user_id is distinct from p_actor_user_id or p_to_status<>'cancelled' or v_order.status not in ('new','pending_confirmation','accepted') then raise exception 'customer_transition_not_allowed'; end if;
+ else
+  if p_to_status in ('accepted','rejected') and v_order.status not in ('new','pending_confirmation') then raise exception 'invalid_status_transition'; end if;
+  if p_to_status='in_progress' and v_order.status<>'accepted' then raise exception 'invalid_status_transition'; end if;
+  if p_to_status='completed' and v_order.status<>'in_progress' then raise exception 'invalid_status_transition'; end if;
+  if p_to_status='cancelled' and v_order.status not in ('new','pending_confirmation','accepted','in_progress') then raise exception 'invalid_status_transition'; end if;
+ end if;
+ update public.marketplace_orders set status=p_to_status,accepted_at=case when p_to_status='accepted' then now() else accepted_at end,
+ completed_at=case when p_to_status='completed' then now() else completed_at end,
+ cancelled_at=case when p_to_status='cancelled' then now() else cancelled_at end,updated_at=now() where id=p_order_id;
+ insert into public.marketplace_order_events(order_id,actor_user_id,actor_role,from_status,to_status,note)
+ values(p_order_id,p_actor_user_id,p_actor_role,v_order.status,p_to_status,nullif(trim(coalesce(p_note,'')),''));
+ return jsonb_build_object('order_id',p_order_id,'from_status',v_order.status,'status',p_to_status);
+end; $$;
+revoke all on function public.create_marketplace_order(uuid,uuid,text,text,text,text,boolean,jsonb,text) from public,anon,authenticated;
+grant execute on function public.create_marketplace_order(uuid,uuid,text,text,text,text,boolean,jsonb,text) to service_role;
+revoke all on function public.update_marketplace_order_status(uuid,uuid,text,text,text) from public,anon,authenticated;
+grant execute on function public.update_marketplace_order_status(uuid,uuid,text,text,text) to service_role;
