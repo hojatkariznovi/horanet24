@@ -233,3 +233,44 @@ revoke all on function public.create_marketplace_order(uuid,uuid,text,text,text,
 grant execute on function public.create_marketplace_order(uuid,uuid,text,text,text,text,boolean,jsonb,text) to service_role;
 revoke all on function public.update_marketplace_order_status(uuid,uuid,text,text,text) from public,anon,authenticated;
 grant execute on function public.update_marketplace_order_status(uuid,uuid,text,text,text) to service_role;
+
+
+-- Final access-policy tightening and foreign-key indexes (applied 2026-12-18).
+drop policy if exists providers_public_read on public.providers;
+drop policy if exists providers_owner_read on public.providers;
+drop policy if exists providers_admin_all on public.providers;
+create policy providers_read_public_or_owner on public.providers for select to anon,authenticated
+ using ((verification_status='verified' and is_published=true) or owner_user_id=(select auth.uid()));
+drop policy if exists provider_members_owner_manage on public.provider_members;
+drop policy if exists provider_members_admin_all on public.provider_members;
+create policy provider_members_owner_insert on public.provider_members for insert to authenticated with check(exists(select 1 from public.providers p where p.id=provider_id and p.owner_user_id=(select auth.uid())));
+create policy provider_members_owner_update on public.provider_members for update to authenticated using(exists(select 1 from public.providers p where p.id=provider_id and p.owner_user_id=(select auth.uid()))) with check(exists(select 1 from public.providers p where p.id=provider_id and p.owner_user_id=(select auth.uid())));
+create policy provider_members_owner_delete on public.provider_members for delete to authenticated using(exists(select 1 from public.providers p where p.id=provider_id and p.owner_user_id=(select auth.uid())));
+drop policy if exists provider_services_public_read on public.provider_services;
+drop policy if exists provider_services_owner_manage on public.provider_services;
+drop policy if exists provider_services_admin_all on public.provider_services;
+create policy provider_services_read_public_or_owner on public.provider_services for select to anon,authenticated using((is_active=true and exists(select 1 from public.providers p where p.id=provider_id and p.verification_status='verified' and p.is_published=true)) or exists(select 1 from public.providers p where p.id=provider_id and p.owner_user_id=(select auth.uid())));
+create policy provider_services_owner_insert on public.provider_services for insert to authenticated with check(exists(select 1 from public.providers p where p.id=provider_id and p.owner_user_id=(select auth.uid())));
+create policy provider_services_owner_update on public.provider_services for update to authenticated using(exists(select 1 from public.providers p where p.id=provider_id and p.owner_user_id=(select auth.uid()))) with check(exists(select 1 from public.providers p where p.id=provider_id and p.owner_user_id=(select auth.uid())));
+create policy provider_services_owner_delete on public.provider_services for delete to authenticated using(exists(select 1 from public.providers p where p.id=provider_id and p.owner_user_id=(select auth.uid())));
+drop policy if exists marketplace_leads_customer_read on public.marketplace_leads;
+drop policy if exists marketplace_leads_provider_read on public.marketplace_leads;
+drop policy if exists marketplace_leads_admin_all on public.marketplace_leads;
+create policy marketplace_leads_read_customer_or_provider on public.marketplace_leads for select to authenticated using(customer_user_id=(select auth.uid()) or exists(select 1 from public.providers p where p.id=provider_id and p.owner_user_id=(select auth.uid())));
+drop policy if exists marketplace_lead_items_admin_all on public.marketplace_lead_items;
+drop policy if exists marketplace_orders_customer_read on public.marketplace_orders;
+drop policy if exists marketplace_orders_provider_read on public.marketplace_orders;
+drop policy if exists marketplace_orders_admin_all on public.marketplace_orders;
+create policy marketplace_orders_read_customer_or_provider on public.marketplace_orders for select to authenticated using(customer_user_id=(select auth.uid()) or exists(select 1 from public.providers p where p.id=provider_id and p.owner_user_id=(select auth.uid())));
+drop policy if exists marketplace_order_items_admin_all on public.marketplace_order_items;
+drop policy if exists marketplace_order_events_admin_all on public.marketplace_order_events;
+drop policy if exists provider_wallets_admin_all on public.provider_wallets;
+drop policy if exists provider_wallet_tx_admin_all on public.provider_wallet_transactions;
+create index if not exists marketplace_lead_items_service_idx on public.marketplace_lead_items(service_id);
+create index if not exists marketplace_lead_items_provider_service_idx on public.marketplace_lead_items(provider_service_id);
+create index if not exists marketplace_order_items_order_idx on public.marketplace_order_items(order_id);
+create index if not exists marketplace_order_items_service_idx on public.marketplace_order_items(service_id);
+create index if not exists marketplace_order_items_provider_service_idx on public.marketplace_order_items(provider_service_id);
+create index if not exists marketplace_order_events_actor_idx on public.marketplace_order_events(actor_user_id);
+create index if not exists provider_wallet_transactions_created_by_idx on public.provider_wallet_transactions(created_by);
+create index if not exists provider_wallet_transactions_lead_idx on public.provider_wallet_transactions(reference_lead_id);
