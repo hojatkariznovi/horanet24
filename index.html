@@ -14,6 +14,7 @@
 <meta property="og:url" content="https://horanet24.ir/">
 <link rel="canonical" href="https://horanet24.ir/">
 <link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./assistant-chat.css?v=1">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,7 +48,7 @@ footer{padding:27px 0 18px;text-align:center;color:#929d95;font-size:10px;line-h
 <div class="app">
 <header class="top">
 <a class="brand" href="./" aria-label="حورانت، خانه"><span class="brand-mark">ح</span><span><span class="brand-name">حورانت<span>۲۴</span></span><small>خدمات، نزدیک‌تر و ساده‌تر</small></span></a>
-<div class="top-actions"><button class="icon-btn" id="searchFocus" aria-label="جستجو">⌕</button><a class="icon-btn" href="./founder.html" aria-label="معرفی بنیان‌گذار">ح</a></div>
+<div class="top-actions"><button class="icon-btn" id="searchFocus" aria-label="جستجو">⌕</button><a class="icon-btn" href="./provider.html" aria-label="پنل مرکز">⌂</a><a class="icon-btn" href="./founder.html" aria-label="معرفی بنیان‌گذار">ح</a></div>
 </header>
 <main>
 <section class="welcome" id="home">
@@ -68,6 +69,10 @@ footer{padding:27px 0 18px;text-align:center;color:#929d95;font-size:10px;line-h
 <section class="section" id="services">
 <div class="section-head"><div><span class="eyebrow">انتخاب آگاهانه</span><h2>خدمات پرکاربرد</h2><p>فهرست خدمات پس از تکمیل اطلاعات مراکز نمایش داده می‌شود.</p></div></div>
 <div class="panel"><div class="service-list" id="serviceList"><div class="empty">در حال دریافت فهرست خدمات…</div></div></div>
+</section>
+<section class="section" id="centers">
+<div class="section-head"><div><span class="eyebrow">انتخاب از میان مراکز واقعی</span><h2>مراکز خدماتی</h2><p>فقط مراکزی نمایش داده می‌شوند که تأیید و منتشر شده باشند.</p></div><a class="muted-link" href="./provider.html">ثبت مرکز</a></div>
+<div class="feature-grid" id="providerList"><div class="panel empty">در حال دریافت مراکز تأییدشده…</div></div>
 </section>
 <section class="promo">
 <div><span class="eyebrow">برای انتخاب مطمئن‌تر</span><h3>فقط پیدا کردن کافی نیست؛ مقایسه مهم است.</h3><p>هدف حورانت این است که اطلاعات خدمات، قیمت‌ها و مراکز را شفاف‌تر در دسترس قرار دهد تا بتوانی آگاهانه انتخاب کنی.</p></div>
@@ -91,7 +96,7 @@ footer{padding:27px 0 18px;text-align:center;color:#929d95;font-size:10px;line-h
 <button class="nav-item active" data-scroll="home">⌂<small>خانه</small></button>
 <button class="nav-item" data-scroll="categories">▦<small>دسته‌ها</small></button>
 <button class="nav-item" data-scroll="services">⌕<small>جستجو</small></button>
-<a class="nav-item" href="./founder.html">◉<small>درباره ما</small></a>
+<a class="nav-item" href="./orders.html">▤<small>سفارش‌ها</small></a><a class="nav-item" href="./provider.html">⌂<small>پنل مرکز</small></a><a class="nav-item" href="./founder.html">◉<small>درباره ما</small></a>
 </nav>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -118,4 +123,6 @@ load();
 if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 })();
 </script>
+<script src="./home-marketplace.js?v=1"></script>
+<script src="./assistant-chat.js?v=1"></script>
 </body></html>
