@@ -39,7 +39,7 @@
       const response=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","apikey":PUBLIC_KEY},body:JSON.stringify({messages:history})});
       const data=await response.json(); wait.remove();
       if(!response.ok)throw new Error(data.message||"ارتباط برقرار نشد.");
-      const answer=String(data.reply||"پاسخی دریافت نشد.");history.push({role:"assistant",content:answer});addMessage("assistant",answer);
+      const answer=String(data.reply||"پاسخی دریافت نشد.");history.push({role:"assistant",content:answer});addMessage("assistant",answer,data.centers||[]);
     }catch(error){wait.remove();addMessage("assistant",error.message||"ارتباط برقرار نشد. از راه ایتا با پشتیبانی تماس بگیر.");}
     finally{busy=false;input.disabled=false;form.querySelector("button").disabled=false;input.focus();}
   }
