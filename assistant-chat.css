@@ -17,3 +17,7 @@
 .h24-handoff-actions{display:flex;gap:8px;align-items:center}.h24-handoff-actions button,.h24-handoff-actions a{flex:1;text-align:center;border:0;border-radius:11px;padding:10px;background:#167e83;color:white;text-decoration:none;font:700 10px Estedad,Tahoma,sans-serif;cursor:pointer}.h24-handoff-actions a{background:#e6f2f2;color:#24777d}
 .h24-launch[hidden],.h24-panel[hidden],.h24-handoff[hidden]{display:none!important}
 @media(max-width:760px){#h24Assistant{right:12px;bottom:82px}.h24-panel{position:fixed;right:10px;left:10px;bottom:78px;width:auto;height:min(650px,calc(100dvh - 100px));min-height:360px}.h24-launch{padding:9px 12px}}
+
+.h24-center-links{display:grid;gap:6px;margin-top:9px}
+.h24-center-link{display:block;border:1px solid #dceae3;background:#f2f8f3;border-radius:10px;padding:8px 10px;color:#236d59;text-decoration:none;font-size:10px;font-weight:700}
+.h24-center-link:hover{background:#e6f2e9}
