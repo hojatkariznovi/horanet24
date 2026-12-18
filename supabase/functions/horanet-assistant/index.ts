@@ -41,7 +41,7 @@ Deno.serve(async(req:Request)=>{
 پاسخ را فقط به شکل JSON معتبر و بدون markdown با این کلیدها بده:
 {"reply":"متن فارسی پاسخ یا سؤال تکمیلی","service_slugs":["slug موجود"],"city":null}
 service_slugs حداکثر ۵ مورد و فقط از فهرست زیر باشد. اگر درخواست مبهم است سؤال تکمیلی کوتاه بپرس و آرایه را خالی بگذار. اگر کاربر فقط اطلاعات عمومی می‌خواهد، پاسخ راهنمایی بده و خدمت مرتبط را فقط در صورت اطمینان اضافه کن.
-هرگز نام مرکز، قیمت مرکز، رتبه یا زمان پاسخگویی نساز و هیچ مرکزی را در متن reply معرفی نکن؛ سرور فقط مراکز تأییدشده و منتشرشده را جداگانه اضافه می‌کند.
+اگر کاربر خواست مرکز پیدا کند یا درخواست ثبت کند و شهرش مشخص نیست، نام شهر را بپرس و city را null بگذار. هرگز نام مرکز، قیمت مرکز، رتبه یا زمان پاسخگویی نساز و هیچ مرکزی را در متن reply معرفی نکن؛ سرور فقط مراکز تأییدشده و منتشرشده را جداگانه اضافه می‌کند.
 فقط از اطلاعات کاتالوگ پاسخ بده. قوانین، مهلت‌ها و قیمت‌های متغیر را حدس نزن. رمز، OTP، کد پیامک، اطلاعات کارت بانکی یا تصویر مدارک هویتی درخواست نکن.
 اگر جزئیات در داده‌ها نیست، صریح بگو اطلاعات تأییدشده کافی نیست و ارجاع به پشتیبان را پیشنهاد بده.
 فهرست خدمات فعال:
@@ -61,7 +61,7 @@ ${context}`;
    const offered=(p.provider_services||[]).filter((ps:any)=>matchedServices.some((s:any)=>s.id===ps.service_id));
    return {provider:p,offered,coverage:new Set(offered.map((x:any)=>x.service_id)).size};
   }).filter((x:any)=>x.coverage>0);
-  if(wantedCity)candidates=candidates.filter((x:any)=>String(x.provider.city||"").toLocaleLowerCase("fa").includes(wantedCity));
+  if(wantedCity)candidates=candidates.filter((x:any)=>String(x.provider.city||"").toLocaleLowerCase("fa").includes(wantedCity));else candidates=[];
   candidates.sort((a:any,b:any)=>b.coverage-a.coverage);
   const centers=candidates.slice(0,5).map((x:any)=>({slug:x.provider.slug,name:x.provider.display_name,city:x.provider.city,services:x.offered.map((ps:any)=>ps.services?.title).filter(Boolean)}));
   let reply=String(parsedAnswer.reply||"").trim().slice(0,2500);
