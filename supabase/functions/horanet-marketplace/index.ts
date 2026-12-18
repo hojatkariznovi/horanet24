@@ -13,7 +13,7 @@ const allowedOrigins = new Set(["https://horanet24.ir","https://www.horanet24.ir
 const json = (body: unknown, status = 200, origin = "") => new Response(JSON.stringify(body), {status,headers:{"Content-Type":"application/json; charset=utf-8","Access-Control-Allow-Origin":origin||"https://horanet24.ir","Access-Control-Allow-Headers":"authorization, apikey, x-client-info, content-type","Access-Control-Allow-Methods":"POST, OPTIONS","Vary":"Origin"}});
 const clean = (v: unknown, max = 500) => String(v ?? "").trim().slice(0,max);
 function normalizeIranPhone(value: unknown) {
- let digits=String(value??"").replace(/\D/g,"");
+ let digits=String(value??"").replace(/[۰-۹]/g,d=>String("۰۱۲۳۴۵۶۷۸۹".indexOf(d))).replace(/[٠-٩]/g,d=>String("٠١٢٣٤٥٦٧٨٩".indexOf(d))).replace(/\D/g,"");
  if(digits.startsWith("0098"))digits="0"+digits.slice(4);
  else if(digits.startsWith("98")&&digits.length===12)digits="0"+digits.slice(2);
  else if(digits.length===10&&digits.startsWith("9"))digits="0"+digits;
