@@ -2,7 +2,7 @@
   "use strict";
   const SUPABASE_URL="https://iqrgqkluuhbyphtihsls.supabase.co";
   const SUPABASE_KEY="sb_publishable_jJeR9OBKSiQU4dBnQrGILA_I56-Npbf";
-  const HOME_URL=new URL("./",window.location.href).href;
+  const HOME_URL=(()=>{const next=new URLSearchParams(window.location.search).get("next");if(!next)return new URL("./",window.location.href).href;try{const target=new URL(next,window.location.origin);return target.origin===window.location.origin?target.href:new URL("./",window.location.href).href;}catch{return new URL("./",window.location.href).href;}})();
   const $=id=>document.getElementById(id);
   const area=$("loginFormArea"),state=$("loginState"),message=$("loginMessage");
   const client=window.supabase?.createClient?.(SUPABASE_URL,SUPABASE_KEY);
