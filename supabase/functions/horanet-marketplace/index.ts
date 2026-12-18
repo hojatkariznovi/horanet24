@@ -44,10 +44,35 @@ Deno.serve(async(req:Request)=>{
  const user=await authResponse.json();if(!user?.id)return json({error:"invalid_session"},401,origin);
  let body:any;try{body=await req.json();}catch{return json({error:"invalid_json"},400,origin);}
  const action=clean(body?.action,40);
- if(!["create_order","update_order_status"].includes(action))return json({error:"unknown_action"},400,origin);
+ if(!["create_order","update_order_status","admin_list_providers","admin_review_provider","admin_list_orders"].includes(action))return json({error:"unknown_action"},400,origin);
  if(!rateAllowed(user.id+":"+action))return json({error:"rate_limited",message:"تعداد درخواست‌ها زیاد است. چند دقیقه دیگر دوباره تلاش کنید."},429,origin);
  const db=createClient(URL,SERVICE_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
  try{
+  if(action.startsWith("admin_")){
+   const {data:admin,error:adminError}=await db.from("site_admins").select("user_id").eq("user_id",user.id).maybeSingle();
+   if(adminError||!admin)return json({error:"forbidden",message:"دسترسی مدیر تأیید نشد."},403,origin);
+   if(action==="admin_list_providers"){
+    const {data,error}=await db.from("providers").select("id,owner_user_id,slug,display_name,city,province,address,phone_public,verification_status,is_published,created_at").order("created_at",{ascending:false}).limit(150);
+    if(error)throw error;return json({ok:true,providers:data||[]},200,origin);
+   }
+   if(action==="admin_list_orders"){
+    const {data,error}=await db.from("marketplace_orders").select("id,order_number,status,created_at,providers(display_name,city),marketplace_leads(customer_name,customer_phone,city),marketplace_order_items(service_title_snapshot)").order("created_at",{ascending:false}).limit(150);
+    if(error)throw error;return json({ok:true,orders:data||[]},200,origin);
+   }
+   if(action==="admin_review_provider"){
+    const providerId=clean(body.provider_id,50),status=clean(body.status,20);
+    if(!providerId||!["verified","rejected","suspended","pending"].includes(status))return json({error:"invalid_input"},400,origin);
+    const publish=status==="verified"&&body.publish===true;
+    const {data:updated,error}=await db.from("providers").update({verification_status:status,is_published:publish,updated_at:new Date().toISOString()}).eq("id",providerId).select("id,owner_user_id,slug,display_name,verification_status,is_published").single();
+    if(error)throw error;
+    if(status==="verified"){const {error:walletError}=await db.from("provider_wallets").upsert({provider_id:providerId,balance_riyal:0,updated_at:new Date().toISOString()},{onConflict:"provider_id",ignoreDuplicates:true});if(walletError)console.error("wallet_init_failed",walletError.message);}
+    const {error:auditError}=await db.from("admin_audit_logs").insert({admin_id:user.id,target_user_id:updated.owner_user_id,action:"provider_"+status,details:{provider_id:providerId,is_published:publish}});
+    if(auditError)console.error("provider_audit_failed",auditError.message);
+    const {error:noticeError}=await db.from("notifications").insert({user_id:updated.owner_user_id,title:"وضعیت مرکز شما تغییر کرد",body:status==="verified"?(publish?"مرکز شما تأیید و منتشر شد.":"مرکز شما تأیید شد و منتظر انتشار است."):"وضعیت مرکز شما: "+status,link_url:"/provider.html"});
+    if(noticeError)console.error("provider_notice_failed",noticeError.message);
+    return json({ok:true,provider:updated},200,origin);
+   }
+  }
   if(action==="create_order"){
    const providerId=clean(body.provider_id,50),name=clean(body.customer_name,100),phone=normalizeIranPhone(body.customer_phone),city=clean(body.city,80),description=clean(body.description,1200),items=Array.isArray(body.items)?body.items.slice(0,5):[],consent=body.consent===true,idempotencyKey=clean(body.idempotency_key,100);
    if(!providerId||!name||!phone||!consent||items.length<1||!idempotencyKey)return json({error:"invalid_input",message:errorMessage(!consent?"consent_required":!name?"customer_name_required":!phone?"valid_phone_required":"invalid_order_items")},400,origin);
