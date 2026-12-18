@@ -65,10 +65,10 @@ ${context}`;
   candidates.sort((a:any,b:any)=>b.coverage-a.coverage);
   const centers=candidates.slice(0,5).map((x:any)=>({slug:x.provider.slug,name:x.provider.display_name,city:x.provider.city,services:x.offered.map((ps:any)=>ps.services?.title).filter(Boolean)}));
   let reply=String(parsedAnswer.reply||"").trim().slice(0,2500);
-  if(matchedServices.length)reply+="\\n\\nخدمات شناسایی‌شده: "+matchedServices.map((s:any)=>s.title).join("، ");
+  if(matchedServices.length)reply+="\n\nخدمات شناسایی‌شده: "+matchedServices.map((s:any)=>s.title).join("، ");
   if(matchedServices.length){
-   if(centers.length)reply+="\\n\\nمراکز تأییدشده منطبق:";
-   else reply+="\\n\\nدر حال حاضر مرکز تأییدشده و منتشرشده‌ای برای این خدمت"+(wantedCity?" در شهر "+String(parsedAnswer.city):"")+" در فهرست حورانت پیدا نشد.";
+   if(centers.length)reply+="\n\nمراکز تأییدشده منطبق:";
+   else reply+="\n\nدر حال حاضر مرکز تأییدشده و منتشرشده‌ای برای این خدمت"+(wantedCity?" در شهر "+String(parsedAnswer.city):"")+" در فهرست حورانت پیدا نشد.";
   }
   return json({reply,centers,matched_services:matchedServices});
  }catch(error){console.error("assistant_error",String(error));return json({error:"internal_error",message:"فعلاً امکان پاسخ‌گویی وجود ندارد."},500);}
