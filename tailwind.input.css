@@ -1,3 +1,65 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Horanet24 responsive layout baseline */
+*,*::before,*::after{box-sizing:border-box}
+html{width:100%;max-width:100%;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{width:100%;max-width:100%;margin-inline:auto;overflow-x:clip}
+img,video,iframe,canvas,svg{max-width:100%}
+input,select,textarea,button{font:inherit;max-width:100%}
+a,button{overflow-wrap:anywhere}
+h1,h2,h3,p,small,label{overflow-wrap:break-word}
+main,section,article,aside,form,header,footer{min-width:0}
+.grid>*{min-width:0}
+@media(max-width:767px){
+  body{font-size:14px}
+  body>header:not(#h24-global-nav){width:100%;max-width:100%}
+  body>header:not(#h24-global-nav)>div{width:100%;gap:10px;padding-left:14px!important;padding-right:14px!important}
+  body>header:not(#h24-global-nav) img{width:38px;height:38px;flex:0 0 38px}
+  body>header:not(#h24-global-nav) a{min-width:0}
+  body>header:not(#h24-global-nav) nav{max-width:100%;overflow-x:auto;white-space:nowrap}
+  main{width:100%;max-width:100%;padding-left:14px!important;padding-right:14px!important}
+  main>section{min-width:0}
+  main .max-w-7xl,main .max-w-6xl{max-width:100%}
+  main .grid{min-width:0}
+  main h1{font-size:clamp(1.55rem,6vw,2.1rem);line-height:1.55}
+  main h2{font-size:clamp(1.15rem,4.7vw,1.55rem);line-height:1.6}
+  main p{line-height:1.9}
+  main .rounded-\[2rem\]{border-radius:1.35rem}
+  main .rounded-3xl{border-radius:1.25rem}
+  main .p-7,main .p-8,main .p-10,main .p-14{padding:1.1rem}
+  main .px-5,main .px-6,main .px-8{padding-left:14px!important;padding-right:14px!important}
+  main .py-16{padding-top:2.5rem!important;padding-bottom:2.5rem!important}
+  main .py-14{padding-top:2rem!important;padding-bottom:2rem!important}
+  main .gap-10,main .gap-12{gap:1.5rem}
+  main .flex{min-width:0}
+  main .flex-wrap{row-gap:.65rem}
+  main input,main select,main textarea{width:100%;min-width:0}
+  main button,main a.inline-flex{min-height:42px}
+  main table{display:block;width:100%;max-width:100%;overflow-x:auto}
+  #h24-global-nav{font-size:14px}
+  #h24-menu-toggle{top:max(10px,env(safe-area-inset-top));left:10px;width:42px;height:42px}
+  #h24-bottom-nav{left:10px;right:10px;bottom:calc(7px + env(safe-area-inset-bottom));width:auto;min-height:60px;border-radius:17px}
+  #h24-bottom-nav a,#h24-bottom-nav button{font-size:9px;min-height:46px}
+  #h24-bottom-nav svg{width:18px;height:18px}
+  body{padding-bottom:calc(82px + env(safe-area-inset-bottom))!important}
+  #h24Assistant{right:10px;bottom:calc(84px + env(safe-area-inset-bottom))}
+  #h24Assistant .h24-panel{bottom:calc(82px + env(safe-area-inset-bottom));max-height:calc(100dvh - 110px)}
+  .market-card{min-width:0;max-width:100%;overflow-wrap:anywhere}
+  .market-card button,.market-card a{max-width:100%}
+}
+@media(max-width:420px){
+  body>header:not(#h24-global-nav)>div{padding-top:10px!important;padding-bottom:10px!important}
+  body>header:not(#h24-global-nav) .text-xl{font-size:1rem;line-height:1.5}
+  main{padding-left:12px!important;padding-right:12px!important}
+  main .p-6,main .p-5{padding:1rem}
+  main .gap-4{gap:.7rem}
+  main .text-4xl{font-size:1.8rem;line-height:1.55}
+  main .text-3xl{font-size:1.5rem;line-height:1.6}
+  #h24-bottom-nav{left:8px;right:8px;padding:5px}
+}
+@media(min-width:768px) and (max-width:1023px){
+  main{padding-left:22px;padding-right:22px}
+  main .grid{min-width:0}
+}
