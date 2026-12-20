@@ -25,6 +25,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Validate JavaScript syntax
+        run: for file in app.js admin.js admin-marketplace.js assistant-chat.js center.js centers.js homepage.js home-marketplace.js join-centers.js login.js orders.js provider.js register.js; do node --check "$file"; done
       - name: Install dependencies
         run: npm install --no-audit --no-fund
       - name: Build website
