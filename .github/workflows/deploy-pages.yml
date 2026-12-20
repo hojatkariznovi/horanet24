@@ -26,7 +26,7 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
       - name: Validate JavaScript
-        run: node --check app.js && node --check admin.js
+        run: for file in app.js admin.js admin-marketplace.js assistant-chat.js center.js centers.js homepage.js home-marketplace.js join-centers.js login.js orders.js provider.js register.js; do node --check "$file"; done
       - name: Build Tailwind site
         run: npm run build
       - name: Configure Pages
