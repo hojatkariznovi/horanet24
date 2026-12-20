@@ -64,7 +64,7 @@
     finally{btn.disabled=false;btn.textContent="ثبت درخواست پیگیری";}
   });
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden)close();});
-  window.openHoranetAssistant=open;
+  window.openHoranetAssistant=(initialMessage)=>{open();if(initialMessage)send(String(initialMessage));};
   const oldAssistant=document.getElementById("assistantBtn"); if(oldAssistant)oldAssistant.onclick=open;
   const nav=document.getElementById("navCoreBtn"); if(nav)nav.onclick=open;
 })();
