@@ -25,8 +25,14 @@
     </section>`;
   document.body.appendChild(root);
   const panel=root.querySelector(".h24-panel"), launch=root.querySelector(".h24-launch"), messages=root.querySelector(".h24-messages"), form=root.querySelector(".h24-compose"), input=form.elements.message, handoff=root.querySelector(".h24-handoff");
-  function addMessage(role, content) {
-    const el=document.createElement("div"); el.className="h24-msg "+(role==="assistant"?"bot":"user"); el.textContent=content; messages.appendChild(el); messages.scrollTop=messages.scrollHeight;
+  function addMessage(role, content, centers=[]) {
+    const el=document.createElement("div"); el.className="h24-msg "+(role==="assistant"?"bot":"user"); el.textContent=content;
+    if(role==="assistant"&&Array.isArray(centers)&&centers.length){
+      const links=document.createElement("div");links.className="h24-center-links";
+      centers.forEach(center=>{if(!center?.slug)return;const link=document.createElement("a");link.className="h24-center-link";link.href="./center.html?slug="+encodeURIComponent(center.slug);link.textContent=String(center.name||"مرکز خدماتی")+(center.city?" · "+center.city:"");links.appendChild(link);});
+      el.appendChild(links);
+    }
+    messages.appendChild(el); messages.scrollTop=messages.scrollHeight;
   }
   function open(){panel.hidden=false;launch.hidden=true;input.focus();}
   function close(){panel.hidden=true;launch.hidden=false;}
@@ -39,7 +45,7 @@
       const response=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","apikey":PUBLIC_KEY},body:JSON.stringify({messages:history})});
       const data=await response.json(); wait.remove();
       if(!response.ok)throw new Error(data.message||"ارتباط برقرار نشد.");
-      const answer=String(data.reply||"پاسخی دریافت نشد.");history.push({role:"assistant",content:answer});addMessage("assistant",answer);
+      const answer=String(data.reply||"پاسخی دریافت نشد.");history.push({role:"assistant",content:answer});addMessage("assistant",answer,data.centers||[]);
     }catch(error){wait.remove();addMessage("assistant",error.message||"ارتباط برقرار نشد. از راه ایتا با پشتیبانی تماس بگیر.");}
     finally{busy=false;input.disabled=false;form.querySelector("button").disabled=false;input.focus();}
   }
