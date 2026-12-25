@@ -34,32 +34,96 @@
     "serviceType": "Online"
   }
 }</script>
+<link rel="stylesheet" href="../tailwind.css">
+<link rel="stylesheet" href="../design-system.css?v=2">
+<link rel="stylesheet" href="../music-widget.css?v=1">
+<link rel="stylesheet" href="../service-contact.css?v=1">
 <style>
-:root{font-family:Vazirmatn,Tahoma,sans-serif;color:#1c3446;background:#f4f8fb}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 90% 4%,#e1f7f2 0,transparent 25%),linear-gradient(145deg,#f8fbfd,#eef4f8);line-height:2}a{color:#168f99;text-decoration:none}.wrap{width:min(920px,calc(100% - 32px));margin:auto}.top{display:flex;align-items:center;justify-content:space-between;padding:20px 0}.brand{font-weight:850;font-size:20px;color:#21495b}.brand span{color:#28aeb0}.top a:last-child{font-size:13px;font-weight:700}.hero{padding:34px 30px;border:1px solid white;border-radius:26px;background:linear-gradient(120deg,#e3f7f3,#f4f8fc 58%,#e9edfc);box-shadow:0 15px 40px #7195a51c}.crumb{font-size:12px;color:#7b929e}.eyebrow{font-size:12px;color:#269b9d;font-weight:700}.hero h1{font-size:clamp(25px,4.2vw,38px);line-height:1.55;margin:10px 0;color:#1c4055}.hero p{color:#6c8392;font-size:15px;margin:0;line-height:2.2}.cta{display:inline-flex;align-items:center;justify-content:center;margin-top:22px;padding:11px 22px;border-radius:13px;color:#fff;background:linear-gradient(110deg,#23b6ae,#5a94d6);box-shadow:0 8px 20px #3aa9a642;font-size:14px;font-weight:750}.content{padding:26px 0 50px}.info,.faq{margin:14px 0;padding:22px 24px;border:1px solid #fff;border-radius:20px;background:#ffffffc9;box-shadow:0 8px 24px #7798a412}.info h2,.faq h2{font-size:19px;color:#20566a;margin:0 0 10px}.info p,.info li,.faq p{font-size:14px;color:#617b8a;line-height:2.15}.info ul,.info ol{padding-right:22px;margin:8px 0}.info li{padding:2px 0}.faq details{border-top:1px solid #e7eff2;padding:12px 0}.faq details:first-of-type{border-top:0}.faq summary{cursor:pointer;font-size:14px;font-weight:700;color:#31596a}.faq details p{font-size:13px;color:#718795;margin:8px 0 0}.related{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.related a{padding:8px 12px;border:1px solid #dcebed;border-radius:12px;background:#fff;font-size:12px}.note{padding:16px 18px;border-right:3px solid #46bdb5;background:#eaf8f5;border-radius:12px;color:#5d7b83;font-size:12px;line-height:2}footer{padding:22px 0 36px;border-top:1px solid #e2edf0;color:#8194a0;font-size:12px}@media(max-width:600px){.hero{padding:25px 19px;border-radius:21px}.hero p{font-size:13px}.info,.faq{padding:18px 16px}.info h2,.faq h2{font-size:17px}.info p,.info li,.faq p{font-size:13px}.top{padding:14px 0}}
+.service-page{width:min(1080px,calc(100% - 32px));margin:auto;padding-bottom:100px}
+.service-top{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.service-brand{font-weight:900;color:var(--h24-color-primary);font-size:18px}
+.service-breadcrumb{font-size:11px;color:var(--h24-color-muted);padding:4px 0 16px}
+.service-vip{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 13px;border:1px solid #ead8ae;border-radius:13px;background:linear-gradient(100deg,#fffaf0,#fff)}
+.service-vip strong{font-size:12px;color:var(--h24-color-primary)}
+.service-vip small{display:block;color:var(--h24-color-muted);font-size:10px;margin-top:1px}
+.service-vip a{flex:none;padding:7px 12px;border-radius:9px;background:var(--h24-color-primary);color:white;font-size:10px;font-weight:800}
+.service-heading{padding:22px 0 14px}
+.service-heading h1{font-size:clamp(20px,3vw,27px);margin:0 0 4px}
+.service-heading p{font-size:12px;color:var(--h24-color-muted);margin:0}
+.provider-results{display:grid;gap:9px}
+.provider-result{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:14px 16px;background:white;border:1px solid var(--h24-color-border);border-radius:15px;box-shadow:var(--h24-shadow-sm);text-decoration:none;color:inherit}
+.provider-result:hover{border-color:var(--h24-color-secondary)}
+.provider-result-main{min-width:0}
+.provider-result-title{font-size:13px;font-weight:900;color:var(--h24-color-primary)}
+.provider-result-meta{font-size:10px;color:var(--h24-color-muted);margin-top:3px}
+.provider-result-services{font-size:10px;color:var(--h24-color-text);margin-top:6px;line-height:1.9}
+.provider-result-price{font-size:11px;font-weight:800;color:var(--h24-color-secondary);white-space:nowrap;text-align:left}
+.provider-result-action{font-size:10px;color:var(--h24-color-secondary);font-weight:800;margin-top:5px}
+.service-section{margin-top:26px;padding:20px;background:white;border:1px solid var(--h24-color-border);border-radius:var(--h24-radius-lg);box-shadow:var(--h24-shadow-sm)}
+.service-section h2{font-size:16px;margin:0 0 10px}
+.service-section p,.service-section li{font-size:12px;color:var(--h24-color-muted);line-height:2}
+.service-section ul,.service-section ol{padding-right:20px;margin:8px 0}
+.service-faq details{border-top:1px solid var(--h24-color-border);padding:11px 0}
+.service-faq summary{font-size:12px;font-weight:800;cursor:pointer}
+.service-faq details p{margin:7px 0 0}
+.service-related{display:flex;flex-wrap:wrap;gap:8px}
+.service-related a{padding:7px 10px;border:1px solid var(--h24-color-border);border-radius:9px;font-size:11px;color:var(--h24-color-secondary)}
+@media(max-width:600px){.service-page{width:calc(100% - 24px)}.service-top{padding:13px 0}.service-vip{padding:8px 9px}.service-vip small{max-width:205px}.provider-result{padding:12px;grid-template-columns:minmax(0,1fr) auto}.service-section{padding:15px}}
 </style>
 <link rel="stylesheet" href="../music-widget.css?v=1">
 <link rel="stylesheet" href="../service-contact.css?v=1">
 <link rel="stylesheet" href="../tailwind.css"></head>
 <body>
-<div class="wrap">
-<header class="top"><a class="brand" href="/"><b>حورانت۲۴</b></a><a href="/">صفحه اصلی حورانت۲۴ ←</a></header>
+<div class="service-page">
+<header class="service-top"><a class="service-brand" href="/">حورانت۲۴</a><a href="/" class="text-xs font-bold text-h24-secondary">صفحه اصلی ←</a></header>
 <main>
-<div class="crumb"><a href="/">خانه</a> ← راهنمای خدمات ← خدمات اینترنتی آنلاین و کافی‌نت غیرحضوری</div>
-<header class="hero"><span class="eyebrow">همراه دیجیتال شما</span><h1>خدمات اینترنتی آنلاین و کافی‌نت غیرحضوری</h1><p>اگر برای یک ثبت‌نام اینترنتی، پیگیری سامانه دولتی یا کار اداری آنلاین به راهنمایی نیاز دارید، ابتدا نوع خدمت و شرایط آن را مشخص کنید. حورانت۲۴ مسیر آشنایی با خدمات، مدارک و مراحل را ساده می‌کند و برای ادامه درخواست، شما را به ربات رسمی ایتا هدایت می‌کند.</p><a class="cta" href="#contact-options" data-h24-contact="true" aria-haspopup="dialog" target="_blank" rel="noopener">شروع درخواست در ربات ایتا ←</a></header>
-<div class="content"><div class="info" style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap"><div><strong>به دنبال مرکز ارائه‌دهنده این خدمت هستید؟</strong><p style="margin:4px 0 0">مراکز همکار حورانت و خدمات فعال آن‌ها را بررسی کنید.</p></div><a class="cta" style="margin:0" href="../centers.html?category=digital">مشاهده مراکز ارائه‌دهنده ←</a></div>
-<section class="info"><h2>چه خدماتی را می‌توانید بررسی کنید؟</h2><ul><li>ثبت‌نام‌ها و پیگیری‌های اینترنتی و اداری</li><li>خدمات خودرو، کارت سوخت، خلافی و نوبت تعویض پلاک</li><li>امور مالیاتی، اظهارنامه و خوداظهاری مالیاتی</li><li>بیمه شخص ثالث، بیمه بدنه و خدمات بیمه‌ای</li><li>صدور و تمدید مجوزهای کسب‌وکار</li><li>امور مربوط به دستگاه کارت‌خوان و خدمات بانکی</li></ul></section>
-<section class="info"><h2>مراحل شروع درخواست</h2><ol><li>عنوان خدمت موردنظر را در سایت پیدا کنید.</li><li>توضیحات، مدارک و محدودیت‌های اعلام‌شده را بخوانید.</li><li>از طریق ربات رسمی حورانت۲۴ در ایتا پیام دهید تا امکان انجام و مراحل بعدی بررسی شود.</li></ol></section>
-<section class="info"><h2>آیا همه خدمات بدون مراجعه حضوری انجام می‌شوند؟</h2>خیر. بسیاری از مراحل را می‌توان آنلاین آغاز کرد، اما بعضی خدمات ممکن است به احراز هویت، مراجعه به مرکز مربوط، ارائه اصل مدرک یا اقدام شخص متقاضی نیاز داشته باشند. امکان انجام غیرحضوری هر خدمت پس از بررسی شرایط همان خدمت مشخص می‌شود.</section>
-<section class="info"><h2>حریم خصوصی و ارسال مدارک</h2>وب‌سایت حورانت۲۴ فرم دریافت مدارک یا پرداخت آنلاین ندارد. اطلاعات حساس مانند رمزهای یک‌بارمصرف، رمز بانکی یا گذرواژه سامانه‌های دولتی را در پیام عمومی ارسال نکنید. فقط اطلاعاتی را که برای بررسی اولیه لازم است، از مسیر ارتباطی رسمی و پس از اطمینان از هویت پشتیبانی ارائه کنید.</section>
-<div class="note">این وب‌سایت ویترین و راهنمای خدمات حورانت۲۴ است؛ ثبت درخواست، بررسی امکان ارائه خدمت و هماهنگی از طریق ربات رسمی ایتا انجام می‌شود. سایت در حال حاضر فرم بارگذاری مدارک یا پرداخت آنلاین ندارد.</div>
-<section class="faq"><h2>پرسش‌های متداول</h2><details><summary>چطور از کافی‌نت آنلاین حورانت۲۴ درخواست بدهم؟</summary><p>از دکمه شروع درخواست در همین صفحه وارد ربات رسمی ایتا شوید و عنوان خدمت را اعلام کنید.</p></details>
-<details><summary>آیا حورانت۲۴ فقط در قدمگاه خدمات می‌دهد؟</summary><p>هدف سایت ارائه راهنمایی آنلاین است. برای متقاضیان قدمگاه و نیشابور و نیز درخواست‌های سایر مناطق، امکان انجام هر خدمت با توجه به فرایند رسمی آن بررسی می‌شود.</p></details>
-<details><summary>آیا مدارک را در سایت بارگذاری کنم؟</summary><p>خیر. سایت فقط ویترین و راهنمای خدمات است و فرم آپلود مدارک یا پرداخت در سایت فعال نیست.</p></details></section>
-<section class="info"><h2>خدمات مرتبط حورانت۲۴</h2><div class="related"><a href="/services/online-cafenet.html">خدمات اینترنتی و کافی‌نت</a><a href="/services/fuel-card.html">کارت سوخت</a><a href="/services/tax-return.html">اظهارنامه مالیاتی</a><a href="/services/plate-appointment.html">تعویض پلاک</a><a href="/services/third-party-insurance.html">بیمه شخص ثالث</a><a href="/services/business-license.html">مجوز کسب</a><a href="/services/internet-services-qadamgah.html">پشتیبانی حضوری و خدمات اینترنتی قدمگاه</a></div><a class="cta" href="#contact-options" data-h24-contact="true" aria-haspopup="dialog" target="_blank" rel="noopener">ارتباط با حورانت۲۴ در ایتا</a></section>
-</div>
+<div class="service-breadcrumb"><a href="/">خانه</a> ← خدمات اینترنتی و کافی‌نت آنلاین</div>
+<section class="service-vip">
+ <div><strong>درخواست مستقیم از حورانت</strong><small>اگر می‌خواهید حورانت درخواستتان را بررسی و پیگیری کند</small></div>
+ <a href="#contact-options" data-h24-contact="true" aria-haspopup="dialog" target="_blank" rel="noopener">درخواست مستقیم ←</a>
+</section>
+<header class="service-heading">
+ <h1>خدمات اینترنتی و کافی‌نت آنلاین</h1>
+ <p>خدمات مراکز همکار را مقایسه کنید و مرکز مناسب را انتخاب کنید.</p>
+</header>
+<section aria-label="فهرست مراکز ارائه‌دهنده">
+ <div class="flex items-center justify-between gap-3 mb-3">
+  <h2 class="text-sm font-black text-h24-primary">مراکز و خدمات قابل سفارش</h2>
+  <span id="providerCount" class="text-[10px] text-h24-muted">در حال دریافت…</span>
+ </div>
+ <div id="providerList" class="provider-results"><div class="rounded-xl border border-h24-border bg-white p-5 text-center text-xs text-h24-muted">در حال دریافت فهرست مراکز…</div></div>
+</section>
+<section class="service-section">
+ <h2>چه خدماتی را می‌توانید بررسی کنید؟</h2>
+ <ul><li>ثبت‌نام‌ها و پیگیری‌های اینترنتی و اداری</li><li>خدمات خودرو، کارت سوخت، خلافی و نوبت تعویض پلاک</li><li>امور مالیاتی، اظهارنامه و خوداظهاری مالیاتی</li><li>بیمه شخص ثالث، بیمه بدنه و خدمات بیمه‌ای</li><li>صدور و تمدید مجوزهای کسب‌وکار</li><li>امور مربوط به دستگاه کارت‌خوان و خدمات بانکی</li></ul>
+</section>
+<section class="service-section">
+ <h2>مراحل شروع درخواست</h2>
+ <ol><li>خدمت موردنظر را از فهرست مراکز انتخاب کنید.</li><li>قیمت و توضیحات مرکز را بررسی کنید؛ اگر قیمت درج نشده باشد، از مرکز استعلام بگیرید.</li><li>وارد صفحه مرکز شوید و درخواست خود را ثبت کنید.</li></ol>
+</section>
+<section class="service-section">
+ <h2>آیا همه خدمات بدون مراجعه حضوری انجام می‌شوند؟</h2>
+ <p>خیر. بسیاری از مراحل را می‌توان آنلاین آغاز کرد، اما بعضی خدمات ممکن است به احراز هویت، مراجعه به مرکز مربوط، ارائه اصل مدرک یا اقدام شخص متقاضی نیاز داشته باشند. امکان انجام غیرحضوری هر خدمت پس از بررسی شرایط همان خدمت مشخص می‌شود.</p>
+</section>
+<section class="service-section">
+ <h2>حریم خصوصی و ارسال مدارک</h2>
+ <p>وب‌سایت حورانت۲۴ فرم دریافت مدارک یا پرداخت آنلاین ندارد. اطلاعات حساس مانند رمزهای یک‌بارمصرف، رمز بانکی یا گذرواژه سامانه‌های دولتی را در پیام عمومی ارسال نکنید. فقط اطلاعاتی را که برای بررسی اولیه لازم است، از مسیر ارتباطی رسمی و پس از اطمینان از هویت پشتیبانی ارائه کنید.</p>
+</section>
+<section class="service-section service-faq">
+ <h2>پرسش‌های متداول</h2>
+ <details><summary>چطور از کافی‌نت آنلاین حورانت۲۴ درخواست بدهم؟</summary><p>می‌توانید یکی از مراکز فهرست‌شده را انتخاب کنید یا از نوار درخواست مستقیم، با حورانت ارتباط بگیرید.</p></details>
+ <details><summary>آیا حورانت۲۴ فقط در قدمگاه خدمات می‌دهد؟</summary><p>هدف سایت ارائه راهنمایی آنلاین است. برای متقاضیان قدمگاه و نیشابور و نیز درخواست‌های سایر مناطق، امکان انجام هر خدمت با توجه به فرایند رسمی آن بررسی می‌شود.</p></details>
+ <details><summary>آیا مدارک را در سایت بارگذاری کنم؟</summary><p>خیر. سایت در حال حاضر فرم بارگذاری مدارک یا پرداخت آنلاین ندارد.</p></details>
+</section>
+<section class="service-section">
+ <h2>خدمات مرتبط حورانت۲۴</h2>
+ <div class="service-related"><a href="/services/fuel-card.html">کارت سوخت</a><a href="/services/tax-return.html">اظهارنامه مالیاتی</a><a href="/services/plate-appointment.html">تعویض پلاک</a><a href="/services/third-party-insurance.html">بیمه شخص ثالث</a><a href="/services/business-license.html">مجوز کسب</a><a href="/services/internet-services-qadamgah.html">خدمات اینترنتی قدمگاه</a></div>
+</section>
 </main>
-<footer>© ۱۴۰۵ حورانت۲۴ · <a href="/">بازگشت به صفحه اصلی</a> · اطلاعات هر خدمت تابع مقررات و سامانه‌های رسمی روز است.</footer>
+<footer class="border-t border-h24-border mt-7 pt-5 text-[10px] text-h24-muted">© ۱۴۰۵ حورانت۲۴ · اطلاعات هر خدمت تابع مقررات و سامانه‌های رسمی روز است.</footer>
 </div>
 <script src="../music-widget.js?v=1"></script>
 <script src="../service-contact.js?v=1" defer></script>
-<script src="../shared-nav.js"></script></body></html>
+<script src="./online-cafenet.js?v=1"></script>
+<script src="../shared-nav.js"></script>
+</body>
