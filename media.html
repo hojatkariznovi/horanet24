@@ -22,7 +22,7 @@
 <main class="shell">
   <section id="loginPanel" class="login-card">
     <span class="eyebrow">فضای مدیریت خصوصی</span><h1>ورود به HOORA MEDIA</h1>
-    <p>این پنل فقط برای حساب‌هایی فعال می‌شود که در فهرست مدیران 50535143 ثبت شده‌اند.</p>
+    <p>این پنل فقط برای حساب‌هایی فعال می‌شود که دسترسی مدیریت رسانه حورانت برای آن‌ها فعال شده باشد.</p>
     <form id="loginForm"><label for="email">ایمیل مدیر</label><input id="email" type="email" required autocomplete="email" placeholder="ایمیل حساب مدیر"><button class="btn btn-primary" type="submit">ارسال لینک ورود</button></form>
     <p id="loginMessage" class="message" aria-live="polite"></p>
   </section>
@@ -40,6 +40,19 @@
     </nav>
     <section id="panel-news" class="panel">
       <div class="section-head"><div><span class="eyebrow">NEWS INTELLIGENCE</span><h2>اخبار و فرصت‌ها</h2><p>خبرها پیش از انتشار باید از نظر منبع، تاریخ و وضعیت رسمی بررسی شوند.</p></div><button class="btn btn-ghost" data-refresh="news">به‌روزرسانی</button></div>
+      <form id="newsForm" class="editor-form">
+        <div class="field full"><label>عنوان اطلاعیه</label><input name="title" required maxlength="250" placeholder="مثلاً آغاز ثبت‌نام آزمون استخدامی"></div>
+        <div class="field"><label>حوزه اطلاع‌رسانی</label><select name="category" required>
+          <option value="loans">وام و تسهیلات</option><option value="jobs">استخدام و آزمون</option>
+          <option value="government">ثبت‌نام‌ها و طرح‌های دولتی</option><option value="agri">کشاورزی و دامداری</option>
+          <option value="business">کسب‌وکار و جواز</option><option value="vehicle">خودرو و خدمات</option>
+          <option value="education">تحصیل و دانش‌آموزی</option><option value="support">یارانه و حمایت‌های اجتماعی</option>
+        </select></div>
+        <div class="field"><label>زمان انتشار منبع (اختیاری)</label><input name="source_published_at" type="datetime-local"></div>
+        <div class="field full"><label>خلاصه اطلاعیه</label><textarea name="summary" rows="3" maxlength="3000" placeholder="چه خدمتی فعال شده، شرایط و مهلت آن چیست؟"></textarea></div>
+        <div class="field full"><label>پیوند منبع رسمی (اختیاری)</label><input name="source_url" type="url" maxlength="1500" placeholder="https://..."></div>
+        <button class="btn btn-primary" type="submit">ثبت اطلاعیه برای بررسی</button><span id="newsFormMessage" class="message" aria-live="polite"></span>
+      </form>
       <div id="newsList" class="item-list"><div class="empty">هنوز خبری در سامانه ثبت نشده است.</div></div>
     </section>
     <section id="panel-content" class="panel" hidden>
