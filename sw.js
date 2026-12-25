@@ -1,10 +1,10 @@
-const CACHE="horanet-app-shell-v14";
+const CACHE="horanet-app-shell-v15";
 const ASSETS=[
  "./","./index.html","./tailwind.css","./manifest.webmanifest","./favicon.png",
  "./about.html","./centers.html","./centers.js","./join-centers.html","./join-centers.js",
  "./login.html","./login.js","./register.html","./register.js","./auth.css",
  "./founder.html","./founder.css","./provider.html","./provider.js","./center.html","./center.js",
- "./orders.html","./orders.js","./marketplace.css","./assistant-chat.css","./assistant-chat.js","./assistant-widget.css","./shared-nav.js",
+ "./orders.html","./orders.js","./alerts.html","./alerts.js","./admin-alert-bank.html","./admin-alert-bank.js","./marketplace.css","./assistant-chat.css","./assistant-chat.js","./assistant-widget.css","./shared-nav.js",
  "./home-marketplace.js","./homepage.js","./services/online-cafenet.html"
 ];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
