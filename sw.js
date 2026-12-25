@@ -1,11 +1,11 @@
-const CACHE="horanet-app-shell-v21";
+const CACHE="horanet-app-shell-v22";
 const ASSETS=[
  "./","./index.html","./tailwind.css","./design-system.css","./styles.css","./admin.css","./manifest.webmanifest","./favicon.png",
  "./about.html","./centers.html","./centers.js","./join-centers.html","./join-centers.js",
  "./login.html","./login.js","./register.html","./register.js","./auth.css",
  "./founder.html","./founder.css","./provider.html","./provider.js","./center.html","./center.js",
  "./orders.html","./orders.js","./alerts.html","./alerts.js","./admin-alert-bank.html","./admin-alert-bank.js","./admin-alert-operations.html","./admin-alert-operations.js","./admin-alert-finance.html","./admin-alert-finance.js","./marketplace.css","./assistant-chat.css","./assistant-chat.js","./assistant-widget.css","./shared-nav.js",
- "./home-marketplace.js","./homepage.js","./services/online-cafenet.html"
+ "./home-marketplace.js","./homepage.js","./services/online-cafenet.html","./services/online-cafenet.js"
 ];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
