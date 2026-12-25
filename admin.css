@@ -1,4 +1,4 @@
-:root{--adm-ink:#17364a;--adm-muted:#718797;--adm-line:#e2edf1;--adm-teal:#18aaa6;--adm-blue:#347fd4}
+:root{--adm-ink:var(--h24-color-primary);--adm-muted:var(--h24-color-muted);--adm-line:var(--h24-color-border);--adm-teal:var(--h24-color-secondary);--adm-blue:var(--h24-color-secondary)}
 .admin-shell{max-width:1380px!important;margin:20px auto 90px!important;padding:0 22px!important}
 .admin-intro{padding:28px 6px 22px!important}.admin-intro h1{font-size:clamp(27px,4vw,38px)!important;letter-spacing:-.7px}.admin-intro p{font-size:13px!important;max-width:760px}
 .admin-card{border:1px solid rgba(255,255,255,.95)!important;border-radius:22px!important;background:rgba(255,255,255,.88)!important;box-shadow:0 14px 42px rgba(38,91,116,.08)!important;padding:22px!important;backdrop-filter:blur(14px)}
