@@ -45,6 +45,15 @@
   --line:var(--h24-color-border);
   --primary:var(--h24-color-secondary);
   --surface:var(--h24-color-surface);
+  --adm-ink:var(--h24-color-primary);
+  --adm-muted:var(--h24-color-muted);
+  --adm-line:var(--h24-color-border);
+  --adm-teal:var(--h24-color-secondary);
+  --adm-blue:var(--h24-color-secondary);
+  --market-ink:var(--h24-color-text);
+  --market-muted:var(--h24-color-muted);
+  --market-line:var(--h24-color-border);
+  --market-link:var(--h24-color-secondary);
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
