@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>سامانه اطلاع‌رسانی حورانت۲۴</title>
+<meta name="description" content="انتخاب موضوعات موردعلاقه و مدیریت تنظیمات اطلاع‌رسانی حورانت۲۴">
+<meta name="robots" content="noindex,follow"><meta name="theme-color" content="#102b35">
+<link rel="stylesheet" href="./tailwind.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Estedad:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0"></script>
+</head>
+<body class="min-h-screen bg-slate-50 font-sans text-slate-800">
+<main class="mx-auto w-full max-w-3xl px-4 py-8 sm:py-12">
+<header class="mb-7">
+<a href="./" class="inline-flex items-center gap-2 text-sm font-black text-teal-800"><img src="./assets/horanet-mark.svg" class="h-9 w-9" alt="">حورانت۲۴</a>
+<p class="mt-5 text-xs font-extrabold tracking-wide text-teal-700">HORANET ALERTS</p>
+<h1 class="mt-2 text-2xl font-black text-slate-900 sm:text-3xl">سامانه اطلاع‌رسانی حورانت</h1>
+<p class="mt-2 text-sm leading-7 text-slate-600">موضوعات موردنیازت را انتخاب کن تا هنگام انتشار اطلاعیه‌های مرتبط، از روش انتخابی‌ات باخبر شوی.</p>
+</header>
+
+<section id="loginGate" class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm" hidden>
+<h2 class="font-black text-slate-900">برای مدیریت اشتراک وارد حساب شو</h2>
+<p class="mt-2 text-sm leading-7 text-slate-600">تنظیمات اطلاع‌رسانی به حساب کاربری‌ات متصل می‌شود.</p>
+<a href="./login.html?next=alerts.html" class="mt-4 inline-flex min-h-11 items-center justify-center rounded-xl bg-teal-700 px-5 text-sm font-bold text-white">ورود به حساب کاربری</a>
+</section>
+
+<section id="alertWorkspace" class="space-y-5" hidden>
+<div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4">
+<div><p class="text-xs text-slate-500">حساب کاربری</p><p id="accountLabel" class="mt-1 text-sm font-bold text-slate-800"></p></div>
+<button id="logoutBtn" class="rounded-xl border border-slate-200 px-4 py-2 text-xs font-bold text-slate-600">خروج</button>
+</div>
+
+<div class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+<div class="flex items-start justify-between gap-3"><div><h2 class="text-lg font-black text-slate-900">۱. موضوعات موردعلاقه</h2><p class="mt-1 text-xs leading-6 text-slate-500">حداقل یک و حداکثر هشت موضوع انتخاب کن.</p></div><span id="topicCounter" class="rounded-full bg-teal-50 px-3 py-1 text-xs font-bold text-teal-800">۰ انتخاب</span></div>
+<div id="topicGrid" class="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2"><p class="text-sm text-slate-500">در حال دریافت موضوعات...</p></div>
+</div>
+
+<div class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+<h2 class="text-lg font-black text-slate-900">۲. روش اطلاع‌رسانی</h2>
+<p class="mt-1 text-xs leading-6 text-slate-500">پلن موردنظرت را انتخاب کن. قیمت و پرداخت آنلاین هنوز فعال نشده است.</p>
+<div id="planGrid" class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2"></div>
+<label class="mt-4 block text-xs font-bold text-slate-600" for="alertPhone">شماره همراه دریافت اطلاعیه</label>
+<input id="alertPhone" inputmode="tel" autocomplete="tel" placeholder="۰۹۱۲۱۲۳۴۵۶۷" class="mt-2 min-h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm outline-none focus:border-teal-600" dir="ltr">
+<div class="mt-4 space-y-3 rounded-2xl bg-slate-50 p-4">
+<label class="flex items-start gap-3 text-xs leading-6 text-slate-700"><input id="smsConsent" type="checkbox" class="mt-1 h-4 w-4 accent-teal-700"><span>با دریافت پیامک اطلاع‌رسانی درباره موضوعات انتخاب‌شده موافقم.</span></label>
+<label class="flex items-start gap-3 text-xs leading-6 text-slate-700"><input id="voiceConsent" type="checkbox" class="mt-1 h-4 w-4 accent-teal-700"><span>با دریافت تماس خودکار و پیام صوتی اطلاع‌رسانی موافقم.</span></label>
+<label class="flex items-start gap-3 text-xs leading-6 text-slate-700"><input id="personalConsent" type="checkbox" class="mt-1 h-4 w-4 accent-teal-700"><span>در صورت انتخاب پلن اختصاصی، با تماس تلفنی اختصاصی درباره اطلاعیه‌های مهم موافقم.</span></label>
+</div>
+<p class="mt-3 text-xs leading-6 text-slate-500">ثبت تنظیمات به معنی فعال‌شدن سرویس یا خرید اشتراک نیست. فعال‌سازی و دریافت وجه پس از اتصال درگاه پرداخت و سرویس ارسال انجام می‌شود.</p>
+<div class="mt-5 flex flex-wrap gap-2">
+<button id="saveAlerts" class="min-h-12 flex-1 rounded-xl bg-teal-700 px-5 text-sm font-extrabold text-white disabled:opacity-50">ذخیره تنظیمات اطلاع‌رسانی</button>
+</div>
+<p id="saveMessage" class="mt-3 text-sm leading-6" aria-live="polite"></p>
+</div>
+
+<div id="currentSubscription" class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm" hidden>
+<div class="flex flex-wrap items-center justify-between gap-3"><div><h2 class="font-black text-slate-900">وضعیت درخواست فعلی</h2><p id="subscriptionStatus" class="mt-2 text-sm text-slate-600"></p></div><span id="paymentStatus" class="rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-800"></span></div>
+<div class="mt-4 flex flex-wrap gap-2"><button id="pauseAlerts" class="rounded-xl border border-slate-200 px-4 py-2 text-xs font-bold text-slate-700">توقف موقت</button><button id="cancelAlerts" class="rounded-xl border border-rose-200 px-4 py-2 text-xs font-bold text-rose-700">لغو درخواست</button></div>
+</div>
+</section>
+</main>
+<script src="./alerts.js"></script>
+<script src="./shared-nav.js"></script>
+</body></html>
