@@ -44,13 +44,26 @@ Deno.serve(async(req:Request)=>{
  const user=await authResponse.json();if(!user?.id)return json({error:"invalid_session"},401,origin);
  let body:any;try{body=await req.json();}catch{return json({error:"invalid_json"},400,origin);}
  const action=clean(body?.action,40);
- if(!["create_order","update_order_status","admin_list_providers","admin_review_provider","admin_list_orders"].includes(action))return json({error:"unknown_action"},400,origin);
+ if(!["create_order","update_order_status","admin_list_providers","admin_review_provider","admin_list_orders","admin_dashboard_summary"].includes(action))return json({error:"unknown_action"},400,origin);
  if(!rateAllowed(user.id+":"+action))return json({error:"rate_limited",message:"تعداد درخواست‌ها زیاد است. چند دقیقه دیگر دوباره تلاش کنید."},429,origin);
  const db=createClient(URL,SERVICE_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
  try{
   if(action.startsWith("admin_")){
    const {data:admin,error:adminError}=await db.from("site_admins").select("user_id").eq("user_id",user.id).maybeSingle();
    if(adminError||!admin)return json({error:"forbidden",message:"دسترسی مدیر تأیید نشد."},403,origin);
+
+   if(action==="admin_dashboard_summary"){
+    const count=async(table:string,filters:Array<[string,string|boolean]> = [])=>{
+     let q=db.from(table).select("id",{count:"exact",head:true});
+     for(const [column,value] of filters)q=q.eq(column,value);
+     const {count,error}=await q;if(error)throw error;return count??0;
+    };
+    const [providersTotal,providersPending,providersVerified,providersPublished,providersSuspended,ordersTotal,ordersNew,ordersPending,ordersAccepted,ordersProgress,ordersCompleted,ordersCancelled,ordersRejected]=await Promise.all([
+     count("providers"),count("providers",[["verification_status","pending"]]),count("providers",[["verification_status","verified"]]),count("providers",[["is_published",true]]),count("providers",[["verification_status","suspended"]]),
+     count("marketplace_orders"),count("marketplace_orders",[["status","new"]]),count("marketplace_orders",[["status","pending_confirmation"]]),count("marketplace_orders",[["status","accepted"]]),count("marketplace_orders",[["status","in_progress"]]),count("marketplace_orders",[["status","completed"]]),count("marketplace_orders",[["status","cancelled"]]),count("marketplace_orders",[["status","rejected"]])
+    ]);
+    return json({ok:true,summary:{providers:{total:providersTotal,pending:providersPending,verified:providersVerified,published:providersPublished,suspended:providersSuspended},orders:{total:ordersTotal,new:ordersNew,pending:ordersPending,accepted:ordersAccepted,in_progress:ordersProgress,completed:ordersCompleted,cancelled:ordersCancelled,rejected:ordersRejected}}},200,origin);
+   }
    if(action==="admin_list_providers"){
     const {data,error}=await db.from("providers").select("id,owner_user_id,slug,display_name,city,province,address,phone_public,verification_status,is_published,created_at").order("created_at",{ascending:false}).limit(150);
     if(error)throw error;return json({ok:true,providers:data||[]},200,origin);
