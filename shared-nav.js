@@ -7,7 +7,7 @@ close:'<path d="m18 6-12 12M6 6l12 12"/>',home:'<path d="m3 10 9-7 9 7v10a1 1 0 
 grid:'<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/>',
 store:'<path d="M3 10h18l-2-7H5zM5 10v11h14V10M9 21v-7h6v7"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>',
 headset:'<path d="M3 13v-2a9 9 0 0 1 18 0v2M3 13h4v7H5a2 2 0 0 1-2-2zm18 0h-4v7h2a2 2 0 0 0 2-2z"/>',
-users:'<path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m6-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm7-7.5a4 4 0 0 1 0 7.8M20 21v-2a4 4 0 0 0-3-3.87"/>'};
+users:'<path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m6-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm7-7.5a4 4 0 0 1 0 7.8M20 21v-2a4 4 0 0 0-3-3.87"/>',bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>'};
 const icon=n=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+paths[n]+'</svg>';
 const root=document.createElement("div");root.id="h24-global-nav";
 root.innerHTML=`<style>
@@ -51,6 +51,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important;overflow-
 <a class="h24-menu-link" href="${BASE}">${icon("home")}خانه</a>
 <a class="h24-menu-link" href="${BASE}#service-categories">${icon("grid")}دسته‌بندی خدمات</a>
 <a class="h24-menu-link" href="${BASE}centers.html">${icon("store")}مراکز همکار</a>
+<a class="h24-menu-link" href="${BASE}alerts.html">${icon("bell")}سامانه اطلاع‌رسانی</a>
 <a class="h24-menu-link" href="${BASE}about.html">${icon("info")}درباره حورانت</a>
 <a class="h24-menu-link" href="${BASE}founder.html">${icon("users")}معرفی مدیرعامل</a>
 <button class="h24-menu-link" id="h24-support-link" type="button" style="border:0;background:transparent;text-align:right;cursor:pointer">${icon("headset")}راهنمایی و پشتیبانی</button>
