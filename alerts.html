@@ -53,6 +53,12 @@
 <div class="flex flex-wrap items-center justify-between gap-3"><div><h2 class="font-black text-slate-900">وضعیت اشتراک فعلی</h2><p id="currentPlanTitle" class="mt-1 text-sm font-bold text-teal-800"></p><p id="subscriptionStatus" class="mt-2 text-sm text-slate-600"></p></div><span id="paymentStatus" class="rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-800"></span></div>
 <p id="expiryLabel" class="mt-2 text-xs text-slate-500"></p><div class="mt-4 flex flex-wrap gap-2"><button id="pauseAlerts" class="rounded-xl border border-slate-200 px-4 py-2 text-xs font-bold text-slate-700">توقف موقت</button><button id="cancelAlerts" class="rounded-xl border border-rose-200 px-4 py-2 text-xs font-bold text-rose-700">لغو درخواست</button></div>
 </div>
+<div id="billingHistory" class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm" hidden>
+ <div class="flex flex-wrap items-center justify-between gap-3"><div><h2 class="font-black text-slate-900">اعتبار و سوابق تمدید</h2><p class="mt-1 text-xs leading-6 text-slate-500">اگر در یک دوره ۳۰روزه هیچ اطلاع‌رسانی برایت ثبت نشود، ۳۰٪ مبلغ همان طرح به‌عنوان اعتبار تمدید در نظر گرفته می‌شود.</p></div><button id="refreshBilling" class="rounded-xl border px-3 py-2 text-xs font-bold">به‌روزرسانی</button></div>
+ <div class="mt-4 rounded-2xl bg-teal-50 p-4"><p class="text-xs text-teal-800">اعتبار قابل استفاده برای تمدید همین طرح</p><b id="availableCredit" class="mt-1 block text-xl text-teal-900">۰ تومان</b><p id="renewalQuote" class="mt-1 text-xs text-teal-800"></p></div>
+ <div id="billingRows" class="mt-4 space-y-2"><p class="text-xs text-slate-500">هنوز سابقه دوره‌ای ثبت نشده است.</p></div>
+ <p class="mt-3 text-[11px] leading-6 text-slate-500">اعتبار پس از پایان دوره و محاسبه سوابق ارسال نهایی می‌شود. استفاده از اعتبار در پرداخت تمدید، پس از اتصال درگاه فعال خواهد شد.</p>
+</div>
 </section>
 </main>
 <script src="./alerts.js"></script>
