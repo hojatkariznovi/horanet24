@@ -1,4 +1,4 @@
-const CACHE="horanet-app-shell-v22";
+const CACHE="horanet-app-shell-v23";
 const ASSETS=[
  "./","./index.html","./tailwind.css","./design-system.css","./styles.css","./admin.css","./manifest.webmanifest","./favicon.png",
  "./about.html","./centers.html","./centers.js","./join-centers.html","./join-centers.js",
