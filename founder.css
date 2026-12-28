@@ -138,3 +138,73 @@ body.founder-page{background:#f8f7f3!important;color:var(--founder-ink);font-fam
  .founder-footer{font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){.founder-photo-card,.founder-pillars article{transition:none!important}}
+
+
+/* Compact founder identity hero: portrait and name share the first viewport */
+.founder-hero{
+ min-height:0;
+ grid-template-columns:minmax(0,1.08fr) minmax(280px,.92fr);
+ align-items:center;
+ gap:34px;
+ padding:30px 4% 42px;
+}
+.hero-copy{max-width:570px}
+.hero-overline{margin-top:12px;font-size:10px}
+.hero-copy h1{font-size:clamp(43px,5.3vw,66px);line-height:1.28;letter-spacing:-1.7px}
+.founder-role{font-size:13px;margin-top:8px}
+.hero-lead{max-width:470px;margin:14px 0 17px;font-size:11px;line-height:2.15}
+.hero-actions{gap:8px}
+.primary-action,.secondary-action{min-height:40px;padding-inline:14px;font-size:9px}
+.founder-visual{min-height:0;height:390px}
+.founder-photo-card{width:min(270px,78%);padding:8px 8px 11px;border-radius:16px}
+.founder-photo-card img{aspect-ratio:3/4;object-position:center 25%}
+.founder-photo-card figcaption{padding-top:7px}
+.founder-photo-card figcaption strong{font-size:12px}
+.founder-photo-card figcaption span{font-size:9px}
+.identity-proof{max-width:430px;margin-top:14px;padding:10px 12px;gap:5px}
+.identity-proof span{font-size:9px}
+.identity-proof a{font-size:9px}
+@media(min-width:851px){
+ .founder-hero{grid-template-columns:minmax(0,1.08fr) minmax(280px,.92fr)}
+ .founder-visual{grid-column:2;grid-row:1}
+ .hero-copy{grid-column:1;grid-row:1}
+ .identity-proof{grid-column:1;grid-row:2;margin-top:-12px}
+}
+@media(max-width:850px){
+ .founder-nav,.founder-main,.founder-footer{width:min(100% - 28px,680px)}
+ .founder-nav{min-height:64px;height:auto;padding:8px 0}
+ .founder-page-links{display:none}
+ .founder-hero{
+  grid-template-columns:minmax(0,1.22fr) minmax(112px,.78fr);
+  align-items:center;
+  gap:12px;
+  padding:18px 0 28px;
+ }
+ .hero-copy{grid-column:1;grid-row:1;min-width:0}
+ .founder-visual{grid-column:2;grid-row:1;height:auto;min-height:0;padding:0;align-self:center}
+ .founder-photo-card{width:100%;max-width:210px;padding:6px 6px 8px;border-radius:13px}
+ .founder-photo-card img{aspect-ratio:3/4;border-radius:8px;object-position:center 24%}
+ .founder-photo-card figcaption{padding-top:5px}
+ .founder-photo-card figcaption strong{font-size:10px}
+ .founder-photo-card figcaption span{font-size:8px}
+ .eyebrow{font-size:7px;letter-spacing:1px;gap:5px}
+ .hero-overline{margin-top:10px;font-size:9px}
+ .hero-copy h1{font-size:clamp(30px,7.3vw,47px);line-height:1.45;letter-spacing:-1px;overflow-wrap:anywhere}
+ .founder-role{gap:7px;font-size:10px;line-height:1.8}
+ .role-line{width:20px;flex:none}
+ .hero-lead{margin:10px 0 12px;font-size:9px;line-height:2.05}
+ .hero-actions{gap:6px}
+ .primary-action,.secondary-action{min-height:34px;padding:0 9px;gap:6px;border-radius:8px;font-size:8px}
+ .hero-actions svg{width:12px;height:12px}
+ .identity-proof{grid-column:1/-1;grid-row:2;max-width:none;margin:12px 0 0;padding:9px 11px;gap:4px}
+ .identity-proof strong{font-size:9px}
+ .identity-proof span,.identity-proof a{font-size:8px}
+}
+@media(max-width:390px){
+ .founder-hero{grid-template-columns:minmax(0,1.2fr) minmax(102px,.8fr);gap:8px;padding-top:14px}
+ .hero-copy h1{font-size:clamp(28px,7vw,35px);letter-spacing:-1.2px}
+ .hero-lead{font-size:8px;line-height:2}
+ .founder-role{font-size:9px}
+ .founder-photo-card{padding:5px 5px 7px}
+ .primary-action,.secondary-action{font-size:7px;padding-inline:7px}
+}
