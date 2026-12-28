@@ -15,9 +15,9 @@ root.innerHTML=`<style>
 #h24-global-nav button,#h24-global-nav a{font-family:inherit}
 #h24-global-nav svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 #h24-menu-toggle{position:fixed;top:max(12px,env(safe-area-inset-top));left:12px;z-index:101;display:grid;place-items:center;width:44px;height:44px;border:1px solid rgba(255,255,255,.2);border-radius:14px;background:#102b35;color:#fff;box-shadow:0 6px 22px rgba(16,43,53,.2);cursor:pointer}
-#h24-bottom-nav{position:fixed;z-index:100;left:50%;right:auto;bottom:calc(8px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(560px,calc(100vw - 20px));min-height:62px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:2px;padding:6px;border:1px solid #e2e8f0;border-radius:20px;background:rgba(255,255,255,.97);box-shadow:0 8px 30px rgba(15,35,45,.16);backdrop-filter:blur(14px)}
+#h24-bottom-nav{position:fixed;z-index:100;left:50%;right:auto;bottom:calc(8px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(560px,calc(100vw - 20px));min-height:62px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;gap:2px;padding:6px;border:1px solid #e2e8f0;border-radius:20px;background:rgba(255,255,255,.97);box-shadow:0 8px 30px rgba(15,35,45,.16);backdrop-filter:blur(14px)}
 #h24-bottom-nav a,#h24-bottom-nav button{min-width:0;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;border-radius:13px;background:transparent;color:#64748b;text-decoration:none;font-size:10px;font-weight:800;line-height:1.25;cursor:pointer}
-#h24-bottom-nav a.active{background:#f0fdfa;color:#0f766e}
+#h24-bottom-nav a.active,#h24-bottom-nav a:hover,#h24-bottom-nav a:focus-visible{background:#f0fdfa;color:#0f766e;outline:none}
 #h24-bottom-nav button{color:#0f766e}
 #h24-bottom-nav svg{width:19px;height:19px}
 #h24-menu-overlay{position:fixed;inset:0;z-index:110;background:rgba(2,15,20,.48);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:.2s}
@@ -47,6 +47,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important;overflow-
 <button id="h24-menu-toggle" type="button" aria-label="باز کردن منو" aria-expanded="false">${icon("menu")}</button>
 <nav id="h24-bottom-nav" aria-label="ناوبری اصلی">
 <a href="${BASE}" data-page="home">${icon("home")}<span>خانه</span></a>
+<a href="${BASE}services.html" data-page="services">${icon("grid")}<span>خدمات</span></a>
 <a href="${BASE}centers.html" data-page="centers">${icon("store")}<span>مراکز</span></a>
 <a href="${BASE}alerts.html" data-page="alerts">${icon("bell")}<span>اطلاع‌رسانی</span></a>
 <button id="h24-avatar-toggle" type="button" aria-label="ورود و عضویت">${icon("user")}<span>حساب کاربری</span></button>
@@ -86,6 +87,6 @@ if(!privatePage&&!document.querySelector("footer")){
 }
 
 const path=location.pathname;
-const active=path.endsWith("centers.html")?"centers":(path.endsWith("alerts.html")?"alerts":(path==="/"||path.endsWith("index.html")?"home":""));
+const active=path.endsWith("services.html")||path.startsWith("/services/")?"services":(path.endsWith("centers.html")?"centers":(path.endsWith("alerts.html")?"alerts":(path==="/"||path.endsWith("index.html")?"home":"")));
 if(active)root.querySelector('[data-page="'+active+'"]')?.classList.add("active");
 })();
