@@ -95,7 +95,7 @@ async function checkAdmin(session){
  const {data,error}=await db.from("site_admins").select("user_id").eq("user_id",session.user.id).maybeSingle();
  state.admin=!!data&&!error;
  if(!state.admin){show("adminDenied",true);show("adminWorkspace",false);return;}
- show("adminDenied",false);show("adminWorkspace",true);await loadCategories();await loadSettings();await loadDashboard();await setTab("dashboard");
+ show("adminDenied",false);show("adminWorkspace",true);await loadCategories();await loadSettings();await setTab("dashboard");
 }
 async function loadCategories(){
  const [services,products]=await Promise.all([
