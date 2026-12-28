@@ -80,6 +80,7 @@ async function loadProviderServices(){
 }
 async function saveProviderService(e){
  e.preventDefault();const f=e.currentTarget,b=f.querySelector("button"),v=Object.fromEntries(new FormData(f).entries()),amount=Number(v.price_toman),original=Number(v.original_price_toman);
+ if(!v.delivery_mode){alert("شیوه ارائه خدمت را انتخاب کن.",true);return;}
  if(v.price_mode!=="quote"&&(!Number.isFinite(amount)||amount<=0)){alert("مبلغ معتبر وارد کن یا استعلام قیمت را انتخاب کن.",true);return;}
  if(v.original_price_toman&&(!Number.isFinite(original)||original<=amount||v.price_mode==="quote")){alert("قیمت قبل از تخفیف باید بیشتر از قیمت فعلی باشد.",true);return;}
  b.disabled=true;const {error}=await db.from("provider_services").update({delivery_mode:v.delivery_mode,price_mode:v.price_mode,price_riyal:v.price_mode==="quote"?null:Math.round(amount*10),original_price_riyal:v.original_price_toman?Math.round(original*10):null,price_note:v.price_note.trim()||null}).eq("id",f.dataset.editService).eq("provider_id",provider.id);
