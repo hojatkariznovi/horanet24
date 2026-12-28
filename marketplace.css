@@ -1,1 +1,71 @@
 :root{font-family:var(--h24-font-family);color:var(--market-ink);background:var(--h24-color-bg)}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--h24-color-bg)}a{color:var(--market-link);text-decoration:none}.market-shell{width:min(100%,960px);margin:auto;padding:22px 18px 70px}.market-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}.market-brand{font-weight:900;font-size:19px;color:#203b31}.market-brand span{color:#2c8569}.market-head a:last-child{font-size:12px}.market-card{background:white;border:1px solid #e6eee7;border-radius:20px;padding:22px;margin-bottom:15px;box-shadow:0 10px 30px #244b3310}.market-hero{background:#e8f2e9;border-radius:24px;padding:26px;margin-bottom:18px}.market-kicker{font-size:10px;color:#2a8063;font-weight:700}.market-hero h1{font-size:25px;margin:9px 0}.market-hero p,.market-muted{font-size:12px;color:#77877d;line-height:2}.market-title{font-size:17px;margin:0 0 15px}.market-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.market-field{display:grid;gap:7px;margin-bottom:13px}.market-field label{font-size:11px;color:#63756a;font-weight:600}.market-field input,.market-field textarea,.market-field select{width:100%;border:1px solid #e1e9e2;border-radius:12px;padding:12px;background:#fbfdfb;color:#26382e;font:12px Estedad,Tahoma,sans-serif;outline:none}.market-field textarea{min-height:88px;resize:vertical}.market-btn{border:0;border-radius:12px;background:#236d59;color:#fff;padding:12px 18px;font:700 12px Estedad,Tahoma,sans-serif;cursor:pointer}.market-btn:disabled{opacity:.55;cursor:wait}.market-btn.secondary{background:#edf5ee;color:#2b7058}.market-alert{padding:12px 14px;border-radius:12px;background:#eef5ef;color:#526b59;font-size:11px;line-height:2;margin:12px 0}.market-alert.error{background:#fff0ed;color:#9b4c3f}.market-list{display:grid;gap:10px}.market-row{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid #edf1ed;border-radius:14px;padding:13px}.market-row b{display:block;font-size:12px}.market-row small{display:block;color:#87958b;font-size:10px;margin-top:5px}.market-chip{font-size:10px;border-radius:99px;background:#eef4ee;color:#55725d;padding:6px 10px;white-space:nowrap}.market-chip.pending{background:#fff4df;color:#967139}.market-chip.verified{background:#e6f4eb;color:#28734e}.market-check{display:flex;gap:9px;align-items:flex-start;padding:12px;border:1px solid #e8eee8;border-radius:13px;font-size:11px;line-height:1.9}.market-check input{margin-top:4px}.market-actions{display:flex;gap:8px;flex-wrap:wrap}.market-empty{padding:20px;text-align:center;color:#8a968e;font-size:11px;line-height:2}.market-service{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid #e9eee9;border-radius:13px;margin:8px 0}.market-service input{margin-top:4px}.market-service strong{display:block;font-size:12px}.market-service small{display:block;color:#87958b;font-size:10px;margin-top:4px}.market-order{border:1px solid #e9eee9;border-radius:15px;padding:14px}.market-order-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.market-order p{font-size:11px;color:#75847b;line-height:1.9}.market-order-actions{display:flex;gap:7px;flex-wrap:wrap}.market-order-actions button{border:1px solid #e3ebe4;background:#f8fbf8;border-radius:10px;padding:8px 10px;font:600 10px Estedad,Tahoma,sans-serif;color:#37664f;cursor:pointer}.market-order-actions button.primary{background:#236d59;color:white;border-color:#236d59}@media(max-width:600px){.market-shell{padding:14px 13px 55px}.market-card{padding:17px}.market-hero{padding:21px}.market-hero h1{font-size:22px}.market-grid{grid-template-columns:1fr}.market-row{align-items:flex-start;flex-direction:column}.market-head{margin-bottom:17px}}
+
+/* Public partner profile — premium Horanet24 storefront */
+.center-public-page{background:#f3f6f7!important;color:#17333d}
+.center-public-page .center-public-shell{width:min(1160px,calc(100% - 34px));margin:0 auto;padding:18px 0 90px}
+.center-public-page .center-public-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:4px 2px 18px}
+.center-public-page .center-public-brand{display:flex;align-items:center;gap:9px;color:#102b35;font-weight:900;font-size:17px}
+.center-public-page .center-public-brand-mark{width:34px;height:34px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#0f766e,#173f50);color:#fff;font-size:12px;box-shadow:0 6px 16px #0f766e25}
+.center-public-page .center-public-head>a:last-child{font-size:11px;font-weight:800;color:#37636c;background:#fff;border:1px solid #e1e9ec;border-radius:12px;padding:9px 13px}
+.center-public-page .center-public-hero{position:relative;isolation:isolate;overflow:hidden;min-height:270px;display:flex;align-items:flex-end;border-radius:28px;padding:30px;background:linear-gradient(115deg,#102b35 0%,#174b54 62%,#24756d 100%);box-shadow:0 18px 44px #102b3520;margin-bottom:20px;color:#fff}
+.center-public-page .center-public-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.center-public-page .center-public-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,28,37,.93),rgba(8,35,43,.78) 55%,rgba(8,35,43,.35))}
+.center-public-page .center-public-hero-content{width:min(720px,100%);display:flex;align-items:flex-end;gap:20px}
+.center-public-page .center-public-logo{width:86px;height:86px;flex:0 0 86px;display:grid;place-items:center;overflow:hidden;border:1px solid #ffffff55;border-radius:23px;background:#ffffff1a;box-shadow:0 10px 30px #0002;color:#fff;font-size:26px;font-weight:900}
+.center-public-page .center-public-logo img{width:100%;height:100%;object-fit:cover}
+.center-public-page .center-public-eyebrow{display:inline-flex;align-items:center;gap:7px;color:#c5f3e7;font-size:10px;font-weight:800}
+.center-public-page .center-public-eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:#7be1b9;box-shadow:0 0 0 4px #7be1b922}
+.center-public-page .center-public-hero h1{margin:8px 0 6px;color:#fff;font-size:clamp(25px,4vw,36px);font-weight:900;letter-spacing:-.7px}
+.center-public-page .center-public-hero p{margin:0;color:#e0eded;font-size:12px;line-height:2;max-width:620px}
+.center-public-page .center-public-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.center-public-page .center-public-meta span{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid #ffffff30;border-radius:99px;background:#ffffff12;color:#f1f8f6;font-size:10px}
+.center-public-page .center-public-contact{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+.center-public-page .center-public-contact a{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 13px;border-radius:11px;background:#fff;color:#164b50;font-size:10px;font-weight:900}
+.center-public-page .center-public-contact a.secondary{background:#ffffff16;border:1px solid #ffffff45;color:#fff}
+.center-public-page .center-public-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(310px,.85fr);gap:18px;align-items:start}
+.center-public-page .center-public-panel{min-width:0;background:#fff;border:1px solid #e2eaed;border-radius:22px;padding:22px;box-shadow:0 8px 28px #173b4710}
+.center-public-page .center-public-panel-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:16px}
+.center-public-page .center-public-kicker{display:block;color:#0f8278;font-size:9px;font-weight:900;letter-spacing:.3px}
+.center-public-page .center-public-panel h2{margin:4px 0 0;color:#153943;font-size:18px;font-weight:900}
+.center-public-page .center-public-panel-head p{margin:0;color:#819198;font-size:10px}
+.center-public-page .center-public-service-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.center-public-page .center-public-service{position:relative;display:flex;gap:11px;align-items:flex-start;min-width:0;min-height:112px;padding:14px;border:1px solid #e3ebed;border-radius:16px;background:linear-gradient(145deg,#fff,#f8fbfb);cursor:pointer;transition:border-color .18s,box-shadow .18s,transform .18s}
+.center-public-page .center-public-service:hover{border-color:#9bd2ca;box-shadow:0 8px 22px #0f766e12;transform:translateY(-1px)}
+.center-public-page .center-public-service:has(input:checked){border-color:#0f8b80;background:#effaf7;box-shadow:0 0 0 2px #0f8b8015}
+.center-public-page .center-public-service input{position:absolute;top:13px;left:13px;width:17px;height:17px;accent-color:#0f766e}
+.center-public-page .center-public-service-icon{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:12px;background:#e8f4f1;color:#187d74;font-size:14px;font-weight:900}
+.center-public-page .center-public-service-main{min-width:0;padding-left:17px}
+.center-public-page .center-public-service strong{display:block;color:#1b3d47;font-size:11px;font-weight:900;line-height:1.8}
+.center-public-page .center-public-service p{margin:4px 0;color:#74868d;font-size:9px;line-height:1.8}
+.center-public-page .center-public-service small{display:block;margin-top:6px;color:#26786f;font-size:9px;font-weight:800;line-height:1.8}
+.center-public-page .center-public-empty{grid-column:1/-1;padding:26px;text-align:center;border:1px dashed #cbd9dc;border-radius:16px;color:#758990;font-size:11px;line-height:2}
+.center-public-page .center-public-order{position:sticky;top:14px}
+.center-public-page .center-public-order-intro{margin:6px 0 16px;color:#74868d;font-size:10px;line-height:2}
+.center-public-page .center-public-form{display:grid;gap:12px}
+.center-public-page .center-public-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.center-public-page .center-public-field{display:grid;gap:6px;min-width:0}
+.center-public-page .center-public-field.full{grid-column:1/-1}
+.center-public-page .center-public-field label{color:#49646d;font-size:10px;font-weight:800}
+.center-public-page .center-public-field input,.center-public-page .center-public-field textarea{width:100%;min-width:0;border:1px solid #dfe8ea;border-radius:12px;background:#f9fbfb;color:#183943;padding:11px 12px;font:11px Estedad,Tahoma,sans-serif;outline:none}
+.center-public-page .center-public-field input:focus,.center-public-page .center-public-field textarea:focus{border-color:#48aaa0;box-shadow:0 0 0 3px #0f766e16}
+.center-public-page .center-public-field textarea{min-height:92px;resize:vertical}
+.center-public-page .center-public-consent{display:flex;align-items:flex-start;gap:8px;padding:11px;border:1px solid #e5edef;border-radius:12px;background:#f8fbfb;color:#637a82;font-size:9px;line-height:1.9}
+.center-public-page .center-public-consent input{margin-top:4px;accent-color:#0f766e}
+.center-public-page .center-public-submit{width:100%;min-height:46px;border:0;border-radius:13px;background:linear-gradient(100deg,#0f766e,#185a66);color:#fff;font:900 11px Estedad,Tahoma,sans-serif;box-shadow:0 8px 18px #0f766e22;cursor:pointer}
+.center-public-page .center-public-submit:disabled{opacity:.55;cursor:not-allowed}
+.center-public-page .center-public-feedback{min-height:20px;margin:0;color:#287a6b;font-size:10px;line-height:1.8}
+.center-public-page .center-public-footnote{margin-top:16px;padding:12px 14px;border-radius:14px;background:#f1f7f7;color:#6b8087;font-size:9px;line-height:2}
+@media(max-width:820px){.center-public-page .center-public-layout{grid-template-columns:1fr}.center-public-page .center-public-order{position:static}.center-public-page .center-public-hero{min-height:250px}}
+@media(max-width:560px){
+ .center-public-page .center-public-shell{width:calc(100% - 22px);padding-top:12px}
+ .center-public-page .center-public-head{padding-bottom:12px}
+ .center-public-page .center-public-hero{min-height:230px;padding:19px;border-radius:21px}
+ .center-public-page .center-public-hero-content{align-items:flex-start;gap:12px}
+ .center-public-page .center-public-logo{width:62px;height:62px;flex-basis:62px;border-radius:17px;font-size:20px}
+ .center-public-page .center-public-hero h1{font-size:23px}
+ .center-public-page .center-public-hero p{font-size:10px}
+ .center-public-page .center-public-panel{padding:16px;border-radius:18px}
+ .center-public-page .center-public-service-list{grid-template-columns:1fr}
+ .center-public-page .center-public-service{min-height:94px}
+ .center-public-page .center-public-fields{grid-template-columns:1fr}
+}
