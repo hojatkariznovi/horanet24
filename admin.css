@@ -72,3 +72,55 @@ body:has(#adminWorkspace) .admin-card .app-form input,body:has(#adminWorkspace) 
 body:has(#adminWorkspace) .admin-list-item{background:#102440!important;border:1px solid #29466f!important;color:#eaf2ff}
 body:has(#adminWorkspace) .admin-list-item small,body:has(#adminWorkspace) .admin-list-item p{color:#a9bddb!important}
 body:has(#adminWorkspace) .dashboard-updated{color:#91a9ce!important}
+
+
+/* Category management workspace: keep long lists inside their own panel */
+body:has(#adminWorkspace) .admin-layout.category-mode{
+  display:grid!important;
+  grid-template-columns:minmax(270px,.78fr) minmax(0,1.22fr)!important;
+  align-items:start!important;
+  gap:16px!important;
+}
+body:has(#adminWorkspace) .admin-layout.category-mode>.admin-card:first-child{
+  position:sticky;
+  top:14px;
+  max-height:calc(100dvh - 28px);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+}
+body:has(#adminWorkspace) .admin-layout.category-mode .admin-list-card{
+  display:flex;
+  flex-direction:column;
+  min-height:260px;
+  max-height:calc(100dvh - 28px)!important;
+  overflow:hidden!important;
+}
+body:has(#adminWorkspace) .admin-layout.category-mode .admin-list-card>.section-head{
+  flex:0 0 auto;
+  position:sticky;
+  top:0;
+  z-index:2;
+  padding-bottom:12px;
+  background:linear-gradient(145deg,#142b4b,#0c1d37);
+}
+body:has(#adminWorkspace) .admin-layout.category-mode #contentList{
+  min-height:0;
+  flex:1 1 auto;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  padding:2px 4px 8px 0;
+  scrollbar-width:thin;
+  scrollbar-color:#3a688c transparent;
+}
+body:has(#adminWorkspace) .admin-layout.category-mode #contentList::-webkit-scrollbar{width:7px}
+body:has(#adminWorkspace) .admin-layout.category-mode #contentList::-webkit-scrollbar-thumb{background:#3a688c;border-radius:20px}
+@media(max-width:900px){
+  body:has(#adminWorkspace) .admin-layout.category-mode{grid-template-columns:1fr!important}
+  body:has(#adminWorkspace) .admin-layout.category-mode>.admin-card:first-child{position:static;max-height:none;overflow:visible}
+  body:has(#adminWorkspace) .admin-layout.category-mode .admin-list-card{max-height:48dvh!important;min-height:220px}
+}
+@media(max-width:560px){
+  body:has(#adminWorkspace) .admin-layout.category-mode .admin-list-card{max-height:44dvh!important}
+  body:has(#adminWorkspace) .admin-tabs{flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none;white-space:nowrap}
+  body:has(#adminWorkspace) .admin-tabs::-webkit-scrollbar{display:none}
+}
