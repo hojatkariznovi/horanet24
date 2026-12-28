@@ -1,17 +1,17 @@
 (()=>{"use strict";
 const URL="https://iqrgqkluuhbyphtihsls.supabase.co",KEY="sb_publishable_jJeR9OBKSiQU4dBnQrGILA_I56-Npbf",db=window.supabase.createClient(URL,KEY);
-const root=document.getElementById("directory"),status=document.getElementById("directoryStatus"),service=document.getElementById("serviceFilter"),city=document.getElementById("cityFilter"),category=document.getElementById("categoryFilter"),priceFilter=document.getElementById("priceFilter"),panel=document.getElementById("filterPanel"),count=document.getElementById("filterCount"),clear=document.getElementById("clearFilters"),sort=document.getElementById("sortOffers");
+const root=document.getElementById("directory"),status=document.getElementById("directoryStatus"),service=document.getElementById("serviceFilter"),province=document.getElementById("provinceFilter"),city=document.getElementById("cityFilter"),delivery=document.getElementById("deliveryFilter"),category=document.getElementById("categoryFilter"),priceFilter=document.getElementById("priceFilter"),panel=document.getElementById("filterPanel"),count=document.getElementById("filterCount"),clear=document.getElementById("clearFilters"),sort=document.getElementById("sortOffers");
 let providers=[],offers=[],serviceCategories=[],serviceCatalog=[];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=v=>Number(v/10).toLocaleString("fa-IR")+" تومان";
 function image(s){if(s?.cover_image)return s.cover_image.startsWith("http")||s.cover_image.startsWith("/")?s.cover_image:"./"+s.cover_image;const slug=s?.category_slug||"";const file=slug.includes("vehicle")?"vehicle":slug.includes("tax")?"tax":slug.includes("insurance")?"insurance":slug.includes("business")?"business":slug.includes("admin")?"admin":"digital";return "./assets/service-covers/"+file+".svg";}
-function render(){const vip=document.getElementById("h24VipOffer"),selected=service.options[service.selectedIndex],active=Number(!!service.value)+Number(!!category.value)+Number(!!city.value.trim())+Number(!!priceFilter?.value),q=city.value.trim().toLocaleLowerCase("fa"),sid=service.value,cid=category.value;
+function render(){const vip=document.getElementById("h24VipOffer"),selected=service.options[service.selectedIndex],active=Number(!!province?.value)+Number(!!city.value)+Number(!!delivery?.value)+Number(!!service.value)+Number(!!category.value)+Number(!!priceFilter?.value),q=city.value.trim().toLocaleLowerCase("fa"),pr=province?.value||"",dm=delivery?.value||"",sid=service.value,cid=category.value;
 count.textContent=active?active.toLocaleString("fa-IR")+" فیلتر فعال":"همه نتایج";clear.classList.toggle("hidden",!active);
 if(vip){if(sid){vip.classList.remove("hidden");vip.innerHTML='<section class="flex items-center justify-between gap-3 rounded-xl border border-amber-200 bg-gradient-to-l from-amber-50 to-white px-3 py-2.5"><div class="flex min-w-0 items-center gap-2"><span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-amber-100 text-xs font-black text-amber-800">VIP</span><div class="min-w-0"><b class="block text-xs font-black text-slate-900">پیگیری ویژه حورانت</b><p class="mt-0.5 truncate text-[10px] text-slate-500">برای '+esc(selected?.textContent||"خدمت انتخابی")+'؛ تعرفه پیش از تأیید اعلام می‌شود.</p></div></div><button id="h24VipStart" type="button" class="shrink-0 rounded-lg bg-slate-900 px-3 py-2 text-[10px] font-black text-white">درخواست VIP</button></section>';document.getElementById("h24VipStart")?.addEventListener("click",()=>window.h24OpenAssistant?.("برای خدمت «"+(selected?.textContent||"خدمت انتخابی")+"» درخواست پیگیری ویژه VIP دارم. لطفاً مراحل و تعرفه را توضیح بده."));}else{vip.classList.add("hidden");vip.innerHTML="";}}
 const title=document.getElementById("pageServiceTitle"),intro=document.getElementById("pageServiceIntro"),chosen=serviceCatalog.find(x=>x.id===sid);
 if(title)title.textContent=chosen?chosen.title:"مراکز ارائه‌دهنده خدمات";
 if(intro)intro.textContent=chosen?"مراکز فعال این خدمت را بر اساس شهر و قیمت مقایسه کن.":"خدمت موردنظرت را انتخاب کن و مراکز همکار را مقایسه کن.";
-let list=offers.filter(o=>(!q||(o.provider.city||"").toLocaleLowerCase("fa").includes(q)|| (o.provider.province||"").toLocaleLowerCase("fa").includes(q))&&(!sid||o.service_id===sid)&&(!cid||o.category_id===cid)&&(!priceFilter?.value||(priceFilter.value==="fixed"?(o.price_mode==="fixed"&&!!o.price_riyal):(o.price_mode!=="fixed"||!o.price_riyal))));
+let list=offers.filter(o=>(!pr||o.provider.province===pr)&&(!q||o.provider.city===q)&&(!dm||o.delivery_mode===dm)&&(!sid||o.service_id===sid)&&(!cid||o.category_id===cid)&&(!priceFilter?.value||(priceFilter.value==="fixed"?(o.price_mode==="fixed"&&!!o.price_riyal):(o.price_mode!=="fixed"||!o.price_riyal))));
 if(sort?.value==="discount")list.sort((a,b)=>{const da=a.original_price_riyal&&a.price_riyal?1-a.price_riyal/a.original_price_riyal:0,db=b.original_price_riyal&&b.price_riyal?1-b.price_riyal/b.original_price_riyal:0;return db-da;});
 if(sort?.value==="low")list.sort((a,b)=>(a.price_riyal||Number.MAX_SAFE_INTEGER)-(b.price_riyal||Number.MAX_SAFE_INTEGER));
 if(sort?.value==="high")list.sort((a,b)=>(b.price_riyal||0)-(a.price_riyal||0));
@@ -22,18 +22,25 @@ window.lucide?.createIcons?.();}
 async function init(){const [{data:s,error:se},{data:cats},{data:p,error}]=await Promise.all([
 db.from("services").select("id,title,slug,summary,cover_image,category_id").eq("is_active",true).order("sort_order"),
 db.from("service_categories").select("id,title,slug").eq("is_active",true).order("sort_order"),
-db.from("providers").select("id,slug,display_name,city,province,logo_url,cover_url,provider_services!inner(id,service_id,price_mode,price_riyal,original_price_riyal,price_note,service_description,services(title,slug,summary,cover_image,category_id))").eq("verification_status","verified").eq("is_published",true).eq("provider_services.is_active",true).limit(100)
+db.from("providers").select("id,slug,display_name,city,province,logo_url,cover_url,provider_services!inner(id,service_id,delivery_mode,price_mode,price_riyal,original_price_riyal,price_note,service_description,services(title,slug,summary,cover_image,category_id))").eq("verification_status","verified").eq("is_published",true).eq("provider_services.is_active",true).limit(100)
 ]);
 serviceCatalog=s||[];if(!se)(s||[]).forEach(x=>{const o=document.createElement("option");o.value=x.id;o.textContent=x.title;service.appendChild(o);});
 serviceCategories=cats||[];serviceCategories.forEach(x=>{const o=document.createElement("option");o.value=x.id;o.textContent=x.title;category.appendChild(o);});
 if(error){status.textContent="دریافت فهرست مراکز با مشکل روبه‌رو شد.";return;}
 const serviceMap=Object.fromEntries((s||[]).map(x=>[x.id,x])),catMap=Object.fromEntries(serviceCategories.map(x=>[x.id,x]));
 providers=p||[];offers=providers.flatMap(provider=>(provider.provider_services||[]).map(ps=>{const svc=serviceMap[ps.service_id]||ps.services||{},cat=catMap[svc.category_id];return {...ps,provider,service_id:ps.service_id,service:{...svc,category_title:cat?.title,category_slug:cat?.slug},category_id:svc.category_id,category_title:cat?.title};}));
+const unique=arr=>[...new Set(arr.filter(v=>typeof v==="string"&&v.trim()).map(v=>v.trim()))].sort((a,b)=>a.localeCompare(b,"fa"));
+const provinces=unique(providers.map(p=>p.province)),cities=unique(providers.map(p=>p.city));
+provinces.forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;province.appendChild(o);});
+function fillCities(selected=""){const current=province.value,available=unique(providers.filter(p=>!current||p.province===current).map(p=>p.city));city.innerHTML='<option value="">همه شهرها</option>'+available.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join("");if(available.includes(selected))city.value=selected;}
+fillCities();
+province.addEventListener("change",()=>{fillCities();render();});
+
 const params=new URLSearchParams(location.search),wanted=params.get("service");if(wanted){const found=(s||[]).find(x=>x.slug===wanted);if(found)service.value=found.id;}
-const c=params.get("city");if(c)city.value=c;const cat=params.get("category");if(cat){const found=serviceCategories.find(x=>x.slug===cat);if(found)category.value=found.id;}
+const pr=params.get("province");if(pr&&provinces.includes(pr))province.value=pr;const c=params.get("city");fillCities(c||"");if(c&&[...city.options].some(o=>o.value===c))city.value=c;const cat=params.get("category");if(cat){const found=serviceCategories.find(x=>x.slug===cat);if(found)category.value=found.id;}
 render();}
 document.getElementById("applyFilters").addEventListener("click",()=>{render();panel.open=false;});
-clear.addEventListener("click",()=>{service.value="";category.value="";city.value="";if(priceFilter)priceFilter.value="";if(sort)sort.value="recommended";history.replaceState(null,"",location.pathname);render();panel.open=false;});
+clear.addEventListener("click",()=>{service.value="";category.value="";province.value="";fillCities();city.value="";if(delivery)delivery.value="";if(priceFilter)priceFilter.value="";if(sort)sort.value="recommended";history.replaceState(null,"",location.pathname);render();panel.open=false;});
 city.addEventListener("keydown",e=>{if(e.key==="Enter"){render();panel.open=false;}});
-service.addEventListener("change",render);category.addEventListener("change",render);priceFilter?.addEventListener("change",render);sort?.addEventListener("change",render);init();
+service.addEventListener("change",render);delivery?.addEventListener("change",render);category.addEventListener("change",render);priceFilter?.addEventListener("change",render);sort?.addEventListener("change",render);init();
 })();
