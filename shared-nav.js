@@ -54,16 +54,19 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important;overflow-
 </nav>
 <div id="h24-menu-overlay"><aside id="h24-menu-panel" dir="rtl">
 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:22px"><div><div style="font-size:10px;font-weight:900;color:#0f766e;letter-spacing:1px">HORANET24</div><div style="font-size:19px;font-weight:900;color:#102b35;margin-top:4px">منوی حورانت۲۴</div></div><button id="h24-menu-close" type="button" aria-label="بستن منو" style="border:0;background:#f1f5f9;border-radius:12px;width:38px;height:38px;color:#475569;display:grid;place-items:center">${icon("close")}</button></div>
+<div style="margin:0 0 9px;padding:0 10px;color:#94a3b8;font-size:10px;font-weight:900">دسترسی‌های اصلی</div>
 <nav style="display:grid;gap:4px">
-<a class="h24-menu-link" href="${BASE}">${icon("home")}خانه</a>
-<a class="h24-menu-link" href="${BASE}services.html">${icon("grid")}دسته‌بندی خدمات</a>
-<a class="h24-menu-link" href="${BASE}centers.html">${icon("store")}یافتن خدمت و مراکز همکار</a>\n<a class="h24-menu-link" href="${BASE}orders.html">${icon("clipboard")}پیگیری سفارش‌ها</a>\n<a class="h24-menu-link" href="${BASE}services/online-cafenet.html">${icon("grid")}کافی‌نت آنلاین</a>\n<a class="h24-menu-link" href="${BASE}services/administrative-services.html">${icon("grid")}خدمات اداری</a>\n<a class="h24-menu-link" href="${BASE}services/vehicle-services.html">${icon("grid")}خدمات خودرو</a>\n<a class="h24-menu-link" href="${BASE}services/insurance-services.html">${icon("grid")}بیمه</a>\n<a class="h24-menu-link" href="${BASE}services/business-services.html">${icon("grid")}خدمات کسب‌وکار</a>\n<a class="h24-menu-link" href="${BASE}services/tax-return.html">${icon("grid")}خدمات مالیاتی</a>\n<a class="h24-menu-link" href="${BASE}prime.html">${icon("grid")}خدمات ویژه حورانت</a>
-<a class="h24-menu-link" href="${BASE}alerts.html">${icon("bell")}سامانه اطلاع‌رسانی</a>
+<a class="h24-menu-link" href="${BASE}">${icon("home")}صفحه اصلی</a>
+<a class="h24-menu-link" href="${BASE}services.html">${icon("grid")}خدمات</a>
+<a class="h24-menu-link" href="${BASE}centers.html">${icon("store")}مراکز همکار</a>
+<a class="h24-menu-link" href="${BASE}orders.html">${icon("clipboard")}پیگیری سفارش‌ها</a>
+<a class="h24-menu-link" href="${BASE}alerts.html">${icon("bell")}اطلاع‌رسانی‌ها</a>
+<div style="height:1px;background:#e2e8f0;margin:12px 8px"></div>
+<div style="padding:0 10px;color:#94a3b8;font-size:10px;font-weight:900">همکاری و راهنما</div>
+<a class="h24-menu-link" href="${BASE}join-centers.html">${icon("users")}درخواست همکاری مرکز</a>
 <a class="h24-menu-link" href="${BASE}about.html">${icon("info")}درباره حورانت</a>
-<a class="h24-menu-link" href="${BASE}founder.html">${icon("users")}معرفی مدیرعامل</a>
-<button class="h24-menu-link" id="h24-support-link" type="button" style="border:0;background:transparent;text-align:right;cursor:pointer">${icon("headset")}راهنمایی و پشتیبانی</button>
-<a class="h24-menu-link" href="${BASE}join-centers.html">${icon("store")}عضویت مرکز همکار</a>
-</nav><div style="margin-top:22px;padding:14px;border-radius:16px;background:#f0fdfa;color:#0f766e;font-size:11px;line-height:2">برای راهنمایی درباره خدمات، از دستیار حورانت کمک بگیر.</div>
+<button class="h24-menu-link" id="h24-support-link" type="button" style="border:0;background:transparent;text-align:right;cursor:pointer">${icon("headset")}پشتیبانی</button>
+</nav><div style="margin-top:18px;padding:12px;border-radius:14px;background:#f0fdfa;color:#0f766e;font-size:11px;line-height:1.9">برای راهنمایی درباره خدمات، از پشتیبانی حورانت کمک بگیر.</div>
 </aside></div>
 <div id="h24-account-modal"><section dir="rtl" class="h24-account-panel"><div class="h24-account-head"><div class="h24-account-brand"><img src="${BASE}assets/horanet-mark.svg" alt=""><div><span>HORANET24 ACCOUNT</span><h2>ورود یا عضویت</h2></div></div><button type="button" id="h24-account-close" aria-label="بستن">×</button></div><p class="h24-account-intro">برای شروع، نوع حساب خود را انتخاب کنید.</p><a class="h24-account-option h24-customer-option" href="${BASE}login.html?type=customer"><span class="h24-account-icon">${icon("user")}</span><span class="h24-account-copy"><b>ورود کاربران</b><small>ثبت درخواست، سفارش و پیگیری خدمات</small></span><span class="h24-account-arrow">←</span></a><a class="h24-account-option h24-center-option" href="${BASE}login.html?next=provider.html&type=center"><span class="h24-account-icon">${icon("store")}</span><span class="h24-account-copy"><b>ورود مراکز همکار</b><small>ورود به پنل مرکز یا درخواست همکاری</small></span><span class="h24-account-arrow">←</span></a><div class="h24-account-signup"><span>هنوز حساب کاربری ندارید؟</span><a href="${BASE}register.html">ساخت حساب جدید</a></div></section></div>`;
 document.body.appendChild(root);
