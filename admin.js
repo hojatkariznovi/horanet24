@@ -19,7 +19,7 @@ function setTab(tab){
  state.tab=tab;
  const dashboard=tab==="dashboard",customers=tab==="customers",referrals=tab==="referrals",customerAudit=tab==="customer_audit",customerDetail=tab==="customer_detail",leads=tab==="assistant_leads",slide=tab==="hero_slides",service=tab==="services",product=tab==="products",story=tab==="stories",explore=tab==="explore_posts",challenge=tab==="challenges",category=tab==="product_categories"||tab==="service_categories";
  show("adminOverview",dashboard);show("customersPanel",customers);show("referralsAdminPanel",referrals);show("customerAuditPanel",customerAudit);show("customerDetailPanel",customerDetail);show("assistantLeadsPanel",leads);
- document.querySelector(".admin-layout").hidden=leads||dashboard||customers||referrals||customerAudit||customerDetail;
+ const adminLayout=document.querySelector(".admin-layout");adminLayout.hidden=leads||dashboard||customers||referrals||customerAudit||customerDetail;adminLayout.classList.toggle("category-mode",category);
  document.querySelector(".premium-settings").hidden=!dashboard;
  document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
  show("serviceFields",service);show("timeLimitFields",false);show("productFields",product);show("slideFields",slide);show("categoryFields",category);show("storyFields",story);show("exploreFields",explore);show("challengeFields",challenge);
