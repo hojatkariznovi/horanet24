@@ -1,11 +1,11 @@
-const CACHE="horanet-app-shell-v28";
+const CACHE="horanet-app-shell-v29";
 const ASSETS=[
  "./","./index.html","./services.html","./services-catalog.js","./tailwind.css","./design-system.css","./styles.css","./admin.css","./manifest.webmanifest","./favicon.png",
  "./about.html","./centers.html","./centers.js","./join-centers.html","./join-centers.js",
  "./login.html","./login.js","./register.html","./register.js","./auth.css",
  "./founder.html","./founder.css","./provider.html","./provider.js","./center.html","./center.js",
  "./orders.html","./orders.js","./alerts.html","./alerts.js","./admin-alert-bank.html","./admin-alert-bank.js","./admin-alert-operations.html","./admin-alert-operations.js","./admin-alert-finance.html","./admin-alert-finance.js","./marketplace.css","./assistant-chat.css","./assistant-chat.js","./assistant-widget.css","./shared-nav.js",
- "./home-marketplace.js","./homepage.js","./assets/service-covers/digital.svg","./assets/service-covers/admin.svg","./assets/service-covers/vehicle.svg","./assets/service-covers/tax.svg","./assets/service-covers/insurance.svg","./assets/service-covers/business.svg","./services/online-cafenet.html","./services/online-cafenet.js"
+ "./home-marketplace.js","./homepage.js","./assets/service-covers/digital.svg","./assets/service-covers/admin.svg","./assets/service-covers/vehicle.svg","./assets/service-covers/tax.svg","./assets/service-covers/insurance.svg","./assets/service-covers/business.svg","./assets/enamad-placeholder.svg","./services/online-cafenet.html","./services/online-cafenet.js"
 ];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
