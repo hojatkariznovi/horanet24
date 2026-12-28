@@ -31,6 +31,12 @@ root.innerHTML=`<style>
 #h24-account-modal{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(2,15,20,.55);backdrop-filter:blur(4px)}
 #h24-account-modal.open{display:flex}
 #h24-account-modal section{width:min(390px,100%);border-radius:24px;background:#fff;padding:22px;box-shadow:0 24px 70px rgba(0,0,0,.2)}
+#h24-account-modal .h24-account-brand{display:flex;align-items:center;gap:10px;min-width:0}
+#h24-account-modal .h24-account-brand img{display:block;width:34px;height:34px;max-width:34px;max-height:34px;object-fit:contain;flex:0 0 34px;border-radius:9px}
+#h24-account-modal .h24-account-brand>div{min-width:0}
+#h24-account-modal .h24-account-brand span{display:block;font-size:9px;letter-spacing:1.2px;font-weight:900;color:#0f766e}
+#h24-account-modal .h24-account-brand h2{margin:3px 0 0;font-size:19px;font-weight:900;color:#102b35}
+
 #h24-account-modal a{display:block;text-decoration:none}
 #h24-account-modal .h24-account-option{margin-top:10px;padding:14px;border:1px solid #e2e8f0;border-radius:15px;color:#102b35}
 #h24-account-modal .h24-account-option small{display:block;margin-top:4px;color:#64748b;font-size:11px}
