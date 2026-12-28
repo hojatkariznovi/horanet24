@@ -90,6 +90,7 @@ async function loadCustomerAudit(){
 }
 function mountAdminWorkspace(){
  const workspace=$("adminWorkspace");
+ document.body.classList.add("admin-authenticated");
  if(workspace.dataset.shellMounted==="true")return;
  const toolbar=workspace.querySelector(".admin-toolbar");
  const backdrop=$("adminMenuBackdrop");
