@@ -40,7 +40,7 @@ function setTab(tab){
  if(category){f.elements.description.disabled=false;}
  $("formEyebrow").textContent=service?"مدیریت خدمات":product?"مدیریت محصولات":category?(tab==="product_categories"?"مدیریت دسته‌بندی فروشگاه":"مدیریت دسته‌بندی خدمات"):story?"مدیریت استوری‌ها":explore?"مدیریت اکسپلور":challenge?"مدیریت چالش‌ها":"مدیریت اسلایدر";
  $("listTitle").textContent=service?"فهرست خدمات":product?"فهرست محصولات":category?(tab==="product_categories"?"دسته‌بندی‌های فروشگاه":"دسته‌بندی‌های خدمات"):story?"فهرست استوری‌ها":explore?"فهرست اکسپلور":challenge?"فهرست چالش‌ها":"اسلایدها و بنرها";
- reset();if(!dashboard&&!leads&&!customers&&!customerAudit&&!customerDetail)loadItems();if(leads)loadAssistantLeads();if(dashboard)loadDashboard();if(customers)loadCustomers();if(referrals)loadReferralAdmin();if(customerAudit)loadCustomerAudit();
+ reset();const mainScroll=$("adminMainScroll");if(mainScroll)mainScroll.scrollTop=0;if(!dashboard&&!leads&&!customers&&!customerAudit&&!customerDetail)loadItems();if(leads)loadAssistantLeads();if(dashboard)loadDashboard();if(customers)loadCustomers();if(referrals)loadReferralAdmin();if(customerAudit)loadCustomerAudit();
 }
 async function customerAdminCall(body){
  const {data,error}=await db.functions.invoke("horanet-customer-admin",{body});
@@ -88,14 +88,56 @@ async function loadCustomerAudit(){
  const el=$("customerAuditList");el.innerHTML='<div class="empty-state">در حال دریافت گزارش...</div>';
  try{const d=await customerAdminCall({action:"audit"});el.innerHTML=(d.logs||[]).length?d.logs.map(x=>'<div class="customer-history-item"><b>'+esc(({points_adjusted:"تغییر امتیاز",customer_note_added:"یادداشت مشتری",customer_blocked:"مسدودسازی حساب",customer_unblocked:"رفع مسدودی",customer_profile_updated:"ویرایش مشخصات"}[x.action]||x.action))+'</b><p>شناسه مشتری: '+esc(x.target_user_id||"—")+'</p><small>'+fmtDate(x.created_at)+' · '+esc(JSON.stringify(x.details||{}))+'</small></div>').join(""):'<div class="empty-state">هنوز فعالیت مدیریتی ثبت نشده است.</div>';}catch(e){el.innerHTML='<div class="empty-state">دریافت گزارش ناموفق: '+esc(e.message)+'</div>';}
 }
+function mountAdminWorkspace(){
+ const workspace=$("adminWorkspace");
+ if(workspace.dataset.shellMounted==="true")return;
+ const toolbar=workspace.querySelector(".admin-toolbar");
+ const backdrop=$("adminMenuBackdrop");
+ const nav=$("adminMenu");
+ const body=document.createElement("div");
+ body.className="admin-app-body";
+ const main=document.createElement("div");
+ main.className="admin-main-scroll";
+ main.id="adminMainScroll";
+ const movable=Array.from(workspace.children).filter(el=>el!==toolbar&&el!==backdrop&&el!==nav);
+ workspace.appendChild(body);
+ body.append(nav,main);
+ movable.forEach(el=>main.appendChild(el));
+ workspace.dataset.shellMounted="true";
+ workspace.classList.add("admin-app-shell");
+ document.body.classList.add("admin-authenticated");
+ const statRoutes={
+  statServices:{tab:"services",label:"مدیریت خدمات"},
+  statProducts:{tab:"products",label:"مدیریت محصولات"},
+  statSlides:{tab:"hero_slides",label:"مدیریت اسلایدر"},
+  statLeads:{tab:"assistant_leads",label:"پیام‌های دستیار"},
+  statProvidersPublished:{url:"./admin-marketplace.html",label:"مدیریت مراکز همکار"},
+  statProvidersReview:{url:"./admin-marketplace.html",label:"بررسی مراکز همکار"},
+  statOrdersPending:{url:"./admin-marketplace.html",label:"پیگیری سفارش‌های در انتظار"},
+  statOrdersProgress:{url:"./admin-marketplace.html",label:"پیگیری سفارش‌های در جریان"},
+  statOrdersCompleted:{url:"./admin-marketplace.html",label:"گزارش سفارش‌های تکمیل‌شده"},
+  statAlertOpenPeriods:{url:"./admin-alert-finance.html",label:"دفتر مالی اشتراک‌ها"}
+ };
+ Object.entries(statRoutes).forEach(([id,target])=>{
+  const card=$(id)?.closest(".overview-stat");
+  if(!card)return;
+  card.classList.add("overview-stat-action");
+  card.tabIndex=0;
+  card.setAttribute("role","link");
+  card.setAttribute("aria-label",target.label);
+  const go=()=>target.tab?setTab(target.tab):window.location.assign(target.url);
+  card.addEventListener("click",go);
+  card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});
+ });
+}
 async function checkAdmin(session){
- state.session=session;show("adminLogin",false);
+ state.session=session;show("adminLogin",false);if(!session)document.body.classList.remove("admin-authenticated");
  if(!session){state.admin=false;show("adminDenied",false);show("adminWorkspace",false);show("adminLogin",true);return;}
  $("adminEmail").textContent=session.user.email||"مدیر";
  const {data,error}=await db.from("site_admins").select("user_id").eq("user_id",session.user.id).maybeSingle();
  state.admin=!!data&&!error;
- if(!state.admin){show("adminDenied",true);show("adminWorkspace",false);return;}
- show("adminDenied",false);show("adminWorkspace",true);await loadCategories();await loadSettings();await setTab("dashboard");
+ if(!state.admin){document.body.classList.remove("admin-authenticated");show("adminDenied",true);show("adminWorkspace",false);return;}
+ show("adminDenied",false);mountAdminWorkspace();show("adminWorkspace",true);await loadCategories();await loadSettings();await setTab("dashboard");
 }
 async function loadCategories(){
  const [services,products]=await Promise.all([
