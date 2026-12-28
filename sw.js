@@ -1,4 +1,4 @@
-const CACHE="horanet-app-shell-v32";
+const CACHE="horanet-app-shell-v33";
 const ASSETS=[
  "./","./index.html","./services.html","./services-catalog.js","./tailwind.css","./design-system.css","./styles.css","./admin.css","./manifest.webmanifest","./favicon.png",
  "./about.html","./centers.html","./centers.js","./join-centers.html","./join-centers.js",
@@ -9,4 +9,24 @@ const ASSETS=[
 ];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
-self.addEventListener("fetch",event=>{if(event.request.method!=="GET")return;const url=new URL(event.request.url);if(url.origin!==location.origin)return;event.respondWith(fetch(event.request).then(response=>{if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy));}return response;}).catch(()=>caches.match(event.request).then(cached=>cached||caches.match("./index.html"))));});
+self.addEventListener("fetch",event=>{
+ if(event.request.method!=="GET")return;
+ const url=new URL(event.request.url);
+ if(url.origin!==location.origin)return;
+ const request=event.request;
+ if(request.mode==="navigate"||request.destination==="document"){
+  event.respondWith(fetch(request).then(response=>{
+   if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(request,copy));}
+   return response;
+  }).catch(()=>caches.match(request).then(cached=>cached||caches.match("./index.html"))));
+  return;
+ }
+ event.respondWith(caches.match(request).then(cached=>{
+  const refresh=fetch(request).then(response=>{
+   if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(request,copy));}
+   return response;
+  }).catch(()=>null);
+  if(cached){event.waitUntil(refresh);return cached;}
+  return refresh.then(response=>response||caches.match("./index.html"));
+ }));
+});
