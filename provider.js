@@ -89,10 +89,14 @@ async function addService(e){e.preventDefault();const f=e.currentTarget,b=f.quer
 const statusText={new:"جدید",pending_confirmation:"در انتظار تأیید",accepted:"پذیرفته‌شده",in_progress:"در حال انجام",completed:"تکمیل‌شده",cancelled:"لغوشده",rejected:"ردشده"};
 let providerOrders=[],activeOrderFilter="all",orderOffset=0,orderHasMore=false,ordersLoading=false;
 async function loadDashboardMetrics(){
- const statuses=["pending_confirmation","accepted","in_progress","completed"];
- const [total,...counts]=await Promise.all([db.from("marketplace_orders").select("id",{count:"exact",head:true}).eq("provider_id",provider.id),...statuses.map(s=>db.from("marketplace_orders").select("id",{count:"exact",head:true}).eq("provider_id",provider.id).eq("status",s))]);
- const vals=[(counts[0].count||0),(counts[1].count||0),(counts[2].count||0),(total.count||0)];
- const labels=["در انتظار بررسی","پذیرفته‌شده","در حال انجام","تکمیل‌شده"];
+ const [total,pending,progress,completed]=await Promise.all([
+  db.from("marketplace_orders").select("id",{count:"exact",head:true}).eq("provider_id",provider.id),
+  db.from("marketplace_orders").select("id",{count:"exact",head:true}).eq("provider_id",provider.id).in("status",["new","pending_confirmation"]),
+  db.from("marketplace_orders").select("id",{count:"exact",head:true}).eq("provider_id",provider.id).eq("status","in_progress"),
+  db.from("marketplace_orders").select("id",{count:"exact",head:true}).eq("provider_id",provider.id).eq("status","completed")
+ ]);
+ const vals=[pending.count||0,progress.count||0,completed.count||0,total.count||0];
+ const labels=["در انتظار بررسی","در حال انجام","تکمیل‌شده","کل سفارش‌ها"];
  document.getElementById("providerMetrics").innerHTML=vals.map((n,i)=>'<div class="provider-metric"><small>'+labels[i]+'</small><strong>'+new Intl.NumberFormat("fa-IR").format(n)+'</strong></div>').join("");
 }
 async function loadOrders(append=false){
