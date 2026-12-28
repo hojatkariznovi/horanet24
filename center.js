@@ -2,7 +2,7 @@
 const URL="https://iqrgqkluuhbyphtihsls.supabase.co",KEY="sb_publishable_jJeR9OBKSiQU4dBnQrGILA_I56-Npbf",API=URL+"/functions/v1/horanet-marketplace";
 const db=window.supabase.createClient(URL,KEY),root=document.getElementById("centerApp");
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const safeUrl=v=>{try{const u=new URL(v);return ["https:","http:"].includes(u.protocol)?u.href:""}catch{return ""}};
+const safeUrl=v=>{try{const u=new window.URL(v);return ["https:","http:"].includes(u.protocol)?u.href:""}catch{return ""}};
 const money=v=>new Intl.NumberFormat("fa-IR").format(Math.round((Number(v)||0)/10));
 let provider=null,services=[];
 const params=new URLSearchParams(location.search);
