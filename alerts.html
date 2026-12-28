@@ -9,18 +9,32 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Estedad:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0"></script>
-<link rel="stylesheet" href="./design-system.css?v=1"></head>
+<link rel="stylesheet" href="./design-system.css?v=1"><style>
+body{background:radial-gradient(ellipse at 85% 0%,rgba(216,179,107,.13),transparent 34%),linear-gradient(180deg,#f6f8f8 0%,#eef3f3 100%)}
+.alerts-hero{position:relative;overflow:hidden;border:1px solid rgba(216,179,107,.35);border-radius:28px;padding:24px;background:linear-gradient(125deg,#102b35 0%,#183f49 60%,#234d54 100%);box-shadow:0 22px 55px rgba(16,43,53,.16);color:#fff}
+.alerts-hero:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;border:1px solid rgba(216,179,107,.24);left:-75px;top:-105px;box-shadow:0 0 0 22px rgba(216,179,107,.035),0 0 0 46px rgba(216,179,107,.025)}
+.alerts-hero h1,.alerts-hero p{color:#fff}.alerts-kicker{color:#e6c98f!important;letter-spacing:.16em}
+.alert-plan{position:relative;overflow:hidden;border:1px solid #e2e8e8;border-radius:20px;background:linear-gradient(145deg,#fff,#f8faf9);padding:17px;box-shadow:0 5px 18px rgba(16,43,53,.045);transition:transform .2s,border-color .2s,box-shadow .2s}
+.alert-plan:hover{transform:translateY(-2px);border-color:#c5a96f;box-shadow:0 13px 28px rgba(16,43,53,.09)}
+.alert-plan.is-selected{border:1.5px solid #b89451;background:linear-gradient(145deg,#fffdf8,#f7f2e7);box-shadow:0 14px 32px rgba(132,100,43,.13)}
+.alert-plan .plan-price{color:#92703b;font-weight:900;white-space:nowrap}
+.alert-plan .plan-details{margin-top:13px;border-top:1px solid rgba(184,148,81,.25);padding-top:12px;color:#42565c;font-size:11px;line-height:2}
+.alert-plan .plan-chip{display:inline-flex;border:1px solid rgba(184,148,81,.35);background:#fbf6eb;color:#876631;border-radius:999px;padding:3px 9px;font-size:10px;font-weight:800}
+.alert-plan .plan-radio{accent-color:#92703b}
+.alerts-section{border:1px solid #e3e9e9;border-radius:24px;box-shadow:0 8px 26px rgba(16,43,53,.045)}
+@media(max-width:640px){.alerts-hero{padding:21px 18px;border-radius:23px}.alert-plan{padding:14px}}
+</style></head>
 <body class="min-h-screen bg-slate-50 font-sans text-slate-800">
 <main class="mx-auto w-full max-w-3xl px-4 py-8 sm:py-12">
-<header class="mb-7">
+<header class="alerts-hero mb-7">
 <a href="./" class="inline-flex items-center gap-2 text-sm font-black text-teal-800"><img src="./assets/horanet-mark.svg" class="h-9 w-9" alt="">حورانت۲۴</a>
-<p class="mt-5 text-xs font-extrabold tracking-wide text-teal-700">HORANET ALERTS</p>
+<p class="alerts-kicker mt-1 text-xs font-extrabold">HORANET ALERTS</p>
 <h1 class="mt-2 text-2xl font-black text-slate-900 sm:text-3xl">سامانه اطلاع‌رسانی حورانت</h1>
 <p class="mt-2 text-sm leading-7 text-slate-600">دسته‌بندی‌های موردعلاقه‌ات را انتخاب کن، شماره همراهت را ثبت کن و با خرید اشتراک وارد بانک شماره‌های همان موضوعات شو.</p>
 </header>
 
 <section id="loginGate" class="space-y-5" hidden>
-<div class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+<div class="alerts-section rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
 <h2 class="text-lg font-black text-slate-900">طرح‌های اطلاع‌رسانی و هزینه‌ها</h2>
 <p class="mt-2 text-sm leading-7 text-slate-600">پیش از ثبت‌نام، روش دریافت اطلاعیه و هزینه هر طرح را بررسی کن.</p>
 <div id="publicPlanGrid" class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2"><p class="text-sm text-slate-500">در حال دریافت طرح‌ها...</p></div>
