@@ -1,6 +1,6 @@
-const CACHE="horanet-app-shell-v60";
+const CACHE="horanet-app-shell-v61";
 const ASSETS=[
- "./","./index.html","./services.html","./services-catalog.js","./tailwind.css","./design-system.css","./styles.css","./admin.css","./manifest.webmanifest","./favicon.png",
+ "./","./index.html","./services.html","./services-catalog.js","./tailwind.css","./design-system.css","./styles.css","./admin.css","./admin.html","./admin.js","./admin-marketplace.html","./admin-marketplace.js","./manifest.webmanifest","./favicon.png",
  "./about.html","./centers.html","./centers.js","./join-centers.html","./join-centers.js",
  "./login.html","./login.js","./register.html","./register.js","./auth.css",
  "./founder.html","./founder.css","./provider.html","./provider.js","./center.html","./center.js",
