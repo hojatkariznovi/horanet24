@@ -122,14 +122,56 @@ async function loadMessengerAnalytics(){
  if(window.Chart){if(messengerChart)messengerChart.destroy();messengerChart=new Chart($("messengerClicksChart"),{type:"line",data:{labels,datasets:[{label:"ایتا",data:eitaa,borderColor:"#24c9bd",backgroundColor:"rgba(36,201,189,.12)",tension:.35,fill:true},{label:"تلگرام",data:telegram,borderColor:"#438fff",backgroundColor:"rgba(67,143,255,.10)",tension:.35,fill:true}]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:"index",intersect:false},plugins:{legend:{labels:{color:"#c5d7f3",font:{family:"Vazirmatn"}}}},scales:{x:{ticks:{color:"#91a9ce",maxTicksLimit:8},grid:{color:"rgba(125,160,205,.10)"}},y:{beginAtZero:true,ticks:{precision:0,color:"#91a9ce"},grid:{color:"rgba(125,160,205,.10)"}}}}});}
  $("messengerAnalyticsNote").textContent="مجموع "+faNum(rows.length)+" کلیک ثبت‌شده در "+faNum(days)+" روز اخیر؛ آمار بر اساس انتخاب لینک پیام‌رسان است، نه پیام ارسالی یا سفارش قطعی.";
 }
+async function marketplaceDashboardCall(action){
+ const token=state.session?.access_token;if(!token)throw new Error("نشست مدیر در دسترس نیست.");
+ const response=await fetch("https://iqrgqkluuhbyphtihsls.supabase.co/functions/v1/horanet-marketplace",{method:"POST",headers:{"Content-Type":"application/json","apikey":"sb_publishable_jJeR9OBKSiQU4dBnQrGILA_I56-Npbf","Authorization":"Bearer "+token},body:JSON.stringify({action})});
+ const data=await response.json().catch(()=>({}));if(!response.ok||data.error)throw new Error(data.message||"دریافت آمار بازار خدمات ناموفق بود.");return data;
+}
 async function loadDashboard(){
  if(!state.admin)return;
  const specs=[["services","is_active"],["products","is_active"],["hero_slides","is_active"],["assistant_leads",null]];
- const results=await Promise.all(specs.map(([table,field])=>{let q=db.from(table).select("id",{count:"exact",head:true});if(field)q=q.eq(field,true);else q=q.eq("status","new");return q;}));
+ const [results,marketplaceResult,billingResult]=await Promise.all([
+  Promise.all(specs.map(([table,field])=>{let q=db.from(table).select("id",{count:"exact",head:true});if(field)q=q.eq(field,true);else q=q.eq("status","new");return q;})),
+  marketplaceDashboardCall("admin_dashboard_summary").then(data=>({data})).catch(error=>({error})),
+  db.rpc("admin_list_horanet_alert_billing_periods").then(result=>result.error?({error:result.error}):({data:result.data||[]})).catch(error=>({error}))
+ ]);
  const ids=["statServices","statProducts","statSlides","statLeads"];
- results.forEach((r,i)=>{const el=$(ids[i]);if(el)el.textContent=r.error?"—":Number(r.count||0).toLocaleString("fa-IR");});
- const failed=results.some(r=>r.error);
- $("dashboardUpdated").textContent=(failed?"بخشی از آمار به‌دلیل محدودیت دسترسی دریافت نشد. ":"آخرین به‌روزرسانی: ")+new Date().toLocaleString("fa-IR");
+ results.forEach((r,i)=>{const el=$(ids[i]);if(el)el.textContent=r.error?"—":faNum(r.count||0);});
+ const failedContent=results.some(r=>r.error);
+ const attention=[];
+ if(marketplaceResult.data?.summary){
+  const s=marketplaceResult.data.summary,p=s.providers||{},o=s.orders||{};
+  const published=Number(p.published||0),pendingReview=Number(p.pending||0)+Math.max(0,Number(p.verified||0)-published);
+  const pendingOrders=Number(o.new||0)+Number(o.pending||0),progressOrders=Number(o.accepted||0)+Number(o.in_progress||0);
+  $("statProvidersPublished").textContent=faNum(published);
+  $("statProvidersReview").textContent=faNum(pendingReview);
+  $("statOrdersPending").textContent=faNum(pendingOrders);
+  $("statOrdersProgress").textContent=faNum(progressOrders);
+  $("statOrdersCompleted").textContent=faNum(o.completed||0);
+  if(pendingReview)attention.push({title:"بررسی مراکز همکار",detail:faNum(pendingReview)+" مرکز در انتظار بررسی یا انتشار است.",url:"./admin-marketplace.html",action:"بررسی مراکز"});
+  if(pendingOrders)attention.push({title:"پیگیری سفارش‌های جدید",detail:faNum(pendingOrders)+" سفارش منتظر اقدام است.",url:"./admin-marketplace.html",action:"مشاهده سفارش‌ها"});
+  if(progressOrders)attention.push({title:"سفارش‌های در جریان",detail:faNum(progressOrders)+" سفارش هنوز در حال انجام است.",url:"./admin-marketplace.html",action:"پیگیری سفارش‌ها"});
+ }else{
+  ["statProvidersPublished","statProvidersReview","statOrdersPending","statOrdersProgress","statOrdersCompleted"].forEach(id=>$(id).textContent="—");
+  attention.push({title:"آمار بازار خدمات دریافت نشد",detail:esc(marketplaceResult.error?.message||"اتصال به سامانه بازار خدمات برقرار نشد."),url:"./admin-marketplace.html",action:"بازکردن بازار خدمات"});
+ }
+ const leadsCount=results[3]?.error?0:Number(results[3]?.count||0);
+ if(!results[3]?.error&&leadsCount)attention.push({title:"پیام‌های دستیار",detail:faNum(leadsCount)+" درخواست تازه بررسی نشده است.",tab:"assistant_leads",action:"بررسی پیام‌ها"});
+ if(billingResult.data){
+  const periods=billingResult.data;
+  const openCount=periods.filter(x=>x.status==="open").length,creditCount=periods.filter(x=>x.credit_status==="available").length;
+  $("statAlertOpenPeriods").textContent=faNum(openCount);
+  if(openCount)attention.push({title:"رسیدگی به دوره‌های مالی",detail:faNum(openCount)+" دوره باز برای محاسبه وجود دارد.",url:"./admin-alert-finance.html",action:"مشاهده دفتر مالی"});
+  if(creditCount)attention.push({title:"اعتبار تمدید آماده",detail:faNum(creditCount)+" اعتبار تمدید در دفتر مالی ثبت شده است.",url:"./admin-alert-finance.html",action:"بررسی اعتبارها"});
+ }else{
+  $("statAlertOpenPeriods").textContent="—";
+  attention.push({title:"وضعیت مالی اطلاع‌رسانی دریافت نشد",detail:"برای بررسی جزئیات به دفتر مالی اشتراک‌ها برو.",url:"./admin-alert-finance.html",action:"دفتر مالی"});
+ }
+ const list=$("dashboardAttentionList");
+ if(list)list.innerHTML=attention.length?attention.map(x=>'<article class="dashboard-attention-item"><div><b>'+esc(x.title)+'</b><small>'+x.detail+'</small></div>'+(x.tab?'<button type="button" data-attention-tab="'+esc(x.tab)+'">'+esc(x.action)+'</button>':'<a href="'+esc(x.url)+'">'+esc(x.action)+' ←</a>')+'</article>').join(""):'<div class="dashboard-attention-empty">در حال حاضر مورد فوری برای رسیدگی ثبت نشده است.</div>';
+ list?.querySelectorAll("[data-attention-tab]").forEach(b=>b.onclick=()=>setTab(b.dataset.attentionTab));
+ const failed=failedContent||!!marketplaceResult.error||!!billingResult.error;
+ $("dashboardUpdated").textContent=(failed?"بخشی از آمار دریافت نشد. ":"همه شاخص‌های قابل دسترس به‌روزرسانی شدند. ")+new Date().toLocaleString("fa-IR");
  await loadMessengerAnalytics();
 }
 async function loadItems(){
