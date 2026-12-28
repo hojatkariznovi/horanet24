@@ -44,7 +44,7 @@ Deno.serve(async(req:Request)=>{
  const user=await authResponse.json();if(!user?.id)return json({error:"invalid_session"},401,origin);
  let body:any;try{body=await req.json();}catch{return json({error:"invalid_json"},400,origin);}
  const action=clean(body?.action,40);
- if(!["create_order","update_order_status","admin_list_providers","admin_review_provider","admin_list_orders","admin_dashboard_summary"].includes(action))return json({error:"unknown_action"},400,origin);
+ if(!["create_order","update_order_status","admin_list_providers","admin_review_provider","admin_list_orders","admin_dashboard_summary","admin_update_order_status"].includes(action))return json({error:"unknown_action"},400,origin);
  if(!rateAllowed(user.id+":"+action))return json({error:"rate_limited",message:"تعداد درخواست‌ها زیاد است. چند دقیقه دیگر دوباره تلاش کنید."},429,origin);
  const db=createClient(URL,SERVICE_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
  try{
@@ -69,8 +69,24 @@ Deno.serve(async(req:Request)=>{
     if(error)throw error;return json({ok:true,providers:data||[]},200,origin);
    }
    if(action==="admin_list_orders"){
-    const {data,error}=await db.from("marketplace_orders").select("id,order_number,status,created_at,providers(display_name,city),marketplace_leads(customer_name,customer_phone,city),marketplace_order_items(service_title_snapshot)").order("created_at",{ascending:false}).limit(150);
+    const {data,error}=await db.from("marketplace_orders").select("id,order_number,status,created_at,updated_at,customer_note,accepted_at,completed_at,cancelled_at,providers(display_name,city,phone_public),marketplace_leads(customer_name,customer_phone,city,description),marketplace_order_items(service_title_snapshot,agreed_price_riyal,price_note),marketplace_order_events(from_status,to_status,note,actor_role,created_at)").order("created_at",{ascending:false}).limit(250);
     if(error)throw error;return json({ok:true,orders:data||[]},200,origin);
+   }
+   if(action==="admin_update_order_status"){
+    const orderId=clean(body.order_id,50),toStatus=clean(body.to_status,30),note=clean(body.note,500);
+    if(!orderId||!["accepted","in_progress","completed","cancelled","rejected"].includes(toStatus))return json({error:"invalid_input",message:"وضعیت مقصد معتبر نیست."},400,origin);
+    const {data:order,error:orderError}=await db.from("marketplace_orders").select("id,order_number,status,customer_user_id,provider_id").eq("id",orderId).maybeSingle();
+    if(orderError)throw orderError;if(!order)return json({error:"order_not_found",message:"سفارش پیدا نشد."},404,origin);
+    const {data:updated,error:updateError}=await db.rpc("update_marketplace_order_status",{p_order_id:orderId,p_actor_user_id:user.id,p_actor_role:"admin",p_to_status:toStatus,p_note:note||null});
+    if(updateError)throw updateError;
+    const {error:auditError}=await db.from("admin_audit_logs").insert({admin_id:user.id,target_user_id:order.customer_user_id,action:"order_status_"+toStatus,details:{order_id:orderId,order_number:order.order_number,from_status:order.status,to_status:toStatus,note}});
+    if(auditError)console.error("order_audit_failed",auditError.message);
+    if(order.customer_user_id){
+     const statusTitles:Record<string,string>={accepted:"سفارش تأیید شد",in_progress:"سفارش در حال انجام است",completed:"سفارش تکمیل شد",cancelled:"سفارش لغو شد",rejected:"درخواست سفارش پذیرفته نشد"};
+     const {error:noticeError}=await db.from("notifications").insert({user_id:order.customer_user_id,title:statusTitles[toStatus],body:"وضعیت سفارش "+order.order_number+" به‌روزرسانی شد."+(note?" توضیح: "+note:""),link_url:"/orders.html"});
+     if(noticeError)console.error("order_notice_failed",noticeError.message);
+    }
+    return json({ok:true,result:updated},200,origin);
    }
    if(action==="admin_review_provider"){
     const providerId=clean(body.provider_id,50),status=clean(body.status,20);
