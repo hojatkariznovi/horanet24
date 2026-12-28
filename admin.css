@@ -162,3 +162,55 @@ body:has(#adminWorkspace) .admin-menu-tools a:hover{background:#173e5c;border-co
 .overview-shortcuts a small{font-size:10px;color:#a9bddb;}
 @media(max-width:1100px){.overview-business-stats{grid-template-columns:repeat(3,minmax(0,1fr));}.overview-command-grid{grid-template-columns:1fr 1fr;}.overview-command-grid>.overview-panel:last-child{grid-column:1/-1;}}
 @media(max-width:700px){.overview-business-stats{grid-template-columns:repeat(2,minmax(0,1fr));}.overview-command-grid{grid-template-columns:1fr;}.overview-command-grid>.overview-panel:last-child{grid-column:auto;}.dashboard-attention-item{align-items:flex-start;flex-direction:column;}.dashboard-attention-item a,.dashboard-attention-item button{align-self:flex-start;}}
+
+
+/* Full-screen admin workspace: independent navigation and content viewport */
+body.admin-authenticated{overflow:hidden;background:#eef3f7}
+body.admin-authenticated .topbar{position:relative;z-index:20;height:68px;max-width:none;padding:0 22px;background:#fff;border-bottom:1px solid #e4ebf0}
+body.admin-authenticated .topbar>div{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+body.admin-authenticated .admin-shell{width:100%;max-width:none!important;height:calc(100dvh - 68px);margin:0!important;padding:0!important;overflow:hidden}
+body.admin-authenticated .admin-intro{display:none!important}
+body.admin-authenticated #adminWorkspace.admin-app-shell{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);gap:0;overflow:hidden}
+body.admin-authenticated #adminWorkspace>.admin-toolbar{margin:0;padding:10px 22px!important;border-radius:0!important;border-bottom:1px solid #dfe8ee;background:#fff!important}
+body.admin-authenticated .admin-toolbar-identity>span{display:grid;gap:3px}
+body.admin-authenticated .admin-toolbar-identity>span b{color:#18344b;font-size:12px}
+body.admin-authenticated .admin-toolbar-identity>span small{color:#8092a1;font-size:10px}
+body.admin-authenticated .admin-menu-toggle{display:none}
+body.admin-authenticated .admin-app-body{min-height:0;display:grid;grid-template-columns:264px minmax(0,1fr);overflow:hidden;background:#f2f6f9}
+body.admin-authenticated #adminMenu.admin-tabs{position:relative;inset:auto;width:auto;height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex!important;flex-direction:column;flex-wrap:nowrap!important;align-items:stretch;gap:6px;margin:0!important;padding:22px 14px calc(22px + env(safe-area-inset-bottom));border:0;border-left:1px solid #263e5a;border-radius:0;box-shadow:none;background:linear-gradient(180deg,#102744 0%,#09182e 100%);transform:none;visibility:visible}
+body.admin-authenticated #adminMenu.admin-tabs:before{content:"HORANET24  /  CONTROL CENTER";display:block;padding:0 10px 18px;margin-bottom:8px;border-bottom:1px solid #2a4668;color:#63d7cf;font-size:9px;font-weight:900;letter-spacing:1.1px}
+body.admin-authenticated #adminMenu.admin-tabs .chip{width:100%;min-height:42px;display:flex;align-items:center;justify-content:flex-start;gap:11px;padding:10px 13px;border:1px solid transparent;border-radius:11px;background:transparent;color:#c0cfe1;text-align:right;font:inherit;font-size:11px;font-weight:700;white-space:normal;cursor:pointer}
+body.admin-authenticated #adminMenu.admin-tabs .chip:before{content:"";width:7px;height:7px;flex:none;border-radius:50%;background:#55718f;box-shadow:0 0 0 4px rgba(85,113,143,.12)}
+body.admin-authenticated #adminMenu.admin-tabs .chip.active,body.admin-authenticated #adminMenu.admin-tabs .chip:hover{border-color:#2b7c83;background:linear-gradient(100deg,#174766,#13505b);color:#fff;box-shadow:0 7px 20px rgba(0,0,0,.16)}
+body.admin-authenticated #adminMenu.admin-tabs .chip.active:before{background:#54e0d1;box-shadow:0 0 0 4px rgba(84,224,209,.16)}
+body.admin-authenticated .admin-menu-tools{display:grid;gap:7px;margin-top:12px;padding-top:16px;border-top:1px solid #2a4668}
+body.admin-authenticated .admin-menu-tools>span{padding:0 10px 5px;color:#6f91b3;font-size:10px;font-weight:800}
+body.admin-authenticated .admin-menu-tools a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 12px;border:1px solid #29466f;border-radius:11px;color:#c4d5e9;text-decoration:none;font-size:11px;font-weight:700;transition:.18s}
+body.admin-authenticated .admin-menu-tools a:hover{background:#173e5c;border-color:#3a8b8b;color:#fff;transform:translateX(-2px)}
+body.admin-authenticated .admin-main-scroll{min-width:0;min-height:0;height:100%;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b4c8d3 transparent;padding:22px clamp(14px,2.4vw,34px) 60px}
+body.admin-authenticated .admin-main-scroll>.admin-overview,
+body.admin-authenticated .admin-main-scroll>.admin-card,
+body.admin-authenticated .admin-main-scroll>.admin-layout{max-width:1600px;margin-left:auto;margin-right:auto}
+body.admin-authenticated .admin-main-scroll .overview-heading{margin-top:0}
+body.admin-authenticated .admin-main-scroll .admin-layout{align-items:start}
+body.admin-authenticated .overview-stat-action{cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
+body.admin-authenticated .overview-stat-action:hover,body.admin-authenticated .overview-stat-action:focus-visible{transform:translateY(-2px);border-color:#79cfc9;box-shadow:0 12px 26px #2ba9a326;outline:none}
+body.admin-authenticated .admin-menu-backdrop{display:none!important}
+@media(max-width:900px){
+ body.admin-authenticated .admin-app-body{grid-template-columns:minmax(0,1fr)}
+ body.admin-authenticated .admin-menu-toggle{display:inline-flex}
+ body.admin-authenticated #adminMenu.admin-tabs{position:fixed;z-index:181;top:68px;right:0;bottom:0;width:min(320px,88vw);height:auto;transform:translateX(110%);visibility:hidden;box-shadow:-18px 0 55px rgba(0,0,0,.35);transition:transform .22s ease,visibility .22s}
+ body.admin-authenticated #adminMenu.admin-tabs.open{transform:translateX(0);visibility:visible}
+ body.admin-authenticated .admin-menu-backdrop{display:block!important;position:fixed;inset:68px 0 0;z-index:180;background:rgba(2,9,22,.64);backdrop-filter:blur(4px)}
+ body.admin-authenticated .admin-menu-backdrop[hidden]{display:none!important}
+ body.admin-authenticated .admin-main-scroll{padding:16px 14px 50px}
+}
+@media(max-width:560px){
+ body.admin-authenticated .topbar{height:60px;padding:0 12px}
+ body.admin-authenticated .topbar>div{display:none}
+ body.admin-authenticated .admin-shell{height:calc(100dvh - 60px)}
+ body.admin-authenticated #adminWorkspace>.admin-toolbar{padding:9px 12px!important}
+ body.admin-authenticated #adminMenu.admin-tabs{top:60px}
+ body.admin-authenticated .admin-menu-backdrop{inset:60px 0 0}
+ body.admin-authenticated .admin-toolbar-identity>span small{display:none}
+}
