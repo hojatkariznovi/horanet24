@@ -1,1 +1,126 @@
-<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,follow"><meta name="theme-color" content="#102b35"><title>پنل مرکز و مدیریت سفارش‌ها | حورانت۲۴</title><link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="./marketplace.css"><link rel="stylesheet" href="./tailwind.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Estedad:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0"></script><script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" defer></script><link rel="stylesheet" href="./design-system.css?v=1"></head><body class="min-h-screen bg-slate-50 font-sans text-slate-800"><header class="border-b border-slate-200 bg-white"><div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4"><a href="./" class="flex items-center gap-3 text-xl font-black text-slate-900"><img src="./assets/horanet-mark.svg" alt="" class="h-10 w-10 rounded-xl">حورانت۲۴</a><nav class="flex items-center gap-3 text-xs font-bold"><a class="text-teal-700" href="./join-centers.html">معرفی و جذب مرکز</a><a class="text-slate-500" href="./centers.html">فهرست مراکز</a><a class="text-slate-500" href="./">بازگشت به سایت</a></nav></div></header><main class="mx-auto max-w-6xl px-5 py-8"><section class="mb-7 rounded-3xl bg-slate-900 p-7 text-white md:p-9"><span class="text-xs font-black text-teal-300">فضای مدیریت کسب‌وکار همکار</span><h1 class="mt-3 text-2xl font-black md:text-3xl">پنل مرکز شما</h1><p class="mt-2 max-w-2xl text-sm leading-7 text-slate-300">سفارش‌ها، اعلان‌ها، خدمات، صفحه اختصاصی و گردش اعتبار مرکز را از اینجا مدیریت کن.</p><div class="mt-5 flex flex-wrap gap-3"><a href="./join-centers.html" class="rounded-xl bg-teal-400 px-4 py-3 text-xs font-black text-slate-950">راهنمای همکاری و مزایا</a><a href="./orders.html" class="rounded-xl border border-white/20 px-4 py-3 text-xs font-bold text-white">سفارش‌های مشتری</a></div></section><div id="providerApp"><div class="market-card"><div class="market-empty">در حال بررسی حساب کاربری…</div></div></div></main><script src="./provider.js"></script><script>window.addEventListener("load",()=>window.lucide?.createIcons?.());</script><script src="./shared-nav.js"></script></body></html>
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,follow"><meta name="theme-color" content="#102b35"><title>پنل مرکز و مدیریت سفارش‌ها | حورانت۲۴</title><link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="./marketplace.css"><link rel="stylesheet" href="./tailwind.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Estedad:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0"></script><script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" defer></script><link rel="stylesheet" href="./design-system.css?v=1"><style>
+.provider-page{background:#f4f6f5!important;color:#172f35}
+.provider-site-header{background:rgba(255,255,255,.92)!important;border-color:#e4e9e5!important;backdrop-filter:blur(16px)}
+.provider-header-inner{max-width:1180px!important;min-height:76px}
+.provider-header-inner>a:first-child{color:#102b35!important;font-size:18px}
+.provider-header-inner nav a{font-size:11px!important}
+.provider-main{max-width:1180px!important;padding-top:26px!important}
+.provider-intro{display:flex;align-items:center;justify-content:space-between;gap:22px;margin-bottom:22px;padding:24px 28px;border:1px solid rgba(216,179,107,.36);border-radius:20px;background:linear-gradient(112deg,#102b35,#183d45 72%,#234b4d);box-shadow:0 16px 38px rgba(16,43,53,.1);color:white}
+.provider-intro>div>span{font:800 9px Arial,sans-serif;letter-spacing:2px;color:#d8b36b}
+.provider-intro h1{margin:8px 0 2px;color:#fff;font-size:22px;font-weight:900}
+.provider-intro p{margin:0;color:#d0d9d7;font-size:11px}
+.provider-intro>a{display:inline-flex;align-items:center;gap:12px;padding:11px 15px;border:1px solid rgba(255,255,255,.2);border-radius:10px;color:#f4e4c4;font-size:10px;font-weight:800;white-space:nowrap}
+.provider-dashboard{display:grid;gap:16px}
+.provider-welcome{position:relative;overflow:hidden;padding:26px 28px;border:1px solid rgba(216,179,107,.4);border-radius:22px;background:linear-gradient(115deg,#102b35,#183e46 70%,#254e50);color:white;box-shadow:0 17px 40px rgba(16,43,53,.12)}
+.provider-welcome:after{content:"";position:absolute;left:-75px;top:-135px;width:250px;height:250px;border:1px solid rgba(216,179,107,.22);border-radius:50%;box-shadow:0 0 0 22px rgba(216,179,107,.035),0 0 0 46px rgba(216,179,107,.025);pointer-events:none}
+.provider-welcome-top{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.provider-eyebrow{display:block;color:#d8b36b;font:800 9px Arial,sans-serif;letter-spacing:1.8px}
+.provider-welcome h1{margin:9px 0 3px;color:#fff;font-size:25px;font-weight:900}
+.provider-welcome p{margin:0;color:#d0d9d7;font-size:11px}
+.provider-state{display:inline-flex;padding:7px 12px;border:1px solid rgba(255,255,255,.2);border-radius:999px;color:#f0e2c6;font-size:10px;white-space:nowrap}
+.provider-state.is-good{border-color:rgba(111,202,163,.38);color:#bce8d2;background:rgba(38,128,91,.16)}
+.provider-state.is-wait{color:#f3d9a5;background:rgba(185,143,69,.13)}
+.provider-welcome-actions{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.provider-btn{display:inline-flex;align-items:center;justify-content:center;min-height:39px;padding:9px 14px;border:1px solid transparent;border-radius:10px;font:800 10px Estedad,Tahoma,sans-serif;text-decoration:none;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.provider-btn:hover{transform:translateY(-1px)}
+.provider-btn:disabled{opacity:.55;cursor:wait;transform:none}
+.provider-btn-gold{background:#d8b36b;color:#172f35}
+.provider-btn-glass{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.2);color:white}
+.provider-btn-primary{background:#102f39;color:#fff}
+.provider-btn-primary:hover{background:#1b4650}
+.provider-btn-outline{background:#fff;border-color:#dce4e1;color:#40585b}
+.provider-btn-danger{background:#fff5f3;border-color:#f0d7d1;color:#a44c43}
+.provider-btn-small{min-height:33px;padding:7px 11px;font-size:9px}
+.provider-shortcuts{position:sticky;top:8px;z-index:8;display:flex;gap:7px;overflow-x:auto;padding:8px;border:1px solid #e4e9e5;border-radius:13px;background:rgba(255,255,255,.94);box-shadow:0 5px 18px rgba(16,43,53,.045);scrollbar-width:none}
+.provider-shortcuts::-webkit-scrollbar{display:none}
+.provider-shortcuts a{display:flex;align-items:center;gap:7px;flex:0 0 auto;padding:8px 12px;border-radius:9px;color:#42595c;font-size:10px;font-weight:800;white-space:nowrap}
+.provider-shortcuts a:hover{background:#f3eee4;color:#80683e}
+.provider-shortcuts a span{color:#b09460;font:800 9px Arial,sans-serif}
+.provider-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.provider-metric{padding:16px 18px;border:1px solid #e5e9e4;border-radius:14px;background:#fff;box-shadow:0 5px 16px rgba(16,43,53,.035)}
+.provider-metric small{display:block;color:#7a8988;font-size:10px}
+.provider-metric strong{display:block;margin-top:5px;color:#102f39;font-size:25px;font-weight:900;line-height:1.4}
+.provider-panel-card{padding:23px;border:1px solid #e4e9e5;border-radius:18px;background:#fff;box-shadow:0 8px 24px rgba(16,43,53,.045);scroll-margin-top:82px}
+.provider-section-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px;padding-bottom:15px;border-bottom:1px solid #edf0ec}
+.provider-section-head h2{margin:5px 0 2px;color:#15343d;font-size:19px;font-weight:900}
+.provider-section-head p{margin:0;color:#7b8987;font-size:10px}
+.provider-section-icon{display:grid;place-items:center;width:39px;height:39px;border:1px solid #e3d6bc;border-radius:12px;color:#a18450;font:800 11px Arial,sans-serif}
+.provider-order-tools{display:grid;gap:12px;margin-bottom:15px}
+.provider-search{display:flex;align-items:center;gap:10px;min-height:43px;padding:0 13px;border:1px solid #e1e8e4;border-radius:11px;background:#fafcfb}
+.provider-search>span{color:#9a845c;font-size:21px}
+.provider-search input{width:100%;border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;font:11px Estedad,Tahoma,sans-serif;color:#1c353b}
+.provider-filter-row{display:flex;gap:7px;overflow-x:auto;padding-bottom:3px;scrollbar-width:thin}
+.provider-filter-row button{flex:0 0 auto;padding:8px 12px;border:1px solid #e3e9e5;border-radius:999px;background:#fff;color:#6b7b79;font:700 9px Estedad,Tahoma,sans-serif;white-space:nowrap}
+.provider-filter-row button.is-active{border-color:#b89a65;background:#f6f0e4;color:#765d35}
+.provider-orders-list,.provider-services-list,.provider-notifications-list,.provider-wallet-list{display:grid;gap:10px}
+.provider-order-card{padding:16px;border:1px solid #e7ece8;border-radius:14px;background:linear-gradient(145deg,#fff,#fbfcfb)}
+.provider-order-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:11px;border-bottom:1px solid #edf0ec}
+.provider-order-code{display:block;color:#173a43;font-size:12px;font-weight:900;direction:ltr;text-align:right}
+.provider-order-head small{display:block;margin-top:4px;color:#929d99;font-size:9px}
+.provider-order-status{padding:6px 10px;border-radius:999px;background:#f2f4f2;color:#64736e;font-size:9px;white-space:nowrap}
+.provider-order-status.status-new,.provider-order-status.status-pending_confirmation{background:#fff4df;color:#98713a}
+.provider-order-status.status-accepted{background:#eaf1fa;color:#4d6e91}
+.provider-order-status.status-in_progress{background:#e7f3f0;color:#287a69}
+.provider-order-status.status-completed{background:#e9f4ec;color:#36754f}
+.provider-order-status.status-rejected,.provider-order-status.status-cancelled{background:#fff0ee;color:#a3544b}
+.provider-order-main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:13px 0}
+.provider-order-main small{display:block;color:#8b9894;font-size:9px}
+.provider-order-main b,.provider-order-main a{display:block;margin-top:3px;color:#31494b;font-size:11px;font-weight:800;direction:rtl}
+.provider-order-main a{color:#287a76}
+.provider-order-services{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.provider-order-services span{padding:5px 9px;border-radius:8px;background:#f3f5f2;color:#556663;font-size:9px}
+.provider-order-details{padding:10px 12px;border:1px solid #edf0eb;border-radius:10px;background:#fafbf9}
+.provider-order-details summary{color:#5d716c;font-size:10px;font-weight:800;cursor:pointer}
+.provider-order-details p{margin:8px 0 0;color:#6e7c78;font-size:10px;line-height:2.1;white-space:pre-wrap}
+.provider-order-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.provider-muted-note{color:#8b9691;font-size:9px}
+.provider-load-more-wrap{display:flex;justify-content:center;margin-top:15px}
+.provider-empty-state{display:grid;justify-items:center;gap:7px;padding:30px 18px;border:1px dashed #dfe7e1;border-radius:13px;background:#fafcfb;color:#7a8985;text-align:center;font-size:10px;line-height:2}
+.provider-empty-state b{color:#28464a;font-size:12px}
+.provider-add-service{margin-bottom:17px;padding:16px;border:1px solid #e7ece7;border-radius:13px;background:#fafcfb}
+.provider-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 13px}
+.provider-field-wide{grid-column:1/-1}
+.provider-add-service .market-field,.provider-panel-card .market-field{margin-bottom:11px}
+.provider-add-service .market-field label,.provider-panel-card .market-field label{font-size:10px}
+.provider-add-service input,.provider-add-service select,.provider-panel-card input,.provider-panel-card textarea{font-size:11px}
+.provider-service-item{padding:14px;border:1px solid #e6ece7;border-radius:13px;background:#fff}
+.provider-service-item.is-disabled{background:#f7f8f6;opacity:.8}
+.provider-service-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.provider-service-top b{display:block;color:#243f43;font-size:12px}
+.provider-service-top small{display:block;margin-top:5px;color:#85918c;font-size:9px;line-height:1.9}
+.provider-edit-details{margin-top:11px;padding-top:10px;border-top:1px solid #edf0ec}
+.provider-edit-details summary{color:#8a7047;font-size:10px;font-weight:800;cursor:pointer}
+.provider-service-edit{padding-top:10px}
+.provider-notifications-list .market-row,.provider-wallet-list .market-row{border:1px solid #edf0ec;border-radius:11px;padding:12px}
+.provider-finance-note{margin:12px 0 0;color:#8a9691;font-size:9px;line-height:2}
+.provider-panel-card #profileEdit{max-width:850px}
+.provider-panel-card #profileEdit textarea{min-height:95px}
+.provider-panel-card .market-alert{font-size:10px}
+@media(max-width:720px){
+ .provider-main{padding:14px 12px 60px!important}
+ .provider-intro{align-items:flex-start;flex-direction:column;padding:19px;border-radius:16px}
+ .provider-intro h1{font-size:19px}
+ .provider-welcome{padding:20px 18px;border-radius:17px}
+ .provider-welcome h1{font-size:20px}
+ .provider-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .provider-metric{padding:13px}
+ .provider-metric strong{font-size:22px}
+ .provider-panel-card{padding:17px 14px;border-radius:15px}
+ .provider-section-head h2{font-size:16px}
+ .provider-order-main{grid-template-columns:1fr 1fr}
+ .provider-order-main>div:first-child{grid-column:1/-1}
+ .provider-form-grid{grid-template-columns:1fr}
+ .provider-field-wide{grid-column:auto}
+ .provider-service-top{align-items:flex-start;flex-direction:column}
+ .provider-service-top .provider-btn{width:100%}
+}
+@media(max-width:420px){
+ .provider-header-inner{padding-inline:12px!important}
+ .provider-header-inner nav{gap:7px!important}
+ .provider-header-inner nav a{font-size:9px!important}
+ .provider-shortcuts a{padding:8px 9px}
+ .provider-welcome-top{flex-direction:column}
+ .provider-order-main{gap:9px}
+ .provider-order-actions .provider-btn{flex:1}
+}
+</style></head><body class="provider-page min-h-screen bg-slate-50 font-sans text-slate-800"><header class="provider-site-header border-b border-slate-200 bg-white"><div class="provider-header-inner mx-auto flex max-w-6xl items-center justify-between px-5 py-4"><a href="./" class="flex items-center gap-3 text-xl font-black text-slate-900"><img src="./assets/horanet-mark.svg" alt="" class="h-10 w-10 rounded-xl">حورانت۲۴</a><nav class="flex items-center gap-3 text-xs font-bold"><a class="text-teal-700" href="./join-centers.html">معرفی و جذب مرکز</a><a class="text-slate-500" href="./centers.html">فهرست مراکز</a><a class="text-slate-500" href="./">بازگشت به سایت</a></nav></div></header><main class="provider-main mx-auto max-w-6xl px-5 py-8"><section class="provider-intro"><div><span>HORANET24 · PARTNER PANEL</span><h1>فضای کاری مرکز</h1><p>سفارش‌ها، خدمات و عملکرد کسب‌وکارت را از یک پنل یکپارچه مدیریت کن.</p></div><a href="./join-centers.html">راهنمای همکاری با حورانت <b>←</b></a></section><div id="providerApp"><div class="market-card"><div class="market-empty">در حال بررسی حساب کاربری…</div></div></div></main><script src="./provider.js"></script><script>window.addEventListener("load",()=>window.lucide?.createIcons?.());</script><script src="./shared-nav.js"></script></body></html>
