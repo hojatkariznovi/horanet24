@@ -2,6 +2,9 @@ User-agent: *
 Allow: /
 Disallow: /admin.html
 Disallow: /admin-marketplace.html
+Disallow: /admin-alert-operations.html
+Disallow: /admin-alert-bank.html
+Disallow: /admin-alert-finance.html
 Disallow: /provider.html
 Disallow: /orders.html
 Disallow: /login.html
