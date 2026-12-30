@@ -141,3 +141,68 @@ button,.btn,.market-btn,.primary-btn{font-family:var(--h24-font-family)}
     animation: none !important;
   }
 }
+
+/* Shared lightweight motion on customer-facing pages; admin workspace stays untouched */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .h24-motion-enabled .market-card,
+  .h24-motion-enabled .service-card,
+  .h24-motion-enabled .center-card,
+  .h24-motion-enabled .provider-card,
+  .h24-motion-enabled .alert-plan-card,
+  .h24-motion-enabled .plan-card,
+  .h24-motion-enabled .login-card,
+  .h24-motion-enabled .auth-card,
+  .h24-motion-enabled .order-card,
+  .h24-motion-enabled .h24-card {
+    transition: transform 420ms cubic-bezier(.2,.85,.25,1.18), box-shadow 420ms cubic-bezier(.2,.85,.25,1.18);
+    transform-style: preserve-3d;
+  }
+  .h24-motion-enabled .market-card:hover,
+  .h24-motion-enabled .service-card:hover,
+  .h24-motion-enabled .center-card:hover,
+  .h24-motion-enabled .provider-card:hover,
+  .h24-motion-enabled .alert-plan-card:hover,
+  .h24-motion-enabled .plan-card:hover,
+  .h24-motion-enabled .login-card:hover,
+  .h24-motion-enabled .auth-card:hover,
+  .h24-motion-enabled .order-card:hover,
+  .h24-motion-enabled .h24-card:hover {
+    transform: perspective(900px) translateY(-3px) rotateX(1deg) rotateY(-1deg);
+    box-shadow: 0 13px 30px rgba(16,43,53,.11);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .h24-motion-enabled .market-btn,
+  .h24-motion-enabled .primary-btn,
+  .h24-motion-enabled .h24-button,
+  .h24-motion-enabled .btn {
+    transition: transform 380ms cubic-bezier(.2,.85,.25,1.18), border-radius 360ms cubic-bezier(.2,.85,.25,1.18), background-color 180ms ease;
+  }
+  .h24-motion-enabled .market-btn:hover,
+  .h24-motion-enabled .primary-btn:hover,
+  .h24-motion-enabled .h24-button:hover,
+  .h24-motion-enabled .btn:hover {
+    transform: translateY(-1px);
+    border-radius: 7px 15px 7px 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .h24-motion-enabled .market-card,
+  .h24-motion-enabled .service-card,
+  .h24-motion-enabled .center-card,
+  .h24-motion-enabled .provider-card,
+  .h24-motion-enabled .alert-plan-card,
+  .h24-motion-enabled .plan-card,
+  .h24-motion-enabled .login-card,
+  .h24-motion-enabled .auth-card,
+  .h24-motion-enabled .order-card,
+  .h24-motion-enabled .h24-card,
+  .h24-motion-enabled .market-btn,
+  .h24-motion-enabled .primary-btn,
+  .h24-motion-enabled .h24-button,
+  .h24-motion-enabled .btn {
+    transition: none !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}
