@@ -1,4 +1,4 @@
-const CACHE="horanet-app-shell-v64";
+const CACHE="horanet-app-shell-v65";
 const ASSETS=[
  "./","./index.html","./services.html","./services-catalog.js","./tailwind.css","./design-system.css","./styles.css","./admin.css","./admin.html","./admin.js","./admin-marketplace.html","./admin-marketplace.js","./manifest.webmanifest","./favicon.png",
  "./about.html","./centers.html","./centers.js","./join-centers.html","./join-centers.js",
@@ -27,6 +27,6 @@ self.addEventListener("fetch",event=>{
    return response;
   }).catch(()=>null);
   if(cached){event.waitUntil(refresh);return cached;}
-  return refresh.then(response=>response||caches.match("./index.html"));
+  return refresh.then(response=>response||new Response("Network unavailable",{status:504,headers:{"Content-Type":"text/plain; charset=utf-8"}}));
  }));
 });
