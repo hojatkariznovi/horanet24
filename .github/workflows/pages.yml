@@ -26,7 +26,7 @@ jobs:
         with:
           node-version: 20
       - name: Validate JavaScript syntax
-        run: for file in app.js admin.js admin-marketplace.js admin-alert-bank.js admin-alert-operations.js admin-alert-finance.js assistant-chat.js center.js centers.js homepage.js home-marketplace.js join-centers.js login.js orders.js provider.js register.js alerts.js services-catalog.js; do node --check "$file"; done
+        run: for file in app.js admin.js admin-marketplace.js admin-alert-bank.js admin-alert-operations.js admin-alert-finance.js assistant-chat.js center.js centers.js homepage.js home-marketplace.js join-centers.js login.js orders.js provider.js register.js alerts.js services-catalog.js sw.js; do node --check "$file"; done
       - name: Install dependencies
         run: npm install --no-audit --no-fund
       - name: Build website
