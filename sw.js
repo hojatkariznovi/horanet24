@@ -18,7 +18,10 @@ self.addEventListener("fetch",event=>{
   event.respondWith(fetch(request).then(response=>{
    if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(request,copy));}
    return response;
-  }).catch(()=>caches.match(request).then(cached=>cached||caches.match("./index.html"))));
+  }).catch(()=>caches.match(request).then(cached=>cached||new Response(
+   "<!doctype html><html lang=\"fa\" dir=\"rtl\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>اتصال در دسترس نیست</title><body style=\"font-family:Tahoma,sans-serif;padding:2rem;line-height:2\"><h2>اتصال اینترنت در دسترس نیست</h2><p>برای مشاهده این صفحه دوباره تلاش کنید.</p></body></html>",
+   {status:503,headers:{"Content-Type":"text/html; charset=utf-8"}}
+  )));
   return;
  }
  event.respondWith(caches.match(request).then(cached=>{
